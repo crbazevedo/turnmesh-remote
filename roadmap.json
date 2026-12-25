@@ -1,0 +1,914 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-25T22:52:38.013Z",
+  "workstreams": [
+    {
+      "id": "ws-tr-remote",
+      "project": "turnmesh-remote",
+      "name": "Remote product and control plane",
+      "order": 1
+    }
+  ],
+  "milestones": [
+    {
+      "id": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Product foundation and safe hybrid prototype"
+    }
+  ],
+  "stories": [
+    {
+      "id": "TR-1",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Establish the optional Remote product charter and repository contract",
+      "status": "concluida",
+      "priority": "P0",
+      "effort": "M",
+      "kind": "sdlc",
+      "dependsOn": [],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/1",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Explain user journey, local/remote/hybrid adoption, hypothesis, goals, non-goals and current limits."
+          },
+          {
+            "id": "C2",
+            "text": "Define proposed versioned Core boundary, acceptance authority, delegation, partition semantics, turn identity and trusted evidence."
+          },
+          {
+            "id": "C3",
+            "text": "Align agent/editorial contracts and planned layout with Core; document decision and licensing rights without runtime deployment."
+          },
+          {
+            "id": "C4",
+            "text": "Record a bounded issue-backed roadmap, pending refinement and external prerequisites; validate/render with pinned Core and conformance checks."
+          }
+        ],
+        "writeScope": [
+          "README.md",
+          "AGENTS.md",
+          "EDITORIAL.md",
+          "docs/vision.md",
+          "docs/architecture.md",
+          "docs/claims.md",
+          "docs/specs/TR-1.md",
+          "test/foundation.test.mjs",
+          ".github/workflows/ci.yml",
+          ".gitignore"
+        ],
+        "size": {
+          "files": 10,
+          "lines": 500
+        }
+      },
+      "execution": {
+        "contextArtifacts": [
+          "docs/specs/TR-1.md",
+          "test/foundation.test.mjs"
+        ],
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/10",
+        "outcome": {
+          "schema": "outcome.v1",
+          "taskId": "TR-1",
+          "reviewer": "Claude Opus 5.6 (Anthropic; session 501aeb25-3c5d-56c2-b153-a4dd45ae31e0)",
+          "independent": true,
+          "commit": "f0a38b4768b4b7d64b9017b0f414b83457e19eab",
+          "at": "2026-12-25T22:35:19Z",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          }
+        },
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/10#pullrequestreview-6510741757",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/51857236402"
+        ],
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state and accepted Remote charter",
+          "authorization": "Owner-authorized one-PR exception, conditional on final CI and squash merge.",
+          "authorizationReceipt": "https://github.com/crbazevedo/turnmesh-remote/pull/10#issuecomment-8078377826",
+          "liveState": "unknown",
+          "leaseChanged": false
+        }
+      }
+    },
+    {
+      "id": "TR-2",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Define the versioned Core boundary and provider capability contract",
+      "status": "backlog",
+      "priority": "P0",
+      "effort": "S",
+      "kind": "investigation",
+      "dependsOn": [
+        "TR-1"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/2",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Inventory actual Core CLI/modules, license and stable/unstable entry points; propose an explicit versioned interface and incompatible-version refusal."
+          },
+          {
+            "id": "C2",
+            "text": "Describe allowed capability negotiation for CLI, GitHub, MCP and conversation-mediated sessions; distinguish user-driven, cloud task, API-driven and unsupported operations."
+          },
+          {
+            "id": "C3",
+            "text": "Exercise a disposable compatible/incompatible/mock-adapter matrix without real provider calls; document unknowns and propose any needed Core changes as separate upstream issues."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-2.md",
+          "docs/core-boundary.md",
+          "test/core-boundary.test.mjs"
+        ],
+        "size": {
+          "files": 3,
+          "lines": 250
+        }
+      },
+      "refinement": {
+        "pending": true,
+        "plannedSpec": "docs/specs/TR-2.md",
+        "plannedTests": [
+          "test/core-boundary.test.mjs"
+        ],
+        "missing": [
+          "accepted versioned spec and exact write scope",
+          "executable acceptance tests",
+          "verified dependency and authority evidence",
+          "admission; local conflicts unknown"
+        ]
+      },
+      "externalDep": {
+        "kind": "core_compatibility",
+        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/roadmap.json",
+        "waitingFor": "Verified compatible Core revision and relevant delivered authority/recovery evidence before live activation",
+        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR."
+      },
+      "externalPrerequisites": [
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 185,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/185",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 190,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/190",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 205,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/205",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 206,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/206",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        }
+      ]
+    },
+    {
+      "id": "TR-3",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Record a GitHub-first remote turn without assuming live authority",
+      "status": "backlog",
+      "priority": "P0",
+      "effort": "S",
+      "kind": "sdlc",
+      "dependsOn": [
+        "TR-2"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/3",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Define a portable, versioned proposal/receipt format with project identity, task, contract reference, base SHA, intent/attempt, evidence, scope and next gate."
+          },
+          {
+            "id": "C2",
+            "text": "Rehearse a manual two-session author/reviewer workflow on disposable fixtures: draft result, pinned review and CI evidence; distinguish report from authorization."
+          },
+          {
+            "id": "C3",
+            "text": "Reject missing/changed/duplicate evidence and record a pending local reconciliation; no shared live dispatch, automated merge or invented quota."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-3.md",
+          "docs/remote-turn.md",
+          "examples/turn-receipt.json",
+          "test/remote-turn.test.mjs"
+        ],
+        "size": {
+          "files": 4,
+          "lines": 350
+        }
+      },
+      "refinement": {
+        "pending": true,
+        "plannedSpec": "docs/specs/TR-3.md",
+        "plannedTests": [
+          "test/remote-turn.test.mjs"
+        ],
+        "missing": [
+          "accepted versioned spec and exact write scope",
+          "executable acceptance tests",
+          "verified dependency and authority evidence",
+          "admission; local conflicts unknown"
+        ]
+      },
+      "externalDep": {
+        "kind": "core_compatibility",
+        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/roadmap.json",
+        "waitingFor": "Verified compatible Core revision and relevant delivered authority/recovery evidence before live activation",
+        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR."
+      },
+      "externalPrerequisites": [
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 185,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/185",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 205,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/205",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 206,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/206",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        }
+      ]
+    },
+    {
+      "id": "TR-4",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Characterize a transactional turn ledger with a single acceptance authority",
+      "status": "backlog",
+      "priority": "P0",
+      "effort": "M",
+      "kind": "investigation",
+      "dependsOn": [
+        "TR-2",
+        "TR-3"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/4",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Specify one authoritative state revision per project, persisted operation IDs, attempt epochs, lease and compare-and-swap acceptance, atomic event/state commit."
+          },
+          {
+            "id": "C2",
+            "text": "Run a deterministic disposable single-authority model against stale/duplicate/reordered claims and results, crash before/after commit, lost acknowledgement and restart; assert one logical effect or explicit refusal."
+          },
+          {
+            "id": "C3",
+            "text": "Preserve recoverable artifacts and distinguish expired authorization from stopped execution. Define migration/rollback and compare the model to Core semantics before choosing a storage engine."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-4.md",
+          "src/turn-ledger.mjs",
+          "test/turn-ledger.test.mjs"
+        ],
+        "size": {
+          "files": 3,
+          "lines": 450
+        }
+      },
+      "refinement": {
+        "pending": true,
+        "plannedSpec": "docs/specs/TR-4.md",
+        "plannedTests": [
+          "test/turn-ledger.test.mjs"
+        ],
+        "missing": [
+          "accepted versioned spec and exact write scope",
+          "executable acceptance tests",
+          "verified dependency and authority evidence",
+          "admission; local conflicts unknown"
+        ]
+      },
+      "externalDep": {
+        "kind": "core_compatibility",
+        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/roadmap.json",
+        "waitingFor": "Verified compatible Core revision and relevant delivered authority/recovery evidence before live activation",
+        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR."
+      },
+      "externalPrerequisites": [
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 186,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/186",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 188,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/188",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 190,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/190",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 201,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/201",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 202,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/202",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 207,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/207",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        }
+      ]
+    },
+    {
+      "id": "TR-5",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Design and test a least-privilege gateway before network activation",
+      "status": "backlog",
+      "priority": "P0",
+      "effort": "M",
+      "kind": "code",
+      "dependsOn": [
+        "TR-4"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/5",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Define authenticated owner, coordinator, worker, reviewer and evidence-publisher roles and scoped permissions; verify request identity and expected revision independently of agent text."
+          },
+          {
+            "id": "C2",
+            "text": "Test read-only access first; mock claim/submit/approve requests must be refused for wrong principal, scope, stale epoch, replay, mismatched contract or absent approval."
+          },
+          {
+            "id": "C3",
+            "text": "Specify secure deployment, data minimization, token rotation/revocation, audit provenance and secret handling. Establish trusted acceptance and provider evidence boundary; keep network writes disabled until approved."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-5.md",
+          "src/gateway-policy.mjs",
+          "test/gateway-policy.test.mjs"
+        ],
+        "size": {
+          "files": 3,
+          "lines": 400
+        }
+      },
+      "refinement": {
+        "pending": true,
+        "plannedSpec": "docs/specs/TR-5.md",
+        "plannedTests": [
+          "test/gateway-policy.test.mjs"
+        ],
+        "missing": [
+          "accepted versioned spec and exact write scope",
+          "executable acceptance tests",
+          "verified dependency and authority evidence",
+          "admission; local conflicts unknown"
+        ]
+      },
+      "externalDep": {
+        "kind": "core_compatibility",
+        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/roadmap.json",
+        "waitingFor": "Verified compatible Core revision and relevant delivered authority/recovery evidence before live activation",
+        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR."
+      },
+      "externalPrerequisites": [
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 205,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/205",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 206,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/206",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 207,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/207",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 208,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/208",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        }
+      ]
+    },
+    {
+      "id": "TR-6",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Model a local bridge and scoped federation under partition",
+      "status": "backlog",
+      "priority": "P1",
+      "effort": "M",
+      "kind": "investigation",
+      "dependsOn": [
+        "TR-4",
+        "TR-5"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/6",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Specify an outbound-only bridge for explicitly paired local nodes, scoped delegated work and versioned snapshots/receipts; standalone Core remains unchanged when disabled."
+          },
+          {
+            "id": "C2",
+            "text": "Use two synthetic nodes with disjoint scopes, one conflicting scope, disconnect/reconnect, old local coordinator and stale results; reject unsafe new shared work and acceptance while retaining recoverable artifacts."
+          },
+          {
+            "id": "C3",
+            "text": "Show no live-state file is synchronized as a competing source of truth; reconcile idempotently using current authority. Distinguish process stop from lost connectivity and document unmanaged writes."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-6.md",
+          "src/local-bridge.mjs",
+          "test/local-bridge.test.mjs"
+        ],
+        "size": {
+          "files": 3,
+          "lines": 450
+        }
+      },
+      "refinement": {
+        "pending": true,
+        "plannedSpec": "docs/specs/TR-6.md",
+        "plannedTests": [
+          "test/local-bridge.test.mjs"
+        ],
+        "missing": [
+          "accepted versioned spec and exact write scope",
+          "executable acceptance tests",
+          "verified dependency and authority evidence",
+          "admission; local conflicts unknown"
+        ]
+      },
+      "externalDep": {
+        "kind": "core_compatibility",
+        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/roadmap.json",
+        "waitingFor": "Verified compatible Core revision and relevant delivered authority/recovery evidence before live activation",
+        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR."
+      },
+      "externalPrerequisites": [
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 190,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/190",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 191,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/191",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 201,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/201",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 202,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/202",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 207,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/207",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 210,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/210",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 192,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/192",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        }
+      ]
+    },
+    {
+      "id": "TR-7",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Prove one remote adapter with explicit provider and turn capabilities",
+      "status": "backlog",
+      "priority": "P1",
+      "effort": "M",
+      "kind": "investigation",
+      "dependsOn": [
+        "TR-3",
+        "TR-5"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/7",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Research current official provider interfaces and permissions, then select one supported path (manual conversation, documented remote task API or MCP) with explicit owner opt-in."
+          },
+          {
+            "id": "C2",
+            "text": "Expose a minimal versioned read/propose/submit adapter against the simulated gateway; preserve Core skill/CLI-first preference and decline unsupported invocation, quota or cancellation capabilities."
+          },
+          {
+            "id": "C3",
+            "text": "Run an adapter contract fixture with missing auth, quota unknown, stale result and cancelled/late response; record limitations. Live provider integration is separate and authorized."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-7.md",
+          "docs/provider-capabilities.md",
+          "src/adapters/",
+          "test/remote-adapter.test.mjs"
+        ],
+        "size": {
+          "files": 5,
+          "lines": 450
+        }
+      },
+      "refinement": {
+        "pending": true,
+        "plannedSpec": "docs/specs/TR-7.md",
+        "plannedTests": [
+          "test/remote-adapter.test.mjs"
+        ],
+        "missing": [
+          "accepted versioned spec and exact write scope",
+          "executable acceptance tests",
+          "verified dependency and authority evidence",
+          "admission; local conflicts unknown"
+        ]
+      },
+      "externalDep": {
+        "kind": "core_compatibility",
+        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/roadmap.json",
+        "waitingFor": "Verified compatible Core revision and relevant delivered authority/recovery evidence before live activation",
+        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR."
+      },
+      "externalPrerequisites": [
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 189,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/189",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 191,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/191",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 206,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/206",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 207,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/207",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        }
+      ]
+    },
+    {
+      "id": "TR-8",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Prototype a mobile supervision view before a native app",
+      "status": "backlog",
+      "priority": "P1",
+      "effort": "S",
+      "kind": "qa_usability",
+      "dependsOn": [
+        "TR-5"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/8",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Design a responsive browser/PWA first-run journey: project state freshness, ready versus pending, turn/PR/CI evidence, blocked approvals and local node connectivity."
+          },
+          {
+            "id": "C2",
+            "text": "Build and test a bounded read-only view using labeled synthetic data, with clear unknown/stale indicators and accessibility/viewport checks; no fake live telemetry."
+          },
+          {
+            "id": "C3",
+            "text": "Specify an authenticated approval flow as a later gated slice. No action button may imply an authority not enforced by the gateway."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-8.md",
+          "panel/",
+          "test/mobile-view.test.mjs"
+        ],
+        "size": {
+          "files": 5,
+          "lines": 450
+        }
+      },
+      "refinement": {
+        "pending": true,
+        "plannedSpec": "docs/specs/TR-8.md",
+        "plannedTests": [
+          "test/mobile-view.test.mjs"
+        ],
+        "missing": [
+          "accepted versioned spec and exact write scope",
+          "executable acceptance tests",
+          "verified dependency and authority evidence",
+          "admission; local conflicts unknown"
+        ]
+      },
+      "externalDep": {
+        "kind": "core_compatibility",
+        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/roadmap.json",
+        "waitingFor": "Verified compatible Core revision and relevant delivered authority/recovery evidence before live activation",
+        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR."
+      },
+      "externalPrerequisites": [
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 193,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/193",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 206,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/206",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        }
+      ]
+    },
+    {
+      "id": "TR-9",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Validate an end-to-end hybrid journey before claiming distributed execution",
+      "status": "backlog",
+      "priority": "P1",
+      "effort": "M",
+      "kind": "eval",
+      "dependsOn": [
+        "TR-3",
+        "TR-6",
+        "TR-7",
+        "TR-8"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/9",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Pre-register a controlled benchmark and failure scenarios comparing manual remote-only work and a scoped hybrid prototype on equivalent tasks; record acceptance, duplicate effects, lost work, operator interventions, review independence and measured latency/cost."
+          },
+          {
+            "id": "C2",
+            "text": "Use synthetic two-node fixtures first: remote review plus independent local task, partition, replay and reconnect with stale results, corrupt state and refused publication; pass the explicit invariants before real integration."
+          },
+          {
+            "id": "C3",
+            "text": "Require delivered compatible Core authority/recovery contracts, independent review and explicit owner permission for any real Mac/provider/credential experiment; report actual limits and negative findings."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-9.md",
+          "docs/research/hybrid-validation.md",
+          "test/hybrid-journey.test.mjs",
+          "test/fixtures/"
+        ],
+        "size": {
+          "files": 5,
+          "lines": 450
+        }
+      },
+      "refinement": {
+        "pending": true,
+        "plannedSpec": "docs/specs/TR-9.md",
+        "plannedTests": [
+          "test/hybrid-journey.test.mjs"
+        ],
+        "missing": [
+          "accepted versioned spec and exact write scope",
+          "executable acceptance tests",
+          "verified dependency and authority evidence",
+          "admission; local conflicts unknown"
+        ]
+      },
+      "externalDep": {
+        "kind": "core_compatibility",
+        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/roadmap.json",
+        "waitingFor": "Verified compatible Core revision and relevant delivered authority/recovery evidence before live activation",
+        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR."
+      },
+      "externalPrerequisites": [
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 188,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/188",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 190,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/190",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 191,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/191",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 192,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/192",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 193,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/193",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 201,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/201",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 202,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/202",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 205,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/205",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 206,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/206",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 207,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/207",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 208,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/208",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 209,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/209",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 210,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/210",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        },
+        {
+          "repository": "crbazevedo/turnmesh",
+          "issue": 211,
+          "url": "https://github.com/crbazevedo/turnmesh/issues/211",
+          "relationship": "design input or live activation prerequisite; verify at refinement",
+          "status": "requires_recheck"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "turnmesh-remote",
+      "name": "TurnMesh Remote",
+      "priority": "P1"
+    }
+  ],
+  "coreReference": {
+    "repository": "crbazevedo/turnmesh",
+    "commit": "d465a071567fae86f64e1f72f5c44b61b3ab6d28",
+    "role": "design and CI compatibility reference, not a stable runtime API"
+  }
+}

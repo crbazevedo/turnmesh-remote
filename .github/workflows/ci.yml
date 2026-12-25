@@ -1,0 +1,62 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: crbazevedo/turnmesh
+          ref: d465a071567fae86f64e1f72f5c44b61b3ab6d28
+          path: .core-reference
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mv .core-reference "$RUNNER_TEMP/turnmesh-core"
+          echo "CORE_DIR=$RUNNER_TEMP/turnmesh-core" >> "$GITHUB_ENV"
+      - run: node --test test/foundation.test.mjs
+      - run: node "$CORE_DIR/src/cli.mjs" roadmap validate roadmap.json
+      - run: node "$CORE_DIR/src/cli.mjs" roadmap export-md roadmap.json > "$RUNNER_TEMP/backlog.md" && cmp BACKLOG.md "$RUNNER_TEMP/backlog.md"
+      - run: node "$CORE_DIR/src/secret-scan.mjs" .
+  land-gate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: crbazevedo/turnmesh
+          ref: d465a071567fae86f64e1f72f5c44b61b3ab6d28
+          path: .core-reference
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mv .core-reference "$RUNNER_TEMP/turnmesh-core"
+          echo "CORE_DIR=$RUNNER_TEMP/turnmesh-core" >> "$GITHUB_ENV"
+      - name: Require one story ID and run the Core land gate
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+        run: |
+          [[ "$TITLE" =~ \(TR-[0-9]+\)$ ]] || { echo "A single TR story ID must end the title"; exit 1; }
+          STORY="${TITLE##*(}"
+          STORY="${STORY%)}"
+          node "$CORE_DIR/src/cli.mjs" land-gate "$STORY" "origin/$BASE"

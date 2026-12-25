@@ -1,0 +1,13 @@
+# TurnMesh Backlog (derived from roadmap.json)
+
+## Remote product and control plane (11% · 1/9)
+### Product foundation and safe hybrid prototype — 11% (1/9)
+- **TR-1** `concluida` `P0` `sdlc` `M` — Establish the optional Remote product charter and repository contract _(https://github.com/crbazevedo/turnmesh-remote/issues/1)_
+- **TR-2** `backlog` `P0` `investigation` `S` [deps: TR-1] — Define the versioned Core boundary and provider capability contract _(https://github.com/crbazevedo/turnmesh-remote/issues/2)_
+- **TR-3** `backlog` `P0` `sdlc` `S` [deps: TR-2] — Record a GitHub-first remote turn without assuming live authority _(https://github.com/crbazevedo/turnmesh-remote/issues/3)_
+- **TR-4** `backlog` `P0` `investigation` `M` [deps: TR-2, TR-3] — Characterize a transactional turn ledger with a single acceptance authority _(https://github.com/crbazevedo/turnmesh-remote/issues/4)_
+- **TR-5** `backlog` `P0` `code` `M` [deps: TR-4] — Design and test a least-privilege gateway before network activation _(https://github.com/crbazevedo/turnmesh-remote/issues/5)_
+- **TR-6** `backlog` `P1` `investigation` `M` [deps: TR-4, TR-5] — Model a local bridge and scoped federation under partition _(https://github.com/crbazevedo/turnmesh-remote/issues/6)_
+- **TR-7** `backlog` `P1` `investigation` `M` [deps: TR-3, TR-5] — Prove one remote adapter with explicit provider and turn capabilities _(https://github.com/crbazevedo/turnmesh-remote/issues/7)_
+- **TR-8** `backlog` `P1` `qa_usability` `S` [deps: TR-5] — Prototype a mobile supervision view before a native app _(https://github.com/crbazevedo/turnmesh-remote/issues/8)_
+- **TR-9** `backlog` `P1` `eval` `M` [deps: TR-3, TR-6, TR-7, TR-8] — Validate an end-to-end hybrid journey before claiming distributed execution _(https://github.com/crbazevedo/turnmesh-remote/issues/9)_
