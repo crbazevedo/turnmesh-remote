@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T22:24:42.947Z",
+  "updatedAt": "2026-12-25T22:52:38.013Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -22,7 +22,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Establish the optional Remote product charter and repository contract",
-      "status": "em_curso",
+      "status": "concluida",
       "priority": "P0",
       "effort": "M",
       "kind": "sdlc",
@@ -68,7 +68,37 @@
         "contextArtifacts": [
           "docs/specs/TR-1.md",
           "test/foundation.test.mjs"
-        ]
+        ],
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/10",
+        "outcome": {
+          "schema": "outcome.v1",
+          "taskId": "TR-1",
+          "reviewer": "Claude Opus 5.6 (Anthropic; session 501aeb25-3c5d-56c2-b153-a4dd45ae31e0)",
+          "independent": true,
+          "commit": "f0a38b4768b4b7d64b9017b0f414b83457e19eab",
+          "at": "2026-12-25T22:35:19Z",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          }
+        },
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/10#pullrequestreview-6510741757",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/51857236402"
+        ],
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state and accepted Remote charter",
+          "authorization": "Owner-authorized one-PR exception, conditional on final CI and squash merge.",
+          "authorizationReceipt": "https://github.com/crbazevedo/turnmesh-remote/pull/10#issuecomment-8078377826",
+          "liveState": "unknown",
+          "leaseChanged": false
+        }
       }
     },
     {

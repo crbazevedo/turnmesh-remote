@@ -1,8 +1,8 @@
 # TurnMesh Backlog (derived from roadmap.json)
 
-## Remote product and control plane (0% · 0/9)
-### Product foundation and safe hybrid prototype — 0% (0/9)
-- **TR-1** `em_curso` `P0` `sdlc` `M` — Establish the optional Remote product charter and repository contract _(https://github.com/crbazevedo/turnmesh-remote/issues/1)_
+## Remote product and control plane (11% · 1/9)
+### Product foundation and safe hybrid prototype — 11% (1/9)
+- **TR-1** `concluida` `P0` `sdlc` `M` — Establish the optional Remote product charter and repository contract _(https://github.com/crbazevedo/turnmesh-remote/issues/1)_
 - **TR-2** `backlog` `P0` `investigation` `S` [deps: TR-1] — Define the versioned Core boundary and provider capability contract _(https://github.com/crbazevedo/turnmesh-remote/issues/2)_
 - **TR-3** `backlog` `P0` `sdlc` `S` [deps: TR-2] — Record a GitHub-first remote turn without assuming live authority _(https://github.com/crbazevedo/turnmesh-remote/issues/3)_
 - **TR-4** `backlog` `P0` `investigation` `M` [deps: TR-2, TR-3] — Characterize a transactional turn ledger with a single acceptance authority _(https://github.com/crbazevedo/turnmesh-remote/issues/4)_
