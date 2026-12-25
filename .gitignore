@@ -1,0 +1,11 @@
+.core-reference/
+node_modules/
+.env
+.env.*
+!.env.example
+.turnmesh/
+jobs/
+events.jsonl
+pointers.json
+last-*.json
+usage-ledger.jsonl
