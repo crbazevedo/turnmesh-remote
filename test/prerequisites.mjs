@@ -75,6 +75,9 @@ test('C3 issue 13 regressions fail in the same check used on the real roadmap', 
   const first = roadmap(), s = story(first, 2)
   // Model only TR-2 in this pre-delivery fixture.
   story(first, 3).status = 'backlog'
+  story(first, 4).status = 'backlog'
+  delete story(first, 4).admission
+  delete story(first, 4).execution
   s.status = 'pronta'
   s.refinement.pending = false
   assert.throws(() => checkPrerequisites(first), /admission|refinement/)
@@ -109,6 +112,9 @@ test('C3 trusted mock admission, refinement, dependencies and contract drift', a
   const d = roadmap(), s = story(d, 2)
   s.status = 'pronta'
   story(d, 3).status = 'backlog'
+  story(d, 4).status = 'backlog'
+  delete story(d, 4).admission
+  delete story(d, 4).execution
   delete story(d, 3).admission
   delete story(d, 3).execution
   Object.assign(s.refinement, { pending: false, missing: [], spec: s.refinement.plannedSpec, tests: s.refinement.plannedTests })

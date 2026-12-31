@@ -33,6 +33,8 @@ export function turnManifest(s, read) {
 function receipt(s, read) {
   const bytes = trusted(grant)
   assert.deepEqual(read(grant), bytes, 'changed admission record')
+  // TR-26 pins today's policy separately. Keep the accepted TR-3 grant immutable.
+  assert.equal(hash(bytes), '7b223c9d677b42710b2a91f4554d2c6c86f265d81298310317693988b7c888d2')
   const r = JSON.parse(bytes)
   const gap = 'Separate offline admission and conflict check for TR-3. TR-2 admission cannot be reused.'
   assert.deepEqual(s.refinement.missing, s.status === 'backlog' ? [gap] : [], 'unexpected admission gap')
@@ -43,7 +45,8 @@ function receipt(s, read) {
     schema: 'remote-admission.v1', id: 'TR-22.TR-3.offline.1', repository, revision,
     story: 'TR-3', use: 'offline-turn', observation,
     inputs: digest(inputs), key: admissionKey(inputs, observation),
-    policy: m.policy, spec: hash(m.spec.bytes), test: hash(m.tests[0].bytes),
+    policy: '0baacbd28157d5ea6da0229b69b0c14ff29f82b271ddfd53438ae4cf56a24b1b',
+    spec: hash(m.spec.bytes), test: hash(m.tests[0].bytes),
     coreContract: r.coreContract
   }, 'turn admission drift')
   // The coordinator compares this to contractDigest from the isolated observation.
