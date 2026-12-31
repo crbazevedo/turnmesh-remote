@@ -1,7 +1,7 @@
 # TurnMesh Backlog (derived from roadmap.json)
 
-## Remote product and control plane (10% · 1/10)
-### Product foundation and safe hybrid prototype — 10% (1/10)
+## Remote product and control plane (20% · 2/10)
+### Product foundation and safe hybrid prototype — 20% (2/10)
 - **TR-1** `concluida` `P0` `sdlc` `M` — Establish the optional Remote product charter and repository contract _(https://github.com/crbazevedo/turnmesh-remote/issues/1)_
 - **TR-2** `backlog` `P0` `investigation` `S` [deps: TR-1] — Define the versioned Core boundary and provider capability contract _(https://github.com/crbazevedo/turnmesh-remote/issues/2)_
 - **TR-3** `backlog` `P0` `sdlc` `S` [deps: TR-2] — Record a GitHub-first remote turn without assuming live authority _(https://github.com/crbazevedo/turnmesh-remote/issues/3)_
@@ -11,4 +11,4 @@
 - **TR-7** `backlog` `P1` `investigation` `M` [deps: TR-3, TR-5] — Prove one remote adapter with explicit provider and turn capabilities _(https://github.com/crbazevedo/turnmesh-remote/issues/7)_
 - **TR-8** `backlog` `P1` `qa_usability` `S` [deps: TR-5] — Prototype a mobile supervision view before a native app _(https://github.com/crbazevedo/turnmesh-remote/issues/8)_
 - **TR-9** `backlog` `P1` `eval` `M` [deps: TR-3, TR-6, TR-7, TR-8] — Validate an end-to-end hybrid journey before claiming distributed execution _(https://github.com/crbazevedo/turnmesh-remote/issues/9)_
-- **TR-13** `backlog` `P0` `sdlc` `M` [deps: TR-1] — Make external Core prerequisites decidable by stage _(https://github.com/crbazevedo/turnmesh-remote/issues/13)_
+- **TR-13** `concluida` `P0` `sdlc` `M` [deps: TR-1] — Make external Core prerequisites decidable by stage _(https://github.com/crbazevedo/turnmesh-remote/issues/13)_

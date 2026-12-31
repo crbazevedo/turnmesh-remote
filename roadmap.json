@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T08:33:21.000Z",
+  "updatedAt": "2026-12-31T08:37:16.995Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -945,7 +945,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Make external Core prerequisites decidable by stage",
-      "status": "backlog",
+      "status": "concluida",
       "priority": "P0",
       "effort": "M",
       "kind": "sdlc",
@@ -988,11 +988,49 @@
           "test/foundation.test.mjs"
         ],
         "baseline": "c15b5b99aceda2fb3c1a8f723144da28d878a2f9",
-        "missing": [
-          "Independent review and remote gates. Operational checks pending."
-        ],
+        "missing": [],
         "testFirst": "39b834e342668935a7c4c1fdd32bc47f7cc2dabb",
         "baselineResult": "Four original tests passed and five new tests failed before the checker existed."
+      },
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2026-12-31T08:36:57Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions audit13 and proof13",
+          "independent": false,
+          "commit": "b3bd740ae9464aab6e06325da1bb82af4543862a",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-13"
+        },
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/16",
+        "contextArtifacts": [
+          "docs/specs/TR-13.md",
+          "test/prerequisites.mjs",
+          "test/foundation.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/16#pullrequestreview-6572118012",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/16#pullrequestreview-6572122560",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/52932227702"
+        ],
+        "limitations": "Two fresh same-vendor COMMENTED reviews, no blockers. Reviewed Core delivery at 2a6d8422. Offline policy only. No runtime compatibility or live authorization. Future admissions and evidence refresh require separate review.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "c15b5b99aceda2fb3c1a8f723144da28d878a2f9",
+          "confirmedHead": "b3bd740ae9464aab6e06325da1bb82af4543862a",
+          "liveState": "Owner confirmed no coordinator or competing Remote work for this round.",
+          "authorization": "Owner authorized serial remote squash for TR-13 implementation and TR-2 refinement with green CI and land gates. No live access or activation. Local obligations remain pending.",
+          "leaseChanged": false
+        }
       }
     }
   ],
