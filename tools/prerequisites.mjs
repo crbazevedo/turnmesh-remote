@@ -85,7 +85,7 @@ export function admissionKey(story, revision) {
   return createHash('sha256').update(JSON.stringify(inputs)).digest('hex')
 }
 
-// Foundation CI supplies no admissions. Future receipts require separate review.
+// The caller supplies separately reviewed receipts. Default to an empty set.
 // Never read them from the candidate roadmap. Tests pass a disposable Set.
 export function checkPrerequisites(doc, admissions = new Set()) {
   assert.equal(doc.coreReference.repository, repository)
@@ -97,6 +97,7 @@ export function checkPrerequisites(doc, admissions = new Set()) {
     if (!Object.hasOwn(rules, s.id))
       assert.ok(!Object.hasOwn(s, 'externalPrerequisites') && !Object.hasOwn(s, 'externalDep'), s.id + ' unclassified')
   }
+  const requiredAdmissions = []
   for (const [id, rule] of Object.entries(rules)) {
     const s = stories.get(id)
     assert.ok(s, id + ' missing')
@@ -122,6 +123,8 @@ export function checkPrerequisites(doc, admissions = new Set()) {
     assert.ok(Array.isArray(r.tests) && r.tests.length && r.tests.every(p => s.contract.writeScope.includes(p)),
       id + ' refinement tests')
     assert.deepEqual(r.tests, r.plannedTests, id + ' required tests')
-    assert.ok(admissions.has(admissionKey(s, observation.commit)), id + ' missing admission')
+    requiredAdmissions.push(s)
   }
+  for (const s of requiredAdmissions)
+    assert.ok(admissions.has(admissionKey(s, observation.commit)), s.id + ' missing admission')
 }

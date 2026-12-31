@@ -1,0 +1,130 @@
+// Offline TR-2 only. Run the transition check from the coordinator's trusted base.
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { pathToFileURL } from 'node:url'
+import { admissionKey, checkPrerequisites } from './prerequisites.mjs'
+
+const grant = 'tools/admissions/TR-2.json'
+const report = 'docs/core-boundary.md'
+const spec = 'docs/specs/TR-2.md'
+const test = 'test/core-boundary.test.mjs'
+const repository = 'crbazevedo/turnmesh-remote'
+const revision = 'ce1bdb2bbadd0639f974f69c6c58451453b8c67e'
+const observation = '2a6d8422703a6d7df01fbaa524b5fff0b197ad71'
+const trusted = path => readFileSync(new URL('../' + path, import.meta.url))
+const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+const digest = value => hash(JSON.stringify(value))
+const story = d => d.stories.find(s => s.id === 'TR-2')
+const offline = Object.freeze({ liveAuthorized: false })
+export const protectedPaths = Object.freeze([
+  'tools/admission.mjs', 'tools/prerequisites.mjs', 'test/foundation.test.mjs',
+  'test/admission.test.mjs', 'test/prerequisites.mjs', '.github/workflows/ci.yml'
+])
+
+// Only the two explicitly resolved gaps may be cleared for this admission.
+function approved(s) {
+  const { status, admission, execution, ...inputs } = s
+  return { ...inputs, refinement: { ...s.refinement, missing: [] } }
+}
+
+export function manifest(s, read) {
+  return {
+    schema: 'contract.v1', repository, story: 'TR-2', revision,
+    policy: digest(protectedPaths.map(p => [p, hash(read(p))])),
+    ...s.contract,
+    spec: { path: spec, bytes: read(spec) },
+    tests: [{ id: 'boundary', path: test, bytes: read(test) }]
+  }
+}
+
+function receipt(s, read) {
+  const bytes = trusted(grant)
+  assert.deepEqual(read(grant), bytes, 'changed admission record')
+  const r = JSON.parse(bytes)
+  const m = manifest(s, read)
+  assert.deepEqual(r, {
+    schema: 'remote-admission.v1', id: 'TR-18.TR-2.offline.1', repository, revision,
+    story: 'TR-2', use: 'offline-investigation', observation,
+    inputs: digest(approved(s)), key: admissionKey(approved(s), observation),
+    policy: m.policy, spec: hash(m.spec.bytes), test: hash(m.tests[0].bytes),
+    coreContract: r.coreContract
+  }, 'approval drift')
+  // Cross-check coreContract with the separate Core experiment before landing.
+  assert.match(r.coreContract, /^[a-f0-9]{64}$/)
+  return r
+}
+
+export function checkOffline(d, read) {
+  const s = story(d)
+  const r = receipt(s, read)
+  if (s.status === 'backlog') {
+    assert.equal(s.admission, undefined)
+    checkPrerequisites(d)
+    return offline
+  }
+  assert.ok(['revisao', 'concluida'].includes(s.status))
+  assert.equal(d.stories.find(x => x.id === 'TR-18')?.status, 'concluida')
+  assert.equal(s.admission, r.id)
+  assert.equal(s.assignment, undefined)
+  checkPrerequisites(d, new Set([r.key]))
+  assert.ok(read(report).toString().trim(), 'empty delivery')
+  if (s.status === 'revisao') assert.equal(s.execution, undefined)
+  else {
+    const e = s.execution
+    assert.equal(e.scope, r.use)
+    assert.equal(e.outcome.schema, 'outcome.v1')
+    assert.equal(e.outcome.taskId, s.id)
+    assert.match(e.outcome.commit, /^[0-9a-f]{40}$/)
+    assert.equal(e.outcome.corrected.testsPassed, true)
+    assert.equal(e.outcome.corrected.openFindings, 0)
+  }
+  return offline
+}
+
+// Read only immutable Git objects. No checkout or evaluation of candidate code.
+export function checkTransition(repo, base, head, reviewed) {
+  const git = (...args) => execFileSync('git', ['--no-replace-objects', '-C', repo, ...args])
+  const text = (...args) => git(...args).toString().trim()
+  function snapshot(sha) {
+    assert.match(sha, /^[a-f0-9]{40}$/)
+    assert.equal(text('cat-file', '-t', sha), 'commit')
+    const read = path => {
+      const entry = text('ls-tree', sha, '--', path)
+      assert.ok(entry.startsWith('100644 blob ') && entry.endsWith('\t' + path), path)
+      return git('cat-file', 'blob', sha + ':' + path)
+    }
+    for (const p of [...protectedPaths, grant]) assert.deepEqual(read(p), trusted(p), p)
+    const raw = read('roadmap.json')
+    const d = JSON.parse(raw)
+    assert.deepEqual(raw, Buffer.from(JSON.stringify(d, null, 2) + '\n'), 'noncanonical roadmap')
+    checkOffline(d, read)
+    return { d, s: story(d), read }
+  }
+  for (const sha of [base, reviewed, head]) assert.match(sha, /^[a-f0-9]{40}$/)
+  assert.notEqual(base, reviewed)
+  git('merge-base', '--is-ancestor', base, reviewed)
+  assert.equal(text('rev-list', '--merges', base + '..' + reviewed), '')
+  assert.equal(text('show', '-s', '--format=%P', head), reviewed, 'expected bookkeeping only')
+  const before = snapshot(base), proposal = snapshot(reviewed), final = snapshot(head)
+  assert.equal(before.s.status, 'backlog')
+  assert.equal(proposal.s.status, 'revisao')
+  assert.equal(final.s.status, 'concluida')
+  assert.equal(final.s.execution.outcome.commit, reviewed)
+  const changes = (a, b) => text('diff-tree', '--no-renames', '--name-only', '-r', a, b).split('\n')
+  const bookkeeping = ['BACKLOG.md', 'roadmap.json']
+  assert.equal(text('ls-tree', base, '--', report), '')
+  assert.ok(changes(base, reviewed).every(p => [...bookkeeping, report].includes(p)))
+  assert.ok(changes(reviewed, head).every(p => bookkeeping.includes(p)))
+  assert.deepEqual(proposal.read(report), final.read(report))
+  const rest = ({ updatedAt, stories, ...fields }) => ({ ...fields, stories: stories.filter(x => x.id !== 'TR-2') })
+  assert.deepEqual(rest(before.d), rest(proposal.d))
+  assert.deepEqual(rest(before.d), rest(final.d))
+  return offline
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  assert.equal(process.argv.length, 6, 'expected repository, base, head, reviewed')
+  console.log(JSON.stringify(checkTransition(...process.argv.slice(2))))
+}

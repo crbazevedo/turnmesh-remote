@@ -61,7 +61,7 @@ test('C2 read trusted base and reviewed Git objects separately from the candidat
   function commit() {
     put('roadmap.json', JSON.stringify(d, null, 2) + '\n')
     git('add', '-A')
-    git('-c', 'user.name=fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'fixture')
+    git('-c', 'user.name=fixture', '-c', 'user.email=fixture.invalid', 'commit', '-qm', 'fixture')
     return git('rev-parse', 'HEAD')
   }
   s.status = 'backlog'
