@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T11:37:17.677Z",
+  "updatedAt": "2026-12-31T12:58:03.574Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -272,6 +272,10 @@
           {
             "id": "C3",
             "text": "Reject missing/changed/duplicate evidence and record a pending local reconciliation; no shared live dispatch, automated merge or invented quota."
+          },
+          {
+            "id": "C4",
+            "text": "Run a blind third session with only the repository and TR-3 as discovery inputs. Score the first response against a precommitted key for independent recovery, tamper detection, outstanding gates and no unauthorized action."
           }
         ],
         "writeScope": [
@@ -286,17 +290,19 @@
         }
       },
       "refinement": {
-        "pending": true,
+        "pending": false,
         "plannedSpec": "docs/specs/TR-3.md",
         "plannedTests": [
           "test/remote-turn.test.mjs"
         ],
         "missing": [
-          "accepted versioned spec and exact write scope",
-          "executable acceptance tests",
-          "verified dependency and authority evidence",
-          "admission; local conflicts unknown"
-        ]
+          "Separate offline admission and conflict check for TR-3. TR-2 admission cannot be reused."
+        ],
+        "spec": "docs/specs/TR-3.md",
+        "tests": [
+          "test/remote-turn.test.mjs"
+        ],
+        "testFirst": "7511700a418f383fe39023e8152bf38395480d4b"
       },
       "externalDep": {
         "kind": "core_compatibility",
