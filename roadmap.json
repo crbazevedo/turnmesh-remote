@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T11:32:21.690Z",
+  "updatedAt": "2026-12-31T11:34:26.898Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -106,7 +106,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Define the versioned Core boundary and provider capability contract",
-      "status": "backlog",
+      "status": "revisao",
       "priority": "P0",
       "effort": "S",
       "kind": "investigation",
@@ -145,10 +145,7 @@
         "plannedTests": [
           "test/core-boundary.test.mjs"
         ],
-        "missing": [
-          "Verify the Core #205 boundary for the selected implementation revision. Delivery evidence alone is insufficient.",
-          "Recheck conflicts and obtain explicit implementation admission. The refinement review covers the spec and tests only."
-        ],
+        "missing": [],
         "spec": "docs/specs/TR-2.md",
         "tests": [
           "test/core-boundary.test.mjs"
@@ -202,55 +199,7 @@
           "evidence": "https://github.com/crbazevedo/turnmesh/commit/0239c6b5d12751251bd3eab8e2d9709f3812b1cf"
         }
       ],
-      "execution": {
-        "outcome": {
-          "schema": "outcome.v1",
-          "at": "2026-12-31T08:48:16Z",
-          "reviewer": "Codex/OpenAI — separate non-author sessions notice2 and verify2 after contract2 and cases2",
-          "independent": false,
-          "commit": "11f171de2297a876091c80240151a457993713e0",
-          "raw": {
-            "testsPassed": true,
-            "confirmedFindings": 1
-          },
-          "corrected": {
-            "testsPassed": true,
-            "openFindings": 0,
-            "reReviewed": true
-          },
-          "taskId": "TR-2"
-        },
-        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/17",
-        "contextArtifacts": [
-          "docs/specs/TR-2.md",
-          "test/core-boundary.test.mjs"
-        ],
-        "outputArtifacts": [
-          "https://github.com/crbazevedo/turnmesh-remote/pull/17#pullrequestreview-6572209362",
-          "https://github.com/crbazevedo/turnmesh-remote/pull/17#pullrequestreview-6572212178",
-          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/52933866883"
-        ],
-        "limitations": "Refinement only. Test double and historical CLI probes, no runtime acceptance. The two focused re-reviews cleared F1. This receipt confers no admission, dispatch or live authority. Delivery requires a new review and outcome.",
-        "reconciliation": {
-          "status": "pending",
-          "scope": "local operational state",
-          "integrationBase": "978ea4baba8a3291c844e4bb56b4b716c9a9011a",
-          "confirmedHead": "11f171de2297a876091c80240151a457993713e0",
-          "liveState": "Owner confirmed no coordinator or competing Remote work for this round.",
-          "authorization": "Owner authorized serial remote squash for TR-13 implementation and TR-2 refinement with green CI and land gates. No live access or activation. Local obligations remain pending.",
-          "leaseChanged": false
-        },
-        "scope": "refinement-only",
-        "testFirst": "1f88ee002bc528e947381a6abab26dba4f28cd0d",
-        "initialReview": {
-          "commit": "dd412de0855712ff120b68f03e821fbc24282d02",
-          "artifacts": [
-            "https://github.com/crbazevedo/turnmesh-remote/pull/17#pullrequestreview-6572182206",
-            "https://github.com/crbazevedo/turnmesh-remote/pull/17#pullrequestreview-6572186429"
-          ],
-          "finding": "F1. The temporary source copy omitted the license. Reproduced missing file before correction. Verified the exact pinned bytes on all five CLI calls after correction."
-        }
-      }
+      "admission": "TR-18.TR-2.offline.1"
     },
     {
       "id": "TR-3",
