@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T08:31:35.592Z",
+  "updatedAt": "2026-12-31T08:33:21.000Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -154,38 +154,43 @@
       },
       "externalDep": {
         "kind": "core_compatibility",
-        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/roadmap.json",
+        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/main/roadmap.json",
         "waitingFor": "Verified compatible Core revision and relevant delivered authority/recovery evidence before live activation",
-        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR."
+        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR.",
+        "stage": "implementation"
       },
       "externalPrerequisites": [
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 185,
           "url": "https://github.com/crbazevedo/turnmesh/issues/185",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "design",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/5d7feebe1fdc463721437101d49b81afc2009858"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 190,
           "url": "https://github.com/crbazevedo/turnmesh/issues/190",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "design",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/9e2deed295381bc9b4e2a8ebec3f8433e7917d16"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 205,
           "url": "https://github.com/crbazevedo/turnmesh/issues/205",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/784d0a85224e86881a377968ad516c26a2998b91"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 206,
           "url": "https://github.com/crbazevedo/turnmesh/issues/206",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "design",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/0239c6b5d12751251bd3eab8e2d9709f3812b1cf"
         }
       ]
     },
@@ -243,31 +248,35 @@
       },
       "externalDep": {
         "kind": "core_compatibility",
-        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/roadmap.json",
+        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/main/roadmap.json",
         "waitingFor": "Verified compatible Core revision and relevant delivered authority/recovery evidence before live activation",
-        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR."
+        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR.",
+        "stage": "implementation"
       },
       "externalPrerequisites": [
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 185,
           "url": "https://github.com/crbazevedo/turnmesh/issues/185",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "design",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/5d7feebe1fdc463721437101d49b81afc2009858"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 205,
           "url": "https://github.com/crbazevedo/turnmesh/issues/205",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/784d0a85224e86881a377968ad516c26a2998b91"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 206,
           "url": "https://github.com/crbazevedo/turnmesh/issues/206",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/0239c6b5d12751251bd3eab8e2d9709f3812b1cf"
         }
       ]
     },
@@ -325,52 +334,59 @@
       },
       "externalDep": {
         "kind": "core_compatibility",
-        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/roadmap.json",
+        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/main/roadmap.json",
         "waitingFor": "Verified compatible Core revision and relevant delivered authority/recovery evidence before live activation",
-        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR."
+        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR.",
+        "stage": "implementation"
       },
       "externalPrerequisites": [
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 186,
           "url": "https://github.com/crbazevedo/turnmesh/issues/186",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/7a4da9851a9d98ccd4dfcb77b76f269ec90ecba5"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 188,
           "url": "https://github.com/crbazevedo/turnmesh/issues/188",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "design",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/6adce3cccce8faf7032595a9a58e2438a72d0efe"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 190,
           "url": "https://github.com/crbazevedo/turnmesh/issues/190",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "design",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/9e2deed295381bc9b4e2a8ebec3f8433e7917d16"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 201,
           "url": "https://github.com/crbazevedo/turnmesh/issues/201",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/ccbc15bc6e32e1d2539dceb26707c67f23a93046"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 202,
           "url": "https://github.com/crbazevedo/turnmesh/issues/202",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/4ee1494fec37641daf15fb0deef7dee4688299bf"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 207,
           "url": "https://github.com/crbazevedo/turnmesh/issues/207",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/0e0a8770b74c02f3238bf91b756d174839ea2ce4"
         }
       ]
     },
@@ -427,38 +443,42 @@
       },
       "externalDep": {
         "kind": "core_compatibility",
-        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/roadmap.json",
+        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/main/roadmap.json",
         "waitingFor": "Verified compatible Core revision and relevant delivered authority/recovery evidence before live activation",
-        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR."
+        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR.",
+        "stage": "implementation"
       },
       "externalPrerequisites": [
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 205,
           "url": "https://github.com/crbazevedo/turnmesh/issues/205",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/784d0a85224e86881a377968ad516c26a2998b91"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 206,
           "url": "https://github.com/crbazevedo/turnmesh/issues/206",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "design",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/0239c6b5d12751251bd3eab8e2d9709f3812b1cf"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 207,
           "url": "https://github.com/crbazevedo/turnmesh/issues/207",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/0e0a8770b74c02f3238bf91b756d174839ea2ce4"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 208,
           "url": "https://github.com/crbazevedo/turnmesh/issues/208",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "live",
+          "status": "pending"
         }
       ]
     },
@@ -516,59 +536,65 @@
       },
       "externalDep": {
         "kind": "core_compatibility",
-        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/roadmap.json",
+        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/main/roadmap.json",
         "waitingFor": "Verified compatible Core revision and relevant delivered authority/recovery evidence before live activation",
-        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR."
+        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR.",
+        "stage": "implementation"
       },
       "externalPrerequisites": [
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 190,
           "url": "https://github.com/crbazevedo/turnmesh/issues/190",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "design",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/9e2deed295381bc9b4e2a8ebec3f8433e7917d16"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 191,
           "url": "https://github.com/crbazevedo/turnmesh/issues/191",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "design",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/64f601d9cda398ff79c83f0e14d11f454ea49c99"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 201,
           "url": "https://github.com/crbazevedo/turnmesh/issues/201",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/ccbc15bc6e32e1d2539dceb26707c67f23a93046"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 202,
           "url": "https://github.com/crbazevedo/turnmesh/issues/202",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/4ee1494fec37641daf15fb0deef7dee4688299bf"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 207,
           "url": "https://github.com/crbazevedo/turnmesh/issues/207",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/0e0a8770b74c02f3238bf91b756d174839ea2ce4"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 210,
           "url": "https://github.com/crbazevedo/turnmesh/issues/210",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "live",
+          "status": "pending"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 192,
           "url": "https://github.com/crbazevedo/turnmesh/issues/192",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "live",
+          "status": "pending"
         }
       ]
     },
@@ -627,38 +653,43 @@
       },
       "externalDep": {
         "kind": "core_compatibility",
-        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/roadmap.json",
+        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/main/roadmap.json",
         "waitingFor": "Verified compatible Core revision and relevant delivered authority/recovery evidence before live activation",
-        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR."
+        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR.",
+        "stage": "implementation"
       },
       "externalPrerequisites": [
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 189,
           "url": "https://github.com/crbazevedo/turnmesh/issues/189",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "design",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/aadcd43edb3edab3fbaad39a954b233e25ca502f"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 191,
           "url": "https://github.com/crbazevedo/turnmesh/issues/191",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/64f601d9cda398ff79c83f0e14d11f454ea49c99"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 206,
           "url": "https://github.com/crbazevedo/turnmesh/issues/206",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "design",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/0239c6b5d12751251bd3eab8e2d9709f3812b1cf"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 207,
           "url": "https://github.com/crbazevedo/turnmesh/issues/207",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/0e0a8770b74c02f3238bf91b756d174839ea2ce4"
         }
       ]
     },
@@ -715,24 +746,26 @@
       },
       "externalDep": {
         "kind": "core_compatibility",
-        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/roadmap.json",
+        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/main/roadmap.json",
         "waitingFor": "Verified compatible Core revision and relevant delivered authority/recovery evidence before live activation",
-        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR."
+        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR.",
+        "stage": "implementation"
       },
       "externalPrerequisites": [
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 193,
           "url": "https://github.com/crbazevedo/turnmesh/issues/193",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "advisory",
+          "status": "pending"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 206,
           "url": "https://github.com/crbazevedo/turnmesh/issues/206",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "design",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/0239c6b5d12751251bd3eab8e2d9709f3812b1cf"
         }
       ]
     },
@@ -793,108 +826,117 @@
       },
       "externalDep": {
         "kind": "core_compatibility",
-        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/roadmap.json",
+        "statusUrl": "https://github.com/crbazevedo/turnmesh/blob/main/roadmap.json",
         "waitingFor": "Verified compatible Core revision and relevant delivered authority/recovery evidence before live activation",
-        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR."
+        "context": "Design/mock refinement may proceed; no live shared-state activation based on an issue or draft PR.",
+        "stage": "implementation"
       },
       "externalPrerequisites": [
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 188,
           "url": "https://github.com/crbazevedo/turnmesh/issues/188",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "design",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/6adce3cccce8faf7032595a9a58e2438a72d0efe"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 190,
           "url": "https://github.com/crbazevedo/turnmesh/issues/190",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "design",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/9e2deed295381bc9b4e2a8ebec3f8433e7917d16"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 191,
           "url": "https://github.com/crbazevedo/turnmesh/issues/191",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/64f601d9cda398ff79c83f0e14d11f454ea49c99"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 192,
           "url": "https://github.com/crbazevedo/turnmesh/issues/192",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "live",
+          "status": "pending"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 193,
           "url": "https://github.com/crbazevedo/turnmesh/issues/193",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "pending"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 201,
           "url": "https://github.com/crbazevedo/turnmesh/issues/201",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/ccbc15bc6e32e1d2539dceb26707c67f23a93046"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 202,
           "url": "https://github.com/crbazevedo/turnmesh/issues/202",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/4ee1494fec37641daf15fb0deef7dee4688299bf"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 205,
           "url": "https://github.com/crbazevedo/turnmesh/issues/205",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/784d0a85224e86881a377968ad516c26a2998b91"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 206,
           "url": "https://github.com/crbazevedo/turnmesh/issues/206",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "design",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/0239c6b5d12751251bd3eab8e2d9709f3812b1cf"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 207,
           "url": "https://github.com/crbazevedo/turnmesh/issues/207",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "implementation",
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/0e0a8770b74c02f3238bf91b756d174839ea2ce4"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 208,
           "url": "https://github.com/crbazevedo/turnmesh/issues/208",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "live",
+          "status": "pending"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 209,
           "url": "https://github.com/crbazevedo/turnmesh/issues/209",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "live",
+          "status": "pending"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 210,
           "url": "https://github.com/crbazevedo/turnmesh/issues/210",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "live",
+          "status": "pending"
         },
         {
           "repository": "crbazevedo/turnmesh",
           "issue": 211,
           "url": "https://github.com/crbazevedo/turnmesh/issues/211",
-          "relationship": "design input or live activation prerequisite; verify at refinement",
-          "status": "requires_recheck"
+          "relationship": "live",
+          "status": "pending"
         }
       ]
     },
@@ -947,8 +989,10 @@
         ],
         "baseline": "c15b5b99aceda2fb3c1a8f723144da28d878a2f9",
         "missing": [
-          "Remote implementation and review. Local reconciliation remains pending."
-        ]
+          "Independent review and remote gates. Operational checks pending."
+        ],
+        "testFirst": "39b834e342668935a7c4c1fdd32bc47f7cc2dabb",
+        "baselineResult": "Four original tests passed and five new tests failed before the checker existed."
       }
     }
   ],
@@ -963,5 +1007,10 @@
     "repository": "crbazevedo/turnmesh",
     "commit": "d465a071567fae86f64e1f72f5c44b61b3ab6d28",
     "role": "design and CI compatibility reference, not a stable runtime API"
+  },
+  "coreObservation": {
+    "commit": "2a6d8422703a6d7df01fbaa524b5fff0b197ad71",
+    "roadmapBlob": "2519be2ee83133993fccd9008e3a610ee3a338e2",
+    "scope": "delivery-only"
   }
 }

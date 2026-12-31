@@ -95,6 +95,8 @@ test('C3 cumulative stages preserve mock work, require the benchmark and never a
   assert.deepEqual(missing(9, 'implementation'), [193])
   assert.deepEqual(missing(9, 'live'), [192,193,208,209,210,211])
   edge(d, 4, 190).status = 'pending'
+  assert.throws(() => missing(4, 'implementation'), /evidence/)
+  delete edge(d, 4, 190).evidence
   assert.deepEqual(missing(4, 'implementation'), [190])
   assert.throws(() => missing(2, 'unknown'))
   assert.equal(assessStage(story(d, 2), 'live').liveAuthorized, false)
