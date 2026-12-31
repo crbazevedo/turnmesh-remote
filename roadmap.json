@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T11:29:01.130Z",
+  "updatedAt": "2026-12-31T11:32:21.690Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1096,7 +1096,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Bind one offline investigation to prior approval and verified artifacts",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P0",
       "effort": "M",
       "kind": "sdlc",
@@ -1144,6 +1144,48 @@
         "missing": [],
         "testFirst": "56ae68b50b50b976026c5bde0b009ae408c72ece",
         "baselineResult": "9 foundation and 4 focused tests passed. Three new tests failed on the missing checker."
+      },
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2026-12-31T11:32:06Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions base18 and proof18",
+          "independent": false,
+          "commit": "7064f19c1b975abc27c51379877f869f99416e53",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-18"
+        },
+        "scope": "offline-admission",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/19",
+        "contextArtifacts": [
+          "docs/specs/TR-18.md",
+          "tools/admissions/TR-2.json",
+          "test/admission.test.mjs",
+          "test/foundation.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/19#pullrequestreview-6573610166",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/19#pullrequestreview-6573612998",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/52956635116"
+        ],
+        "limitations": "Owner-authorized offline TR-2 investigation only after merge. The coordinator must check the trusted base independently of candidate CI. Historical pin unchanged. Core guard fixtures do not establish production authority.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "ce1bdb2bbadd0639f974f69c6c58451453b8c67e",
+          "confirmedHead": "7064f19c1b975abc27c51379877f869f99416e53",
+          "liveState": "Owner confirmed no Remote coordinator or concurrent work for this round.",
+          "authorization": "Owner authorized separate remote squashes for TR-18 and TR-2 with green checks, reviews and pending local reconciliation. No live changes.",
+          "leaseChanged": false
+        }
       }
     }
   ],
