@@ -1,4 +1,6 @@
-import { checkPrerequisites } from '../tools/prerequisites.mjs'
+import { checkOffline } from '../tools/admission.mjs'
+import './core-boundary.test.mjs'
+import './admission.test.mjs'
 import './prerequisites.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -72,7 +74,7 @@ test('T4: pinned Core validates contracts and exact backlog; negative readiness 
   assert.equal(renderBacklogMarkdown(doc), read('BACKLOG.md'))
   for (let n = 1; n <= 9; n++) assert.equal(doc.stories.filter(s => s.id === 'TR-' + n).length, 1)
   checkIntake(doc)
-  checkPrerequisites(doc)
+  checkOffline(doc, path => readFileSync(new URL(path, root)))
   for (const s of doc.stories) assert.equal(admitTask({ ...s.contract, taskId: s.id }).action, 'admit', s.id)
   const bad = structuredClone(doc)
   bad.stories.find(s => s.id === 'TR-2').dependsOn.push('TR-unknown')
