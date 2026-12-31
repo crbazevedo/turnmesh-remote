@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T13:36:23.553Z",
+  "updatedAt": "2026-12-31T13:42:53.815Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1232,7 +1232,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Bind the TR-3 offline turn to its own admission and blind evidence",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P0",
       "effort": "M",
       "kind": "sdlc",
@@ -1280,6 +1280,54 @@
         "baseline": "67c22002f8193af501f07ced928301f3e6fdd0fe",
         "testFirst": "4b1d8060f65755e69daa4f7b9e7e37080633a3bf",
         "missing": []
+      },
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2026-12-31T13:42:38Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions gap22 and replay22 after policy22 and transition22",
+          "independent": false,
+          "commit": "9d31df9eca76ee9d682d92a7206f18172d99a120",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 1
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": true
+          },
+          "taskId": "TR-22"
+        },
+        "scope": "offline-admission",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/23",
+        "contextArtifacts": [
+          "docs/specs/TR-22.md",
+          "tools/admissions/TR-3.json",
+          "test/turn-admission.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/23#pullrequestreview-6574660049",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/23#pullrequestreview-6574662256",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/52974885386"
+        ],
+        "limitations": "The grant admits a bounded manual rehearsal only. The isolated observation uses a test resolver. No authenticated issuer, live telemetry, lease or operational reconciliation.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "67c22002f8193af501f07ced928301f3e6fdd0fe",
+          "confirmedHead": "9d31df9eca76ee9d682d92a7206f18172d99a120",
+          "authorization": "Owner confirmed no Remote coordinator or competing work and authorized serial TR-3 squashes including TR-22 with green gates and pending operational reconciliation. No live access.",
+          "leaseChanged": false
+        },
+        "initialReview": {
+          "commit": "fe67e3cf8bfd97cd9388ff8d09afa15110f7ea71",
+          "reviews": [
+            "https://github.com/crbazevedo/turnmesh-remote/pull/23#pullrequestreview-6574638859",
+            "https://github.com/crbazevedo/turnmesh-remote/pull/23#pullrequestreview-6574639829"
+          ],
+          "finding": "F1. Both reviewers reproduced clearance of unrelated gaps. Required the exact initial gap and verified both refusals."
+        }
       }
     }
   ],
