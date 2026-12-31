@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T20:31:23.202Z",
+  "updatedAt": "2026-12-31T20:37:57.568Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1417,7 +1417,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Admit the offline ledger experiment against its frozen contract",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P0",
       "effort": "M",
       "kind": "sdlc",
@@ -1467,6 +1467,46 @@
         "baseline": "5a9682e3437ba479ee6b8201c35adfe557a6ae5d",
         "testFirst": "1f24bbe54a7d62e9e5a24d0ec3adbca768a66481",
         "missing": []
+      },
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2026-12-31T20:37:51Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions grant26 and git26",
+          "independent": false,
+          "commit": "9fb10e056b36d3c33d44cf596f47337488e5a5a6",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-26"
+        },
+        "scope": "offline-admission",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/27",
+        "contextArtifacts": [
+          "docs/specs/TR-26.md",
+          "tools/admissions/TR-4.json",
+          "test/ledger-admission.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/27#pullrequestreview-6578541568",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/27#pullrequestreview-6578550107",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53034078679"
+        ],
+        "limitations": "Conditional contract comparison with a test resolver. Scope restricted to one offline investigation. No live issuer or operational reconciliation.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "5a9682e3437ba479ee6b8201c35adfe557a6ae5d",
+          "confirmedHead": "9fb10e056b36d3c33d44cf596f47337488e5a5a6",
+          "authorization": "Owner confirmed no coordinator or competing work and authorized the TR-4 round including TR-26 with pending operational reconciliation, fresh session reviews, green CI and green gates. No live access.",
+          "leaseChanged": false
+        }
       }
     }
   ],
