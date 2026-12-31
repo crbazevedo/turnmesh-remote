@@ -15,6 +15,12 @@ const doc = () => JSON.parse(read('roadmap.json'))
 function reviewing(id) {
   const d = doc(), s = story(d)
   d.stories.find(x => x.id === 'TR-18').status = 'concluida'
+  // Snapshot the TR-2 exercise before its successor starts.
+  const turn = d.stories.find(x => x.id === 'TR-3')
+  turn.status = 'backlog'
+  turn.refinement.missing = ['Separate offline admission and conflict check for TR-3. TR-2 admission cannot be reused.']
+  delete turn.admission
+  delete turn.execution
   s.refinement.missing = []
   s.admission = id
   s.status = 'revisao'
@@ -54,7 +60,8 @@ test('C2 read trusted base and reviewed Git objects separately from the candidat
     mkdirSync(dirname(join(repo, p)), { recursive: true })
     writeFileSync(join(repo, p), bytes)
   }
-  for (const path of [...protectedPaths, grant, 'docs/specs/TR-2.md', 'test/core-boundary.test.mjs'])
+  for (const path of [...protectedPaths, grant, 'tools/admissions/TR-3.json',
+    'docs/specs/TR-3.md', 'test/remote-turn.test.mjs', 'docs/specs/TR-2.md', 'test/core-boundary.test.mjs'])
     put(path, read(path))
   const id = JSON.parse(read(grant)).id
   const d = reviewing(id), s = story(d)

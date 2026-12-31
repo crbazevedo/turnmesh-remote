@@ -1,3 +1,5 @@
+import './remote-turn.test.mjs'
+import './turn-admission.test.mjs'
 import { checkOffline } from '../tools/admission.mjs'
 import './core-boundary.test.mjs'
 import './admission.test.mjs'
