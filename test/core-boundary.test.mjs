@@ -26,12 +26,14 @@ test('C1 pinned CLI reads disposable inputs only', t => {
   const pkg = JSON.parse(blob('package.json'))
   assert.deepEqual([pkg.version, pkg.license, pkg.engines.node, pkg.bin.turnmesh],
     ['0.8.1', 'MIT', '>=20', './src/cli.mjs'])
+  write('LICENSE', blob('LICENSE'))
   mkdirSync(join(cwd, 'src'))
   for (const path of git('ls-tree', '-r', '--name-only', profile.revision, 'src').toString().trim().split('\n'))
     write(path, blob(path))
   write('package.json', blob('package.json'))
   write('roadmap.json', read('roadmap.json'))
   function run(status, ...args) {
+    assert.deepEqual(readFileSync(join(cwd, 'LICENSE')), blob('LICENSE'))
     const result = spawnSync(process.execPath, [pkg.bin.turnmesh, ...args], { cwd, env: {}, timeout: 15000 })
     assert.equal(result.status, status, String(result.error ?? result.stderr))
     return result.stdout
