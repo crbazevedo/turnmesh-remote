@@ -1,0 +1,48 @@
+{
+  "schema": "remote-receipt.v1",
+  "proposal": {
+    "schema": "remote-proposal.v1",
+    "project": "crbazevedo/turnmesh-remote",
+    "task": "TR-3",
+    "contract": {
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "base": "cccccccccccccccccccccccccccccccccccccccc",
+    "intent": "fixture-01",
+    "attempt": 1,
+    "scope": [
+      "docs/remote-turn.md",
+      "examples/turn-receipt.json"
+    ],
+    "author": "author-A"
+  },
+  "candidate": "dddddddddddddddddddddddddddddddddddddddd",
+  "evidence": [
+    {
+      "kind": "draft",
+      "id": 101,
+      "candidate": "dddddddddddddddddddddddddddddddddddddddd"
+    },
+    {
+      "kind": "review",
+      "id": 202,
+      "candidate": "dddddddddddddddddddddddddddddddddddddddd",
+      "reviewer": "reviewer-B",
+      "event": "COMMENTED",
+      "openFindings": 0
+    },
+    {
+      "kind": "verify",
+      "id": 303,
+      "candidate": "dddddddddddddddddddddddddddddddddddddddd",
+      "conclusion": "success"
+    }
+  ],
+  "nextGate": "record-outcome",
+  "landGate": "missing-outcome",
+  "reconciliation": "pending",
+  "quota": null,
+  "mergeAuthorized": false,
+  "liveAuthorized": false
+}
