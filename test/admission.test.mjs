@@ -14,6 +14,12 @@ const doc = () => JSON.parse(read('roadmap.json'))
 
 function reviewing(id) {
   const d = doc(), s = story(d)
+  // This fixture predates ledger delivery.
+  const ledger = d.stories.find(x => x.id === 'TR-4')
+  ledger.status = 'backlog'
+  ledger.refinement.missing = ['Separate offline ledger admission and conflict check for TR-4. Earlier receipts do not apply.']
+  delete ledger.admission
+  delete ledger.execution
   d.stories.find(x => x.id === 'TR-18').status = 'concluida'
   // Snapshot the TR-2 exercise before its successor starts.
   const turn = d.stories.find(x => x.id === 'TR-3')
@@ -60,7 +66,7 @@ test('C2 read trusted base and reviewed Git objects separately from the candidat
     mkdirSync(dirname(join(repo, p)), { recursive: true })
     writeFileSync(join(repo, p), bytes)
   }
-  for (const path of [...protectedPaths, grant, 'tools/admissions/TR-3.json',
+  for (const path of [...protectedPaths, grant, 'tools/admissions/TR-4.json', 'tools/admissions/TR-3.json',
     'docs/specs/TR-3.md', 'test/remote-turn.test.mjs', 'docs/specs/TR-2.md', 'test/core-boundary.test.mjs'])
     put(path, read(path))
   const id = JSON.parse(read(grant)).id

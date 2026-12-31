@@ -16,6 +16,12 @@ const fixture = p => delivery.includes(p) ? Buffer.from('fixture') : read(p)
 
 function reviewing() {
   const d = doc(), s = turn(d)
+  // This fixture predates ledger delivery.
+  const ledger = d.stories.find(x => x.id === 'TR-4')
+  ledger.status = 'backlog'
+  ledger.refinement.missing = ['Separate offline ledger admission and conflict check for TR-4. Earlier receipts do not apply.']
+  delete ledger.admission
+  delete ledger.execution
   d.stories.find(x => x.id === 'TR-22').status = 'concluida'
   s.status = 'revisao'
   s.refinement.missing = []
@@ -55,7 +61,7 @@ test('C2 coordinator compares Git snapshots and an external blind result', async
     writeFileSync(join(repo, p), bytes)
   }
   const { protectedPaths } = await import('../tools/admission.mjs')
-  for (const p of [...protectedPaths, grant, 'tools/admissions/TR-2.json', 'docs/core-boundary.md',
+  for (const p of [...protectedPaths, grant, 'tools/admissions/TR-4.json', 'tools/admissions/TR-2.json', 'docs/core-boundary.md',
     'docs/specs/TR-2.md', 'test/core-boundary.test.mjs', 'docs/specs/TR-3.md', 'test/remote-turn.test.mjs'])
     put(p, read(p))
   const d = reviewing(), s = turn(d)

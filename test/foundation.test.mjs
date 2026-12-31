@@ -1,3 +1,4 @@
+import './ledger-admission.test.mjs'
 import './remote-turn.test.mjs'
 import './turn-admission.test.mjs'
 import { checkOffline } from '../tools/admission.mjs'
@@ -18,6 +19,12 @@ const reference = 'd465a071567fae86f64e1f72f5c44b61b3ab6d28'
 const docs = ['README.md', 'AGENTS.md', 'EDITORIAL.md', 'docs/vision.md',
   'docs/architecture.md', 'docs/claims.md', 'docs/specs/TR-1.md']
 const roadmap = () => JSON.parse(read('roadmap.json'))
+const ledger = roadmap().stories.find(s => s.id === 'TR-4')
+if (ledger.status === 'backlog') {
+  assert.equal(existsSync(new URL('src/turn-ledger.mjs', root)), false, 'premature ledger delivery')
+} else {
+  await import('./turn-ledger.test.mjs')
+}
 const requireText = (path, terms) => {
   const content = read(path).toLowerCase()
   for (const term of terms) assert.ok(content.includes(term.toLowerCase()), path + ': ' + term)
