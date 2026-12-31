@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T12:58:03.574Z",
+  "updatedAt": "2026-12-31T13:00:11.029Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -336,7 +336,46 @@
           "status": "delivered",
           "evidence": "https://github.com/crbazevedo/turnmesh/commit/0239c6b5d12751251bd3eab8e2d9709f3812b1cf"
         }
-      ]
+      ],
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2026-12-31T12:59:51Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions spec3 and cases3",
+          "independent": false,
+          "commit": "bd0078d819a490cacb595bc5c283e726c8316419",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-3"
+        },
+        "scope": "refinement-only",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/21",
+        "contextArtifacts": [
+          "docs/specs/TR-3.md",
+          "test/remote-turn.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/21#pullrequestreview-6574316071",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/21#pullrequestreview-6574317304",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/52968832776"
+        ],
+        "limitations": "Refinement only. C4 requires an actual blind third session at delivery. No grant, live authority or provider execution. Fresh admission and delivery reviews required.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "d1082233d084e282b6551a9f6afbd4845c0dfb88",
+          "confirmedHead": "bd0078d819a490cacb595bc5c283e726c8316419",
+          "authorization": "Owner authorized squashes for TR-3 with green checks and reviews. No live access. Operational reconciliation pending.",
+          "leaseChanged": false
+        }
+      }
     },
     {
       "id": "TR-4",
