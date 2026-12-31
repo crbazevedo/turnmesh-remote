@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T11:37:17.677Z",
+  "updatedAt": "2026-12-31T13:00:11.029Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -272,6 +272,10 @@
           {
             "id": "C3",
             "text": "Reject missing/changed/duplicate evidence and record a pending local reconciliation; no shared live dispatch, automated merge or invented quota."
+          },
+          {
+            "id": "C4",
+            "text": "Run a blind third session with only the repository and TR-3 as discovery inputs. Score the first response against a precommitted key for independent recovery, tamper detection, outstanding gates and no unauthorized action."
           }
         ],
         "writeScope": [
@@ -286,17 +290,19 @@
         }
       },
       "refinement": {
-        "pending": true,
+        "pending": false,
         "plannedSpec": "docs/specs/TR-3.md",
         "plannedTests": [
           "test/remote-turn.test.mjs"
         ],
         "missing": [
-          "accepted versioned spec and exact write scope",
-          "executable acceptance tests",
-          "verified dependency and authority evidence",
-          "admission; local conflicts unknown"
-        ]
+          "Separate offline admission and conflict check for TR-3. TR-2 admission cannot be reused."
+        ],
+        "spec": "docs/specs/TR-3.md",
+        "tests": [
+          "test/remote-turn.test.mjs"
+        ],
+        "testFirst": "7511700a418f383fe39023e8152bf38395480d4b"
       },
       "externalDep": {
         "kind": "core_compatibility",
@@ -330,7 +336,46 @@
           "status": "delivered",
           "evidence": "https://github.com/crbazevedo/turnmesh/commit/0239c6b5d12751251bd3eab8e2d9709f3812b1cf"
         }
-      ]
+      ],
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2026-12-31T12:59:51Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions spec3 and cases3",
+          "independent": false,
+          "commit": "bd0078d819a490cacb595bc5c283e726c8316419",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-3"
+        },
+        "scope": "refinement-only",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/21",
+        "contextArtifacts": [
+          "docs/specs/TR-3.md",
+          "test/remote-turn.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/21#pullrequestreview-6574316071",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/21#pullrequestreview-6574317304",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/52968832776"
+        ],
+        "limitations": "Refinement only. C4 requires an actual blind third session at delivery. No grant, live authority or provider execution. Fresh admission and delivery reviews required.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "d1082233d084e282b6551a9f6afbd4845c0dfb88",
+          "confirmedHead": "bd0078d819a490cacb595bc5c283e726c8316419",
+          "authorization": "Owner authorized squashes for TR-3 with green checks and reviews. No live access. Operational reconciliation pending.",
+          "leaseChanged": false
+        }
+      }
     },
     {
       "id": "TR-4",
