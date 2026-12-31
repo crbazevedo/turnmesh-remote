@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T13:49:51.245Z",
+  "updatedAt": "2026-12-31T18:14:11.573Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -458,17 +458,19 @@
         }
       },
       "refinement": {
-        "pending": true,
+        "pending": false,
         "plannedSpec": "docs/specs/TR-4.md",
         "plannedTests": [
           "test/turn-ledger.test.mjs"
         ],
         "missing": [
-          "accepted versioned spec and exact write scope",
-          "executable acceptance tests",
-          "verified dependency and authority evidence",
-          "admission; local conflicts unknown"
-        ]
+          "Separate offline ledger admission and conflict check for TR-4. Earlier receipts do not apply."
+        ],
+        "spec": "docs/specs/TR-4.md",
+        "tests": [
+          "test/turn-ledger.test.mjs"
+        ],
+        "testFirst": "b95ac162ba772cc91c3e022efd1289d979f135bd"
       },
       "externalDep": {
         "kind": "core_compatibility",
