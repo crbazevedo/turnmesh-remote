@@ -18,6 +18,7 @@ function reviewing(id) {
   // Snapshot the TR-2 exercise before its successor starts.
   const turn = d.stories.find(x => x.id === 'TR-3')
   turn.status = 'backlog'
+  turn.refinement.missing = ['Separate offline admission and conflict check for TR-3. TR-2 admission cannot be reused.']
   delete turn.admission
   delete turn.execution
   s.refinement.missing = []

@@ -10,6 +10,7 @@ const read = p => readFileSync(new URL('../' + p, import.meta.url))
 const grant = 'tools/admissions/TR-3.json'
 const doc = () => JSON.parse(read('roadmap.json'))
 const turn = d => d.stories.find(s => s.id === 'TR-3')
+const gap = 'Separate offline admission and conflict check for TR-3. TR-2 admission cannot be reused.'
 const delivery = ['docs/remote-turn.md', 'examples/turn-receipt.json']
 const fixture = p => delivery.includes(p) ? Buffer.from('fixture') : read(p)
 
@@ -67,7 +68,9 @@ test('C2 coordinator compares Git snapshots and an external blind result', async
   const id = s.admission
   s.status = 'backlog'
   delete s.admission
+  s.refinement.missing = [gap]
   const base = commit()
+  s.refinement.missing = []
   s.admission = id
   s.status = 'revisao'
   for (const p of delivery) put(p, fixture(p))
@@ -100,5 +103,18 @@ test('C3 prevent reuse across stories or before the separately reviewed grant', 
     const d = reviewing()
     d.stories.find(s => s.id === id).status = status
     assert.throws(() => checkOffline(d, fixture))
+  }
+})
+
+test('C1 only the recorded admission gap may be cleared (F1)', async () => {
+  const { checkOffline } = await import('../tools/admission.mjs')
+  const d = reviewing(), s = turn(d)
+  s.status = 'backlog'
+  delete s.admission
+  s.refinement.missing = [gap]
+  assert.equal(checkOffline(d, fixture).liveAuthorized, false)
+  for (const missing of [[], ['conflict'], [gap, 'conflict'], [gap, gap], null]) {
+    s.refinement.missing = missing
+    assert.throws(() => checkOffline(d, fixture), /admission gap/)
   }
 })

@@ -34,6 +34,8 @@ function receipt(s, read) {
   const bytes = trusted(grant)
   assert.deepEqual(read(grant), bytes, 'changed admission record')
   const r = JSON.parse(bytes)
+  const gap = 'Separate offline admission and conflict check for TR-3. TR-2 admission cannot be reused.'
+  assert.deepEqual(s.refinement.missing, s.status === 'backlog' ? [gap] : [], 'unexpected admission gap')
   const { status, admission, execution, ...rest } = s
   const inputs = { ...rest, refinement: { ...s.refinement, missing: [] } }
   const m = turnManifest(s, read)
