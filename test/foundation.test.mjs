@@ -81,3 +81,5 @@ test('T4: pinned Core validates contracts and exact backlog; negative readiness 
   const pending = early.stories.find(s => s.refinement?.pending)
   if (pending) { pending.status = 'pronta'; assert.throws(() => checkIntake(early), /premature admission/) }
 })
+
+import './prerequisites.mjs'

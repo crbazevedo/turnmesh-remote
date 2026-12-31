@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T22:52:38.013Z",
+  "updatedAt": "2026-12-31T08:31:35.592Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -897,6 +897,59 @@
           "status": "requires_recheck"
         }
       ]
+    },
+    {
+      "id": "TR-13",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Make external Core prerequisites decidable by stage",
+      "status": "backlog",
+      "priority": "P0",
+      "effort": "M",
+      "kind": "sdlc",
+      "dependsOn": [
+        "TR-1"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/13",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Classify the 44 existing links by first blocking stage or explicit advisory role. Preserve internal dependencies and the historical design/CI pin."
+          },
+          {
+            "id": "C2",
+            "text": "Separate moving status sources from a reviewed Core snapshot and bind every delivered link to its specific immutable integration evidence. Reject missing, wrong or invented evidence."
+          },
+          {
+            "id": "C3",
+            "text": "Reject premature readiness in foundation CI. Check cumulative stage requirements, local dependencies and refinement separately from live authority. Exercise positive and negative fixtures."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-13.md",
+          "test/foundation.test.mjs",
+          "tools/prerequisites.mjs",
+          "test/prerequisites.mjs"
+        ],
+        "size": {
+          "files": 4,
+          "lines": 440
+        }
+      },
+      "refinement": {
+        "pending": false,
+        "source": "#13",
+        "spec": "docs/specs/TR-13.md",
+        "tests": [
+          "test/prerequisites.mjs",
+          "test/foundation.test.mjs"
+        ],
+        "baseline": "c15b5b99aceda2fb3c1a8f723144da28d878a2f9",
+        "missing": [
+          "Remote implementation and review. Local reconciliation remains pending."
+        ]
+      }
     }
   ],
   "projects": [
