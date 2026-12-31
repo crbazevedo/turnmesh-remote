@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T08:37:16.995Z",
+  "updatedAt": "2026-12-31T08:42:27.351Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -140,17 +140,26 @@
         }
       },
       "refinement": {
-        "pending": true,
+        "pending": false,
         "plannedSpec": "docs/specs/TR-2.md",
         "plannedTests": [
           "test/core-boundary.test.mjs"
         ],
         "missing": [
-          "accepted versioned spec and exact write scope",
-          "executable acceptance tests",
-          "verified dependency and authority evidence",
-          "admission; local conflicts unknown"
-        ]
+          "Verify the Core #205 boundary for the selected implementation revision. Delivery evidence alone is insufficient.",
+          "Recheck conflicts and obtain explicit implementation admission. The refinement review covers the spec and tests only."
+        ],
+        "spec": "docs/specs/TR-2.md",
+        "tests": [
+          "test/core-boundary.test.mjs"
+        ],
+        "profile": {
+          "version": "remote-core/v1",
+          "project": "crbazevedo/turnmesh-remote",
+          "repository": "crbazevedo/turnmesh",
+          "revision": "d465a071567fae86f64e1f72f5c44b61b3ab6d28",
+          "use": "fixture"
+        }
       },
       "externalDep": {
         "kind": "core_compatibility",
