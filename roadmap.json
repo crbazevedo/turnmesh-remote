@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T20:37:57.568Z",
+  "updatedAt": "2026-12-31T20:40:46.762Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -423,7 +423,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Characterize a transactional turn ledger with a single acceptance authority",
-      "status": "backlog",
+      "status": "revisao",
       "priority": "P0",
       "effort": "M",
       "kind": "investigation",
@@ -463,9 +463,7 @@
         "plannedTests": [
           "test/turn-ledger.test.mjs"
         ],
-        "missing": [
-          "Separate offline ledger admission and conflict check for TR-4. Earlier receipts do not apply."
-        ],
+        "missing": [],
         "spec": "docs/specs/TR-4.md",
         "tests": [
           "test/turn-ledger.test.mjs"
@@ -529,45 +527,7 @@
           "evidence": "https://github.com/crbazevedo/turnmesh/commit/0e0a8770b74c02f3238bf91b756d174839ea2ce4"
         }
       ],
-      "execution": {
-        "outcome": {
-          "schema": "outcome.v1",
-          "at": "2026-12-31T18:16:14Z",
-          "reviewer": "Codex/OpenAI — separate non-author sessions spec4 and matrix4",
-          "independent": false,
-          "commit": "2642828614d8a479e97fb772df9116bd23ee62f6",
-          "raw": {
-            "testsPassed": true,
-            "confirmedFindings": 0
-          },
-          "corrected": {
-            "testsPassed": true,
-            "openFindings": 0,
-            "reReviewed": false
-          },
-          "taskId": "TR-4"
-        },
-        "scope": "refinement-only",
-        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/25",
-        "contextArtifacts": [
-          "docs/specs/TR-4.md",
-          "test/turn-ledger.test.mjs"
-        ],
-        "outputArtifacts": [
-          "https://github.com/crbazevedo/turnmesh-remote/pull/25#pullrequestreview-6577358847",
-          "https://github.com/crbazevedo/turnmesh-remote/pull/25#pullrequestreview-6577360417",
-          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53015099054"
-        ],
-        "limitations": "Refinement checks only. The new ledger suite is deliberately RED until delivery. TR-4 stays in backlog pending a separate admission and conflict check. No runtime or live authority.",
-        "reconciliation": {
-          "status": "pending",
-          "scope": "local operational state",
-          "integrationBase": "44c68e0f4cd07e5dd9a90bff2d555044d53893cd",
-          "confirmedHead": "2642828614d8a479e97fb772df9116bd23ee62f6",
-          "authorization": "No live access. Owner authorization and operational exception required before landing.",
-          "leaseChanged": false
-        }
-      }
+      "admission": "TR-26.TR-4.offline.1"
     },
     {
       "id": "TR-5",
