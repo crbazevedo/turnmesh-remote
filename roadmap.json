@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T20:40:46.762Z",
+  "updatedAt": "2026-12-31T20:45:29.729Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -423,7 +423,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Characterize a transactional turn ledger with a single acceptance authority",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P0",
       "effort": "M",
       "kind": "investigation",
@@ -527,7 +527,61 @@
           "evidence": "https://github.com/crbazevedo/turnmesh/commit/0e0a8770b74c02f3238bf91b756d174839ea2ce4"
         }
       ],
-      "admission": "TR-26.TR-4.offline.1"
+      "admission": "TR-26.TR-4.offline.1",
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2026-12-31T20:45:10Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions faults4 and orders4",
+          "independent": false,
+          "commit": "4bcc4cefb5e9633cfe5d8d2947726daee0783492",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-4"
+        },
+        "scope": "offline-ledger",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/28",
+        "contextArtifacts": [
+          "docs/specs/TR-4.md",
+          "test/turn-ledger.test.mjs",
+          "src/turn-ledger.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/28#pullrequestreview-6578596716",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/28#pullrequestreview-6578598550",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53035305986"
+        ],
+        "limitations": "One synchronous in-memory project fixture. Trusted actor, clock and independent latest-image witness assumed. No durable storage, distributed execution, live authorization or deployment.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "114633849bda8379c8150a8f3a323fe556755419",
+          "confirmedHead": "4bcc4cefb5e9633cfe5d8d2947726daee0783492",
+          "authorization": "Owner confirmed no coordinator or competing work and authorized the TR-4 round including TR-26 with pending operational reconciliation, fresh session reviews, green CI and green gates. No live access.",
+          "leaseChanged": false
+        },
+        "verification": {
+          "foundationPassed": 32,
+          "orderingCases": 24,
+          "authorSupplementalSchedules": 80,
+          "isolatedCoreObservation": "2a6d8422703a6d7df01fbaa524b5fff0b197ad71",
+          "comparisonSuites": [
+            "coordinator-consistency",
+            "coordinator-retry",
+            "task-epoch"
+          ],
+          "comparisonPassed": 27,
+          "contractPinningPassed": 9,
+          "liveAuthorized": false
+        }
+      }
     },
     {
       "id": "TR-5",
