@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T11:34:26.898Z",
+  "updatedAt": "2026-12-31T11:37:17.677Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -106,7 +106,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Define the versioned Core boundary and provider capability contract",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P0",
       "effort": "S",
       "kind": "investigation",
@@ -199,7 +199,52 @@
           "evidence": "https://github.com/crbazevedo/turnmesh/commit/0239c6b5d12751251bd3eab8e2d9709f3812b1cf"
         }
       ],
-      "admission": "TR-18.TR-2.offline.1"
+      "admission": "TR-18.TR-2.offline.1",
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2026-12-31T11:37:01Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions boundary20 and admit20",
+          "independent": false,
+          "commit": "e736f7eb3d780e7814b4b9e0fc20bcdce6d7e634",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-2"
+        },
+        "scope": "offline-investigation",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/20",
+        "contextArtifacts": [
+          "docs/specs/TR-2.md",
+          "test/core-boundary.test.mjs",
+          "docs/core-boundary.md",
+          "tools/admissions/TR-2.json"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/20#pullrequestreview-6573646688",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/20#pullrequestreview-6573649984",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/52957325793"
+        ],
+        "limitations": "Offline investigation complete. Five disposable CLI calls and simulated capabilities only. Core #205 comparison uses an isolated test resolver. No runtime, issuer authentication, provider rights or live activation.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "24527c3182760ef0d0e7536a7cdd3796684aa977",
+          "confirmedHead": "e736f7eb3d780e7814b4b9e0fc20bcdce6d7e634",
+          "liveState": "Owner confirmed no Remote coordinator or concurrent work for this round.",
+          "authorization": "Owner authorized separate remote squashes for TR-18 and TR-2 with green checks, reviews and pending local reconciliation. No live changes.",
+          "leaseChanged": false
+        },
+        "refinementReceipt": "https://github.com/crbazevedo/turnmesh-remote/blob/ce1bdb2bbadd0639f974f69c6c58451453b8c67e/roadmap.json",
+        "admissionSource": "https://github.com/crbazevedo/turnmesh-remote/blob/24527c3182760ef0d0e7536a7cdd3796684aa977/tools/admissions/TR-2.json",
+        "admissionIntake": "https://github.com/crbazevedo/turnmesh-remote/issues/2#issuecomment-8252801826"
+      }
     },
     {
       "id": "TR-3",
