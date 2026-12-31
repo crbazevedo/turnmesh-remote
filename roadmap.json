@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T13:44:35.003Z",
+  "updatedAt": "2026-12-31T13:49:51.245Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -251,7 +251,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Record a GitHub-first remote turn without assuming live authority",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P0",
       "effort": "S",
       "kind": "sdlc",
@@ -335,7 +335,88 @@
           "evidence": "https://github.com/crbazevedo/turnmesh/commit/0239c6b5d12751251bd3eab8e2d9709f3812b1cf"
         }
       ],
-      "admission": "TR-22.TR-3.offline.1"
+      "admission": "TR-22.TR-3.offline.1",
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2026-12-31T13:47:38Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions receipt3 and walk3",
+          "independent": false,
+          "commit": "1670039f8982460bfc02b95ff1a63e240c47efdd",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-3"
+        },
+        "scope": "offline-turn",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/24",
+        "contextArtifacts": [
+          "docs/specs/TR-3.md",
+          "test/remote-turn.test.mjs",
+          "docs/remote-turn.md",
+          "examples/turn-receipt.json"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/24#pullrequestreview-6574703419",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/24#pullrequestreview-6574705026",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/52975602043"
+        ],
+        "limitations": "Manual GitHub turn only. Shared account and vendor. One blind recovery observed. No runtime issuer, dispatch, telemetry, lease or live authorization.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "a3d804db0a70914fe02d7a5e187d38a1f9cefbe8",
+          "confirmedHead": "1670039f8982460bfc02b95ff1a63e240c47efdd",
+          "authorization": "Owner confirmed no Remote coordinator or competing work and authorized serial TR-3 squashes including TR-22 with green gates and pending operational reconciliation. No live access.",
+          "leaseChanged": false
+        },
+        "blind": {
+          "candidate": "1670039f8982460bfc02b95ff1a63e240c47efdd",
+          "challenge": 8255715556,
+          "response": 8255756688,
+          "commitment": "d68218533bfd2e5507cf1cb3c5d7f43195a993eaef0bbb644750455765c9f46a",
+          "session": "reader3",
+          "firstAttempt": true,
+          "passed": true,
+          "liveAuthorized": false
+        },
+        "checkpoint": {
+          "proposal": {
+            "schema": "remote-proposal.v1",
+            "project": "crbazevedo/turnmesh-remote",
+            "task": "TR-3",
+            "contract": {
+              "revision": "67c22002f8193af501f07ced928301f3e6fdd0fe",
+              "digest": "095f184213485fb47a6c28cdded35fcfbd71c86b9929b8fd61655c97278eda05"
+            },
+            "base": "a3d804db0a70914fe02d7a5e187d38a1f9cefbe8",
+            "intent": "TR-3-offline-01",
+            "attempt": 1,
+            "scope": [
+              "docs/remote-turn.md",
+              "examples/turn-receipt.json"
+            ],
+            "author": "author3"
+          },
+          "candidate": "1670039f8982460bfc02b95ff1a63e240c47efdd",
+          "draft": 24,
+          "review": 6574703419,
+          "reviewer": "receipt3",
+          "verify": 164021946884,
+          "source": 8255639985,
+          "admission": "TR-22.TR-3.offline.1",
+          "recovery": "record-outcome",
+          "quota": null,
+          "mergeAuthorized": false,
+          "liveAuthorized": false
+        }
+      }
     },
     {
       "id": "TR-4",
