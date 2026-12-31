@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T13:00:11.029Z",
+  "updatedAt": "2026-12-31T13:36:23.553Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1225,6 +1225,61 @@
           "authorization": "Owner authorized separate remote squashes for TR-18 and TR-2 with green checks, reviews and pending local reconciliation. No live changes.",
           "leaseChanged": false
         }
+      }
+    },
+    {
+      "id": "TR-22",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Bind the TR-3 offline turn to its own admission and blind evidence",
+      "status": "revisao",
+      "priority": "P0",
+      "effort": "M",
+      "kind": "sdlc",
+      "dependsOn": [
+        "TR-18"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/22",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Bind the offline TR-3 scope, immutable accepted spec and tests, dependency evidence, and current verification policy to an independently merged grant. Preserve the historical TR-2 receipt and pin."
+          },
+          {
+            "id": "C2",
+            "text": "Require a trusted-base coordinator check against exact Git objects and a separately checked blind run. Reject self-issue, missing or changed deliverables, replay and post-review drift. No live authority."
+          },
+          {
+            "id": "C3",
+            "text": "Run TR-3 checks in foundation CI. Recheck the prior policy on the accepted baseline, retain existing regressions and exercise Core #205 with the TR-3 manifest in isolation."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-22.md",
+          "tools/turn-admission.mjs",
+          "tools/admission.mjs",
+          "tools/admissions/TR-3.json",
+          "test/foundation.test.mjs",
+          "test/admission.test.mjs",
+          "test/prerequisites.mjs",
+          "test/turn-admission.test.mjs"
+        ],
+        "size": {
+          "files": 8,
+          "lines": 480
+        }
+      },
+      "refinement": {
+        "pending": false,
+        "spec": "docs/specs/TR-22.md",
+        "tests": [
+          "test/turn-admission.test.mjs",
+          "test/foundation.test.mjs"
+        ],
+        "baseline": "67c22002f8193af501f07ced928301f3e6fdd0fe",
+        "testFirst": "4b1d8060f65755e69daa4f7b9e7e37080633a3bf",
+        "missing": []
       }
     }
   ],

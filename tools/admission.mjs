@@ -1,10 +1,12 @@
-// Offline TR-2 only. Run the transition check from the coordinator's trusted base.
+// Offline investigations and the explicitly bound manual turn. Run the transition check from the coordinator's trusted base.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { admissionKey, checkPrerequisites } from './prerequisites.mjs'
+
+import { turnKeys } from './turn-admission.mjs'
 
 const grant = 'tools/admissions/TR-2.json'
 const report = 'docs/core-boundary.md'
@@ -19,6 +21,7 @@ const digest = value => hash(JSON.stringify(value))
 const story = d => d.stories.find(s => s.id === 'TR-2')
 const offline = Object.freeze({ liveAuthorized: false })
 export const protectedPaths = Object.freeze([
+  'tools/turn-admission.mjs', 'test/turn-admission.test.mjs',
   'tools/admission.mjs', 'tools/prerequisites.mjs', 'test/foundation.test.mjs',
   'test/admission.test.mjs', 'test/prerequisites.mjs', '.github/workflows/ci.yml'
 ])
@@ -42,13 +45,17 @@ export function manifest(s, read) {
 function receipt(s, read) {
   const bytes = trusted(grant)
   assert.deepEqual(read(grant), bytes, 'changed admission record')
+  // Freeze the historical receipt. The successor separately binds today's controls.
+  assert.equal(hash(bytes), '35cb9807f600179293da51c06cb82e7468ffcf14ec5515407e2bff00c66904f3')
   const r = JSON.parse(bytes)
   const m = manifest(s, read)
+  assert.equal(m.policy, JSON.parse(trusted('tools/admissions/TR-3.json')).policy)
   assert.deepEqual(r, {
     schema: 'remote-admission.v1', id: 'TR-18.TR-2.offline.1', repository, revision,
     story: 'TR-2', use: 'offline-investigation', observation,
     inputs: digest(approved(s)), key: admissionKey(approved(s), observation),
-    policy: m.policy, spec: hash(m.spec.bytes), test: hash(m.tests[0].bytes),
+    policy: '06388ad8be1d6ab8991a5085a35a62dfb542d78c2035f05b1a9556918ed7ffb1',
+    spec: hash(m.spec.bytes), test: hash(m.tests[0].bytes),
     coreContract: r.coreContract
   }, 'approval drift')
   // Cross-check coreContract with the separate Core experiment before landing.
@@ -68,7 +75,7 @@ export function checkOffline(d, read) {
   assert.equal(d.stories.find(x => x.id === 'TR-18')?.status, 'concluida')
   assert.equal(s.admission, r.id)
   assert.equal(s.assignment, undefined)
-  checkPrerequisites(d, new Set([r.key]))
+  checkPrerequisites(d, new Set([r.key, ...turnKeys(d, read)]))
   assert.ok(read(report).toString().trim(), 'empty delivery')
   if (s.status === 'revisao') assert.equal(s.execution, undefined)
   else {
