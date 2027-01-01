@@ -159,3 +159,96 @@ test('C1/C2 a challenge to scope keeps the worker paused locally and the commitm
     assert.throws(() => purpose(data))
   }
 })
+
+function checkStudyV3(data) {
+  const s = data.studyV3
+  assert.ok(s, 'missing v3 study manifest')
+  assert.deepEqual(s.evidence, {
+    tr9: { level: 'synthetic', manual: 102, hybrid: 102, batch: 'hypothetical' },
+    tr58: { level: 'synthetic', realIdentity: false },
+    tr59: { level: 'synthetic', startsPerRoute: 13, acceptedPerRoute: 5,
+      carries: [13, 6, 6, 2], acceptedCarries: [5, 5, 5, 2], ownerDecisions: 5 },
+    core321: { level: 'proposed', usableAsAuthority: false }
+  })
+  const { promise, scenes, protocol } = s
+  assert.deepEqual(promise, { case: 'friday', owner: 'requester', checkpoint: 'comparison-v1',
+    check: 'Thursday 16:00 UTC', deadline: 'Friday 17:00 UTC', result: 'private draft',
+    scope: ['sample-a', 'sample-b'] })
+  assert.equal(promise.owner, data.views[0].owner)
+  assert.equal(promise.check, data.views[0].nextCheck)
+  assert.deepEqual(promise.scope, data.views[0].scope)
+  const expected = [
+    ['start', 'choose-help', null, 'none', 0, 'open', null, []],
+    ['account-change', 'verify-or-decline', 'first', 'none', 0, 'open', null, ['binding']],
+    ['decline', 'keep-manual', 'first', 'none', 0, 'open', null, ['binding']],
+    ['new-consent', 'review-scope', 'first', 'none', 1, 'open', null, []],
+    ['notice', 'open-request', 'first', 'none', 1, 'open', null, []],
+    ['proposal', 'decide', 'first', 'proposed', 1, 'open', null, []],
+    ['claim', 'wait-for-review', 'first', 'claimed', 1, 'open', 'review-claim', []],
+    ['lost-reply', 'check-receipt', 'first', 'claimed', 1, 'open', 'review-claim', []],
+    ['carrier-outage', 'carry-brief', 'first', 'proposed', 1, 'open', null, []],
+    ['uncertain-effect', 'reconcile', 'first', 'claimed', 1, 'open', 'review-claim', ['effect']],
+    ['restored-with-hold', 'reconcile', 'first', 'claimed', 1, 'open', 'review-claim', ['effect', 'local-pause']],
+    ['partition', 'wait-for-authority', 'first', 'unknown', 0, 'open', null, ['authority']],
+    ['verified-draft', 'show-result', 'first', 'verified', 1, 'verified', 'draft-current', []]
+  ]
+  assert.deepEqual(scenes.map(x => [x.id, x.action, x.writer, x.review, x.peers, x.draft,
+    x.receipt, x.holds]), expected)
+  for (const scene of scenes) {
+    assert.deepEqual(Object.keys(scene).sort(), ['action', 'case', 'check', 'draft', 'effects', 'holds',
+      'id', 'owner', 'ownerAlias', 'peers', 'receipt', 'review', 'send', 'writer'])
+    assert.equal(scene.case, promise.case)
+    assert.equal(scene.owner, promise.owner)
+    assert.equal(scene.check, promise.check)
+    assert.equal(scene.send, false)
+    assert.deepEqual(scene.effects, [])
+    assert.equal(scene.ownerAlias, ['account-change', 'decline', 'new-consent'].includes(scene.id) ? 'orange' : null)
+  }
+  assert.deepEqual(protocol.groups, data.baseline.groups)
+  assert.deepEqual(protocol.arms, data.baseline.arms)
+  assert.equal(protocol.participantsPerGroup, 10)
+  assert.deepEqual(protocol.phases, ['first-use', 'recovery'])
+  assert.deepEqual(protocol.faults, ['control', 'account-change', 'duplicate-lost-reply',
+    'carrier-outage', 'access-loss-uncertain-effect'])
+  assert.deepEqual(protocol.ordersPerFault, ['manual-guided', 'guided-manual'])
+  assert.deepEqual(protocol.variants, ['A', 'B'])
+  assert.equal(protocol.faults.length * protocol.ordersPerFault.length, protocol.participantsPerGroup)
+  assert.deepEqual(protocol.counts, ['setup', 'relay', 'owner-decision', 'correction', 'check'])
+  assert.equal(protocol.denominator, 'all-consented-starts')
+  assert.equal(protocol.missing, 'report-separately')
+  assert.equal(protocol.privatePairing, 'local-only')
+  assert.deepEqual(protocol.thresholds, { firstDraftsWithin600s: 8, correctExplanations: 9,
+    recovery: 'at-least-manual', effort: 'fewer-median-interventions', allStarts: 'not-worse' })
+  assert.deepEqual(protocol.stop, ['duplicate-effect', 'unauthorized-disclosure', 'unapproved-cost',
+    'lost-obligation', 'bypassed-review'])
+  assert.equal(protocol.requiresAdmission, true)
+  assert.equal(protocol.requiresPermission, true)
+  assert.deepEqual(protocol.measurements, [])
+}
+
+test('v3 C1–C3 study oracle keeps one commitment and separates the four evidence states', () => {
+  checkStudyV3(study())
+})
+
+test('v3 C1–C3 oracle rejects unsafe choices and contaminated measurement', () => {
+  const scene = (s, id) => s.scenes.find(x => x.id === id)
+  for (const mutate of [
+    s => s.evidence.tr9.hybrid = 48, s => s.evidence.tr59.level = 'human',
+    s => s.evidence.core321.usableAsAuthority = true,
+    s => scene(s, 'account-change').peers = 1, s => scene(s, 'decline').writer = 'second',
+    s => scene(s, 'new-consent').peerAlias = 'orange', s => scene(s, 'notice').review = 'claimed',
+    s => scene(s, 'proposal').receipt = 'review-claim', s => scene(s, 'claim').draft = 'verified',
+    s => scene(s, 'lost-reply').receipt = 'second-claim', s => scene(s, 'uncertain-effect').action = 'retry',
+    s => scene(s, 'restored-with-hold').holds.pop(), s => scene(s, 'partition').peers = 1,
+    s => scene(s, 'verified-draft').send = true, s => scene(s, 'claim').effects.push('send'),
+    s => scene(s, 'carrier-outage').check = null, s => s.promise.owner = 'assistant',
+    s => s.protocol.ordersPerFault.pop(), s => s.protocol.counts.shift(),
+    s => s.protocol.denominator = 'accepted-only', s => s.protocol.privatePairing = 'export',
+    s => s.protocol.requiresAdmission = false, s => s.protocol.measurements.push(1)
+  ]) {
+    const data = study()
+    assert.ok(data.studyV3, 'missing v3 study manifest')
+    mutate(data.studyV3)
+    assert.throws(() => checkStudyV3(data), assert.AssertionError)
+  }
+})
