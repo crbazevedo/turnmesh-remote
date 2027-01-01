@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T09:43:06.510Z",
+  "updatedAt": "2027-01-01T09:46:03.256Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -741,7 +741,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Model a local bridge and scoped federation under partition",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P1",
       "effort": "M",
       "kind": "investigation",
@@ -851,7 +851,63 @@
           "status": "pending"
         }
       ],
-      "admission": "TR-35.TR-6.offline.1"
+      "admission": "TR-35.TR-6.offline.1",
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T09:45:53Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions fence6 and replay6",
+          "independent": false,
+          "commit": "255f498979834fe7a3c97563223166b2eb3ff3f5",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-6"
+        },
+        "scope": "offline-bridge",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/37",
+        "contextArtifacts": [
+          "docs/specs/TR-6.md",
+          "test/local-bridge.test.mjs",
+          "src/local-bridge.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/37#pullrequestreview-6582519080",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/37#pullrequestreview-6582519565",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53120952070",
+          "https://github.com/crbazevedo/turnmesh-remote/issues/6#issuecomment-8278185056",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/37#issuecomment-8278216675"
+        ],
+        "limitations": "Synthetic nodes and one in-memory acceptance authority. Trusted host pairing and stop evidence, fixed scopes and isolated artifacts. No transport, durable storage, real harness, atomic integration or live access. Core #192 and #210 remain live prerequisites.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "5f9474a101183ec7d67011615bdb8ae1e2b1ddc0",
+          "confirmedHead": "255f498979834fe7a3c97563223166b2eb3ff3f5",
+          "authorization": "Owner confirmed no live coordinator or competing Remote work and authorized the full TR-6 round with pending local operational reconciliation, separate reviews and squash after green CI and gates. No live access.",
+          "leaseChanged": false
+        },
+        "verification": {
+          "foundationPassed": 53,
+          "bridgePassed": 8,
+          "partitionSchedules": 1440,
+          "originalAcceptances": 288,
+          "reassignments": 600,
+          "neither": 552,
+          "receiptRecoveries": 1728,
+          "malformedOrDisconnectedRefusals": 140,
+          "singleScopeSchedules": 3125,
+          "commonClaimSubmitDecisions": 11188,
+          "ledgerStopComparisons": 2797,
+          "liveAuthorized": false
+        }
+      }
     },
     {
       "id": "TR-7",
