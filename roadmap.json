@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:17:05.052Z",
+  "updatedAt": "2027-01-01T11:33:25.899Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -950,17 +950,19 @@
         }
       },
       "refinement": {
-        "pending": true,
+        "pending": false,
         "plannedSpec": "docs/specs/TR-7.md",
         "plannedTests": [
           "test/remote-adapter.test.mjs"
         ],
         "missing": [
-          "accepted versioned spec and exact write scope",
-          "executable acceptance tests",
-          "verified dependency and authority evidence",
-          "admission; local conflicts unknown"
-        ]
+          "Separate offline adapter admission and conflict check for TR-7. Earlier grants do not apply."
+        ],
+        "spec": "docs/specs/TR-7.md",
+        "tests": [
+          "test/remote-adapter.test.mjs"
+        ],
+        "testFirst": "4c3fdf92356c524d5682b61e7860fe5ce4c1f30e"
       },
       "externalDep": {
         "kind": "core_compatibility",
@@ -1002,7 +1004,47 @@
           "status": "delivered",
           "evidence": "https://github.com/crbazevedo/turnmesh/commit/0e0a8770b74c02f3238bf91b756d174839ea2ce4"
         }
-      ]
+      ],
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T11:29:19Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions spec7 and matrix7",
+          "independent": false,
+          "commit": "9f64dbffaeb8095ab4b6fd9c0596cbc2419e59e3",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-7"
+        },
+        "scope": "refinement-only",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/40",
+        "contextArtifacts": [
+          "docs/specs/TR-7.md",
+          "docs/provider-capabilities.md",
+          "test/remote-adapter.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/40#pullrequestreview-6583037312",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/40#pullrequestreview-6583039698",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53131796506"
+        ],
+        "limitations": "Refinement only. Existing foundation passed 53/53. Nine new cases parsed but did not run due to the intentionally absent module. Separate offline admission in #41 is required. No provider, live access or operational claims.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "f40397f625c2824b49e33e594ba9542b6b36997d",
+          "confirmedHead": "9f64dbffaeb8095ab4b6fd9c0596cbc2419e59e3",
+          "authorization": "Owner confirmed no live coordinator or competing Remote work at intake and authorized the full TR-7 round with pending local operational reconciliation, separate reviews and squash after green CI and gates. Draft #39 then appeared and paused after technical review. Its head is monitored separately. No live access.",
+          "leaseChanged": false
+        }
+      }
     },
     {
       "id": "TR-8",
@@ -1840,7 +1882,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Keep local artifacts out of the Remote tree",
-      "status": "concluida",
+      "status": "revisao",
       "priority": "P1",
       "effort": "M",
       "kind": "sdlc",
@@ -1884,37 +1926,7 @@
           "docs/specs/TR-38.md",
           "test/hygiene.test.mjs"
         ],
-        "limitations": "Offline checks only. No operational admission, provider, lease or deployment.",
-        "outcome": {
-          "schema": "outcome.v1",
-          "at": "2027-01-01T11:20:04Z",
-          "reviewer": "remote_hygiene (Codex/OpenAI)",
-          "independent": false,
-          "commit": "4b2a1325bb5ba681815a7bebc25931ee30c1103b",
-          "raw": {
-            "testsPassed": true,
-            "confirmedFindings": 0
-          },
-          "corrected": {
-            "testsPassed": true,
-            "openFindings": 0,
-            "reReviewed": false
-          },
-          "taskId": "TR-38"
-        },
-        "validation": "C1-C2 pass. Test-first 1/2 to 2/2. Local foundation plus hygiene 55/55. CI foundation 53/53. Hygiene runs separately until #14.",
-        "outputArtifacts": [
-          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53130863635",
-          "https://github.com/crbazevedo/turnmesh-remote/pull/39#pullrequestreview-6582989503"
-        ],
-        "reconciliation": {
-          "status": "pending",
-          "scope": "local operational state",
-          "leaseChanged": false,
-          "integrationBase": "f40397f625c2824b49e33e594ba9542b6b36997d",
-          "confirmedHead": "4b2a1325bb5ba681815a7bebc25931ee30c1103b",
-          "authorization": "No live access. Integration requires separate current presence evidence on the final refs. Reconcile local tasks, effects and reservations before operational use."
-        }
+        "limitations": "Offline checks only. No operational admission, provider, lease or deployment."
       }
     }
   ],
