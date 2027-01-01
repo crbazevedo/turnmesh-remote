@@ -280,11 +280,6 @@ export function checkTransition(repo, base, head, reviewed) {
   return offline
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  assert.equal(process.argv.length, 6, 'expected repository, base, head, reviewed')
-  console.log(JSON.stringify(checkTransition(...process.argv.slice(2))))
-}
-
 // TR-54. Bind the sole additional observation and the paired, offline experiment.
 const journeyRevision = '7313e9aaf5a61e68c87d8e9b58f10e7a73f17cc0'
 const exercise = ['test/fixtures/hybrid.mjs', 'docs/research/hybrid-validation.md']
@@ -384,4 +379,9 @@ export function checkHybridTransition(repo, base, head, reviewed) {
   assert.equal(journey(f).execution.outcome.commit, reviewed)
   assert.notEqual(journey(b).execution?.outcome?.commit, reviewed)
   return offline
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  assert.equal(process.argv.length, 6, 'expected repository, base, head, reviewed')
+  console.log(JSON.stringify(checkTransition(...process.argv.slice(2))))
 }
