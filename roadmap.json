@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T20:45:29.729Z",
+  "updatedAt": "2027-01-01T01:48:56.826Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -622,17 +622,19 @@
         }
       },
       "refinement": {
-        "pending": true,
+        "pending": false,
         "plannedSpec": "docs/specs/TR-5.md",
         "plannedTests": [
           "test/gateway-policy.test.mjs"
         ],
         "missing": [
-          "accepted versioned spec and exact write scope",
-          "executable acceptance tests",
-          "verified dependency and authority evidence",
-          "admission; local conflicts unknown"
-        ]
+          "Separate offline policy admission and conflict check for TR-5. Earlier grants do not apply."
+        ],
+        "spec": "docs/specs/TR-5.md",
+        "tests": [
+          "test/gateway-policy.test.mjs"
+        ],
+        "testFirst": "051541895c762db4f1758b792be4bb02f68ce002"
       },
       "externalDep": {
         "kind": "core_compatibility",
