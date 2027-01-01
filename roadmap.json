@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T13:18:46.329Z",
+  "updatedAt": "2027-01-01T13:24:00.619Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1129,7 +1129,46 @@
           "status": "delivered",
           "evidence": "https://github.com/crbazevedo/turnmesh/commit/0239c6b5d12751251bd3eab8e2d9709f3812b1cf"
         }
-      ]
+      ],
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T13:24:00.278Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions spec8 and boundary8",
+          "independent": false,
+          "commit": "637b0047bf93deb9cbfaf322959996f819448e66",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-8"
+        },
+        "scope": "refinement-only",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/46",
+        "contextArtifacts": [
+          "docs/specs/TR-8.md",
+          "test/mobile-view.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/46#pullrequestreview-6583569724",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/46#pullrequestreview-6583579548",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53144145029"
+        ],
+        "limitations": "Refinement only. Foundation 74/74, backlog checks 2/2 and four expected RED cases without HTML. Browser checks await delivery. Separate offline admission #47 required. No live authority.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "4ac896319cc07d8bb1e9a73409c95d294c200f15",
+          "confirmedHead": "637b0047bf93deb9cbfaf322959996f819448e66",
+          "authorization": "The owner confirmed no live coordinator or competing Remote work and authorized the full TR-8 round with local operational reconciliation pending, separate reviews and squash after green CI and gates. No live access or lease changes.",
+          "leaseChanged": false
+        }
+      }
     },
     {
       "id": "TR-9",
