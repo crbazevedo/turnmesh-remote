@@ -4,167 +4,202 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TR-3 · Approval blocked · TurnMesh Remote example</title>
+  <title>Approval is on hold · TurnMesh Remote example</title>
   <style>
-    :root {
-      color-scheme: light;
-      --paper: #f9f8f2;
-      --ink: #143639;
-      --muted: #476361;
-      --teal: #106452;
-      --line: #aec5bb;
-      --amber: #854315;
-    }
+    :root { color-scheme: light; --ink: #143639; --paper: #f9f8f2; --muted: #476361; --teal: #106452; }
     * { box-sizing: border-box; }
     body {
-      margin: 0 auto;
-      width: min(90%, 740px);
+      margin: 0;
       background: var(--paper);
       color: var(--ink);
       font: 1rem/1.5 system-ui, sans-serif;
       overflow-wrap: anywhere;
     }
-    h1, h2, .brand { font-family: Georgia, serif; font-weight: normal; line-height: 1.15; }
     h1, h2, p, dl, dd { margin: 0; }
-    h1 { font-size: clamp(2rem, 6vw, 2.75rem); letter-spacing: -.035em; }
-    h2 { font-size: 1.45rem; }
-    header, .line, .brand, .meta, .status {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: .4rem .8rem;
+    h1, h2, .brand { font-family: Georgia, serif; font-weight: normal; line-height: 1.12; }
+    header { position: relative; isolation: isolate; background: #122443; color: #fffbee; }
+    .mast, main { width: min(90%, 740px); margin: auto; }
+    .mast {
+      display: flex; justify-content: space-between; gap: .5rem; align-items: center; flex-wrap: wrap;
+      font-size: .8rem; font-weight: 550; padding: clamp(1rem, 3.4vh, 2rem) 0;
     }
-    header, .line { justify-content: space-between; }
-    header { padding: 1.1rem 0; border-bottom: 2px solid var(--teal); }
-    .brand { gap: .45rem; font-size: 1.3rem; letter-spacing: -.03em; }
-    .brand span { color: var(--teal); }
-    .mark { display: inline-block; width: 1.6rem; height: 1.25rem; position: relative; }
-    .mark::before, .mark::after {
-      content: "";
-      position: absolute;
-      width: .82rem;
-      height: .82rem;
-      border: .12rem solid var(--teal);
-      border-radius: 50% 50% 50% 0;
+    .brand { display: flex; align-items: center; gap: .45rem; font-size: 1.34rem; letter-spacing: -.035em; }
+    .brand::before {
+      content: ""; width: 1.14em; height: 1.04em; background: #ffdea3;
+      clip-path: polygon(0 28%,100% 0,42% 44%,48% 94%,35% 52%,0 28%,100% 0,81% 80%,51% 49%,100% 0);
     }
-    .mark::before { left: 0; bottom: 0; }
-    .mark::after { top: 0; right: 0; transform: rotate(180deg); }
-    .mode, .status, .eyebrow { font-size: .8rem; font-weight: 650; }
-    .mode, .ok { color: var(--teal); }
-    .meta, .time, footer, .caption { font-size: .875rem; color: var(--muted); }
-    .time span { display: inline-block; }
-    .project { padding: 1.25rem 0; }
-    .project .meta { margin-bottom: .5rem; }
-    .status { gap: .45rem; color: var(--amber); }
-    .clock { position: relative; width: 1em; height: 1em; border: 1.5px solid; border-radius: 50%; }
-    .clock::before {
-      content: "";
-      position: absolute;
-      left: 43%;
-      top: 18%;
-      width: 23%;
-      height: 32%;
-      border: solid;
-      border-width: 0 0 1.5px 1.5px;
+    /* A fixed scene, independent of the example's clock. */
+    .sky {
+      position: relative; overflow: hidden; height: clamp(180px, 41vh, 440px);
+      height: clamp(180px, 41svh, 440px);
+      background:
+        radial-gradient(ellipse 70% 53% at 70% 79%, #fff5bd 0%, #ffbc83ad 36%, transparent 80%),
+        linear-gradient(#122443, #244571 24%, #807aa1 49%, #f7a889 71%, #ffe6b9 87%);
     }
-    .decision {
-      padding: clamp(1rem, 4vw, 1.65rem);
-      background: #f8edda;
-      border-left: .25rem solid #ab6028;
+    .sky i, .sky b, .sky::before, .sky::after { position: absolute; display: block; }
+    .sky::before {
+      content: ""; width: 2px; height: 2px; left: 0; top: 0; border-radius: 50%; color: #fffcd6;
+      box-shadow: 9vw 4vh, 32vw 1vh, 15vw 12vh 1px, 39vw 10vh, 80vw 14vh, 48vw .4vh 1px,
+        22vw 3vh 1px, 94vw .6vh, 69vw 12vh 1px, 7vw 18vh 1px, 53vw 6vh 1px, 89vw 9vh,
+        64vw 1.8vh, 66vw 2vh 1px, 95vw 16vh 1px, 35vw 14vh 1px, 51vw 17vh;
+      opacity: .6;
     }
-    .eyebrow { letter-spacing: .09em; text-transform: uppercase; color: var(--amber); margin-bottom: .55rem; }
-    .decision p:last-child { margin-top: .75rem; max-width: 57ch; }
-    .columns { display: grid; gap: 1.5rem; margin: 1.6rem 0; }
-    section { min-width: 0; }
-    .caption { margin-top: .4rem; }
-    dl { margin-top: .8rem; }
-    dl > div, .node { border-top: 1px solid var(--line); }
-    dl > div { padding: .7rem 0; }
-    dt, summary { font-weight: 650; }
-    dd { color: var(--muted); }
-    .line dd { font-size: .92rem; }
-    details { border-block: 1px solid var(--line); }
+    .star {
+      width: 12px; aspect-ratio: 1; left: 80%; top: 12%; background: #fff6c9;
+      clip-path: polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);
+    }
+    .star + .star { left: 19%; top: 26%; width: 8px; }
+    .sun {
+      top: 73%; left: 71%; width: clamp(46px, min(13vh, 26vw), 112px); aspect-ratio: 1;
+      border-radius: 50%; transform: translate(-50%, -50%); background: linear-gradient(#fffdef, #ffe8ad);
+      box-shadow: 0 0 26px 10px #ffefad9c, 0 0 80px 25px #ffc77788;
+    }
+    .trail {
+      width: min(65%, 38vh); height: 40%; right: 52%; top: 24%; transform: rotate(-20deg);
+      border-bottom: 2px dashed #fff4cbd9; border-radius: 50%; mask-image: linear-gradient(110deg, transparent 15%, black 80%, transparent 96%);
+    }
+    .glider {
+      height: min(34%, 33vw); aspect-ratio: 1.46; top: 17%; left: 48%; transform: translateX(-50%) rotate(-9deg);
+      filter: drop-shadow(1px 12px 11px #19254750);
+    }
+    .glider b { inset: 0; }
+    .glider b:nth-child(1) { background: linear-gradient(150deg,#fff,#ffe5a7); clip-path: polygon(0 24%,100% 0,32% 51%); }
+    .glider b:nth-child(2) { background: linear-gradient(40deg,#273760 24%,#a16d62 47%,#e89a53 55%,#ffd89a); clip-path: polygon(31% 50%,100% 0,35% 88%); }
+    .glider b:nth-child(3) { background: linear-gradient(150deg,#452f4c 36%,#edb576); clip-path: polygon(35% 88%,100% 0,62% 68%); }
+    .glider b:nth-child(4) { background: linear-gradient(31deg,#dd8746 10%,#ffdf99 27%,#fff4d0 44%,#fff 60%); clip-path: polygon(42% 56%,100% 0,74% 100%); }
+    .wisps {
+      width: 60%; height: 1%; right: 0; top: 64%; border-radius: 50%; background: #ffedba66;
+      box-shadow: -8vw 1.4vh 1px #ffe4a977, 17vw -.85vh 1px #fff2bc66, -70vw -4vh 1px #fce0be66;
+      transform: rotate(-2deg);
+    }
+    .cloud {
+      clip-path: inset(50% -5% -5%); inset: 0; background: radial-gradient(ellipse 22% 32% at 2% 100%, currentColor 98%, transparent 100%),
+        radial-gradient(ellipse 22% 28% at 21% 106%, currentColor 98%, transparent 100%),
+        radial-gradient(ellipse 16% 25% at 40% 112%, currentColor 98%, transparent 100%),
+        radial-gradient(ellipse 24% 25% at 62% 114%, currentColor 98%, transparent 100%),
+        radial-gradient(ellipse 17% 23% at 81% 105%, currentColor 98%, transparent 100%),
+        radial-gradient(ellipse 23% 34% at 100% 100%, currentColor 98%, transparent 100%);
+    }
+    .far { color: #c38a88; transform: translateY(-7%) scaleX(-1.06); opacity: .8; }
+    .near { color: #786581; transform: translateY(1%) scaleX(1.25); opacity: .77; }
+    .mist { color: #ffdbba; transform: translateY(6%) scaleX(-1.04); filter: drop-shadow(0 -2px 1px #ffefc0); }
+    .sky::after { content: ""; inset: 0; background: linear-gradient(transparent 68%, var(--paper) 100%); }
+    .sky .light { color: var(--paper); transform: translateY(10%); filter: drop-shadow(0 -3px 8px #ffe9cd); }
+    @media (max-width: 358px) {
+      .brand { font-size: 1.13rem; }
+      .mast { font-size: .75rem; }
+      .brand::before { display: none; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .glider { animation: glide 2s cubic-bezier(.19,1,.22,1) both; }
+      summary, summary::after { transition: transform .2s ease, background-color .2s; }
+      article { animation: reveal .25s ease-out; }
+    }
+    @keyframes glide { from { transform: translate(-64%, 15%) rotate(-13deg); } }
+    @keyframes reveal { from { opacity: .35; transform: translateY(6px); } }
+    main { container-type: inline-size; text-align: center; padding: clamp(1.1rem, 4.3vh, 3rem) 0 max(2rem, env(safe-area-inset-bottom)); }
+    .age { text-wrap: balance; display: inline-flex; align-items: center; gap: .5rem; color: #874420; font-size: .875rem; font-weight: 600; }
+    .age::before {
+      content: ""; flex-shrink: 0; width: 1em; height: 1em; border: .11em solid; border-radius: 50%;
+      background: linear-gradient(currentColor 0 0) 50% 32% / .1em 34% no-repeat,
+        linear-gradient(36deg,transparent 40%,currentColor 41% 65%,transparent 66%) 76% 72% / 32% 26% no-repeat;
+    }
+    h1 { font-size: clamp(2rem, 9.6vw, 3.65rem); letter-spacing: -.04em; margin: .33em auto .38em; }
+    .reason { max-width: 24em; margin: auto; font-size: clamp(1rem, 4.3vw, 1.18rem); color: var(--muted); text-wrap: balance; }
+    details { margin-top: clamp(1.4rem, 4vh, 2.25rem); }
     summary {
-      color: var(--teal);
-      cursor: pointer;
-      padding: .8rem .15rem;
-      min-height: 48px;
+      display: flex; align-items: center; justify-content: center; gap: 1rem; width: fit-content; max-width: 100%;
+      min-height: 3.25rem; padding: .9rem 1.6rem; margin: auto; background: var(--ink); color: white;
+      font-weight: 600; list-style: none; cursor: pointer; border-radius: 2rem; -webkit-tap-highlight-color: transparent;
     }
-    summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
-    summary:hover { text-decoration: underline; text-underline-offset: .2em; }
-    details dl { margin: 0; font-size: .9rem; }
-    code { font: .9rem/1.5 ui-monospace, monospace; }
-    .node { padding: 1rem 0; }
-    .node h2 { margin-bottom: .55rem; }
-    .node .meta { gap: .25rem 1.25rem; color: var(--ink); font-weight: 550; }
-    footer { padding: 1rem 0 2rem; border-top: 1px solid var(--line); }
-    @media (min-width: 43rem) {
-      .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: ""; display: block; width: .48em; height: .48em; flex-shrink: 0; border: solid;
+      border-width: 0 .13em .13em 0; transform: translateY(-.12em) rotate(45deg);
     }
+    summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 5px; }
+    @media (hover: hover) { summary:hover { background: var(--teal); } }
+    summary:active { transform: scale(.97); }
+    summary span + span, details[open] summary span:first-child { display: none; }
+    details[open] summary span + span { display: inline; }
+    details[open] summary { position: sticky; top: .55rem; z-index: 1; box-shadow: 0 4px 16px #14363924; }
+    @container (max-width: 17rem) {
+      .age .dot { display: none; }
+      .elapsed { display: block; }
+      summary { padding-inline: .6rem; gap: .5rem; border-radius: 1rem; }
+      summary::after { display: none; }
+      details[open] summary { position: static; }
+    }
+    details[open] summary::after { transform: translateY(.12em) rotate(225deg); }
+    article { text-align: left; max-width: 37rem; margin: 2.5rem auto; }
+    h2 { text-wrap: balance; font-size: 1.65rem; margin: 1.6em 0 .6em; letter-spacing: -.02em; }
+    article p { margin-top: .75rem; }
+    dl { margin: 1.25rem 0; font-size: .95rem; }
+    dl div { display: flex; justify-content: space-between; gap: .2em 1em; flex-wrap: wrap; padding: .8em 0; border-bottom: 1px solid #aec5bb; }
+    dt { color: var(--muted); }
+    code { font-size: .92em; user-select: all; }
+    .elapsed { white-space: nowrap; }
+    footer { color: var(--muted); font-size: .9rem; margin-top: 2rem; }
+    @media (max-height: 690px) {
+      .sky { height: 39vh; }
+      main { padding-top: 1rem; }
+      .mast { padding: 1rem 0; }
+    }
+    @media (max-height: 470px) { details[open] summary { position: static; } }
     @media (forced-colors: active) {
-      summary:focus-visible { outline-color: Highlight; }
+      .sky, .brand::before, .age::before { display: none; }
+      summary { border: 2px solid ButtonText; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand"><i class="mark" aria-hidden="true"></i>TurnMesh <span>Remote</span></div>
-    <p class="mode">Synthetic example · Read only</p>
+    <div class="mast"><span class="brand">TurnMesh</span><span>Synthetic example · Read only</span></div>
+    <div class="sky" aria-hidden="true">
+      <i class="star"></i><i class="star"></i><i class="sun"></i><i class="wisps"></i><i class="trail"></i>
+      <i class="glider"><b></b><b></b><b></b><b></b></i>
+      <i class="cloud far"></i><i class="cloud near"></i><i class="cloud mist"></i><i class="cloud light"></i>
+    </div>
   </header>
   <main>
-    <div class="project">
-      <div class="line meta">
-        <strong>crbazevedo/turnmesh-remote</strong>
-        <span class="status"><i class="clock" aria-hidden="true"></i>Stale · 20 min old</span>
-      </div>
-      <p class="time"><time datetime="2026-05-14">14 May 2026</time> · Freshness limit of 10 min</p>
-      <p class="time"><span>Captured <time datetime="2026-05-14T14:00:00Z">14:00 UTC</time></span> ·
-        <span>Viewed <time datetime="2026-05-14T14:20:00Z">14:20 UTC</time></span></p>
-    </div>
-    <section class="decision" aria-labelledby="decision">
-      <p class="eyebrow">Task TR-3 · Attempt 1</p>
-      <h1 id="decision">Approval blocked</h1>
-      <p>The coordinator must <strong>record the review outcome</strong> and
-        rerun the land gate. The project owner then decides whether to merge.</p>
-    </section>
-    <div class="columns">
-      <section aria-labelledby="ready">
-        <h2 id="ready">Ready for inspection</h2>
-        <p class="caption">All three records name the same commit.</p>
+    <p class="age"><span>Out of date<span class="dot"> · </span><span class="elapsed">20 min old</span></span></p>
+    <h1>Approval is on hold</h1>
+    <p class="reason">Checks passed. The coordinator still needs to record the review.</p>
+    <details>
+      <summary><span>See what happened</span><span>Hide history</span></summary>
+      <article>
+        <h2>Review received</h2>
+        <p>The reviewer reported no issues. The checks ran on the same draft.</p>
         <dl>
-          <div class="line"><dt>Draft PR #101</dt><dd><code>dddddddd</code></dd></div>
-          <div class="line"><dt>Review #202</dt><dd>Comment · 0 open findings</dd></div>
-          <div class="line"><dt>CI #303</dt><dd><strong class="ok">Passed</strong></dd></div>
+          <div><dt>Draft PR #101</dt><dd>Ready · author-A</dd></div>
+          <div><dt>Review #202</dt><dd>Comment · reviewer-B</dd></div>
+          <div><dt>CI #303</dt><dd>Passed</dd></div>
         </dl>
-        <details>
-          <summary>Inspect the turn receipt</summary>
-          <dl>
-            <div><dt>Candidate commit</dt><dd><code>dddddddddddddddddddddddddddddddddddddddd</code></dd></div>
-            <div><dt>Base commit</dt><dd><code>cccccccccccccccccccccccccccccccccccccccc</code></dd></div>
-            <div><dt>Intent</dt><dd>fixture-01</dd></div>
-            <div><dt>Author</dt><dd>author-A</dd></div>
-            <div><dt>Reviewer</dt><dd>reviewer-B · COMMENTED</dd></div>
-            <div><dt>Merge permission</dt><dd>None</dd></div>
-            <div><dt>Live permission</dt><dd>None</dd></div>
-          </dl>
-        </details>
-      </section>
-      <section aria-labelledby="pending">
-        <h2 id="pending">Pending checks</h2>
-        <p class="caption">Only the owner can authorize a merge.</p>
+        <h2>Who goes next?</h2>
+        <p>The coordinator must record the review outcome and rerun the final check. The project owner then decides whether to merge.</p>
         <dl>
-          <div class="line"><dt>Review outcome</dt><dd>Missing</dd></div>
-          <div class="line"><dt>Land gate</dt><dd>Blocked</dd></div>
-          <div class="line"><dt>Local reconciliation</dt><dd>Pending</dd></div>
+          <div><dt>Review outcome</dt><dd>Missing</dd></div>
+          <div><dt>Final check</dt><dd>Approval blocked</dd></div>
+          <div><dt>Local reconciliation</dt><dd>Pending</dd></div>
         </dl>
-      </section>
-    </div>
-    <section class="node" aria-labelledby="node">
-      <h2 id="node">Local node</h2>
-      <p class="meta"><span>Connection unknown</span><span>Stop status unknown</span><span>Quota unknown</span></p>
-      <p class="caption">There is no recent signal from the computer. Work may still be running.</p>
-    </section>
+        <h2>How recent is this?</h2>
+        <p>Stale after 10 min. The clock is fixed at <time datetime="2026-05-14T14:20:00Z">14:20 UTC on 14 May 2026</time>.</p>
+        <p>Last update at <time datetime="2026-05-14T14:00:00Z">14:00 UTC</time>.</p>
+        <p><strong>Local node</strong> · No recent signal from the computer. Work may still be running.</p>
+        <p>Connection unknown · Stop status unknown · Quota unknown</p>
+        <h2>Draft receipt</h2>
+        <p>crbazevedo/turnmesh-remote<br>TR-3 · Attempt 1</p>
+        <dl>
+          <div><dt>Candidate commit</dt><dd><code>dddddddddddddddddddddddddddddddddddddddd</code></dd></div>
+          <div><dt>Base commit</dt><dd><code>cccccccccccccccccccccccccccccccccccccccc</code></dd></div>
+          <div><dt>Intent</dt><dd>fixture-01</dd></div>
+          <div><dt>Review event</dt><dd>COMMENTED · 0 open findings</dd></div>
+          <div><dt>Merge permission</dt><dd>None</dd></div>
+          <div><dt>Live permission</dt><dd>None</dd></div>
+        </dl>
+        <footer>This offline example uses a synthetic receipt and invented times. It cannot contact a project or approve a change.</footer>
+      </article>
+    </details>
   </main>
-  <footer>Offline exercise from <code>examples/turn-receipt.json</code>. The times and node conditions are invented. This page cannot contact a project or approve work.</footer>
 </body>
 </html>

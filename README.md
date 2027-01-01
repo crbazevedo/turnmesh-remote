@@ -6,9 +6,9 @@ TurnMesh Remote is an optional extension of [TurnMesh Core](https://github.com/c
 
 ## Inspect a draft on a phone
 
-Why is approval blocked when the tests passed? Open [panel/index.html](panel/index.html) from a local copy in a browser. The page works by itself, without a server or account. Expand **Inspect the turn receipt** to compare the candidate with the review and test evidence. The coordinator still needs to record the outcome. Only the project owner decides whether to merge.
+The checks passed. Is it your turn to decide? Open [panel/index.html](panel/index.html) from a local copy in a browser. No server, account or network needed. Read the decision and the age of the update. Choose **See what happened** to check the review, the computer's status and the exact draft. Close the history to return to the decision.
 
-This [read-only example](docs/specs/TR-8.md) uses a synthetic receipt and a fixed clock. It never connects to the local node or requests approval. The example shows how stale and missing observations differ.
+This [read-only example](docs/specs/TR-55.md) keeps the [TR-8 boundary](docs/specs/TR-8.md). The receipt and clock are synthetic. The coordinator still needs to record the review. Only the project owner can decide whether to merge, outside this page.
 
 ## Check a receipt with Remote alone
 
@@ -43,6 +43,7 @@ CI uses this historical pin. The [Core boundary report](docs/core-boundary.md) s
 
 ## Read the evidence
 
+- [Manual and hybrid handoffs](docs/research/hybrid-validation.md) and [the comparison protocol](docs/specs/TR-9.md)
 - [Vision and adoption modes](docs/vision.md) and [architecture and recovery](docs/architecture.md)
 - [Claims and limits](docs/claims.md) and [provider capabilities](docs/provider-capabilities.md)
 - [Story specifications](docs/specs/), [roadmap](roadmap.json) and [generated backlog](BACKLOG.md)

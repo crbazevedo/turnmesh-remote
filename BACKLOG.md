@@ -1,7 +1,7 @@
 # TurnMesh Backlog (derived from roadmap.json)
 
-## Remote product and control plane (100% · 22/22)
-### Product foundation and safe hybrid prototype — 100% (22/22)
+## Remote product and control plane (100% · 23/23)
+### Product foundation and safe hybrid prototype — 100% (23/23)
 - **TR-1** `concluida` `P0` `sdlc` `M` — Establish the optional Remote product charter and repository contract _(https://github.com/crbazevedo/turnmesh-remote/issues/1)_
 - **TR-2** `concluida` `P0` `investigation` `S` [deps: TR-1] — Define the versioned Core boundary and provider capability contract _(https://github.com/crbazevedo/turnmesh-remote/issues/2)_
 - **TR-3** `concluida` `P0` `sdlc` `S` [deps: TR-2] — Record a GitHub-first remote turn without assuming live authority _(https://github.com/crbazevedo/turnmesh-remote/issues/3)_
@@ -24,3 +24,4 @@
 - **TR-47** `concluida` `P0` `sdlc` `M` [deps: TR-14, TR-41] — Bind the read-only supervision example to the approved TR-8 contract _(https://github.com/crbazevedo/turnmesh-remote/issues/47)_
 - **TR-50** `concluida` `P0` `sdlc` `S` [deps: TR-47] — Isolate the TR-2 prerequisite fixtures before TR-8 delivery _(https://github.com/crbazevedo/turnmesh-remote/issues/50)_
 - **TR-54** `concluida` `P0` `code` `M` [deps: TR-8, TR-50] — Bind the comparison to its verified Core benchmark _(https://github.com/crbazevedo/turnmesh-remote/issues/54)_
+- **TR-55** `concluida` `P1` `qa_usability` `M` [deps: TR-8, TR-9] — Tell the owner who acts next on a phone _(https://github.com/crbazevedo/turnmesh-remote/issues/55)_

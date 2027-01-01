@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T14:53:32.423Z",
+  "updatedAt": "2027-01-01T15:10:29.753Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -2649,6 +2649,105 @@
           "integrationBase": "7313e9aaf5a61e68c87d8e9b58f10e7a73f17cc0",
           "confirmedHead": "ae319666b9033f2239a314d616775cf499e791f5",
           "authorization": "The owner confirmed no live coordinator and no competing Remote work for this round and authorized the Core benchmark, Remote validation, independent reviews and squash on green CI and gates. Live state, reservations and lease remain untouched. Local operational reconciliation is pending.",
+          "leaseChanged": false
+        }
+      }
+    },
+    {
+      "id": "TR-55",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Tell the owner who acts next on a phone",
+      "kind": "qa_usability",
+      "priority": "P1",
+      "effort": "M",
+      "status": "concluida",
+      "dependsOn": [
+        "TR-8",
+        "TR-9"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/55",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Present the hold, age, next person and synthetic read-only context in at most 36 visible tokens before disclosure."
+          },
+          {
+            "id": "C2",
+            "text": "One original scene and one disclosure, no stacked cards or side stripes. Show history, identifiers and the distinction between stale and unknown on demand."
+          },
+          {
+            "id": "C3",
+            "text": "Preserve the offline TR-8 receipt, approval boundary and tests. Check keyboard, touch, reflow, focus, reduced motion and forced colors."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-55.md",
+          "test/mobile-experience.test.mjs",
+          "panel/index.html",
+          "README.md",
+          "docs/claims.md",
+          "docs/architecture.md"
+        ],
+        "size": {
+          "files": 6,
+          "lines": 500
+        }
+      },
+      "refinement": {
+        "pending": false,
+        "spec": "docs/specs/TR-55.md",
+        "tests": [
+          "test/mobile-experience.test.mjs"
+        ],
+        "baseline": "d639ee49e8752dd855955ab48753caa635f55801",
+        "missing": [],
+        "testFirst": "ba4ca6617afdc80308e4687cde4f0265ab195830"
+      },
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T15:10:29.316Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions mobile_ear and offline_screen",
+          "independent": false,
+          "commit": "162d4200a282d19930c63d5b4e19ff0df78e607d",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-55"
+        },
+        "scope": "offline-mobile-design",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/62",
+        "contextArtifacts": [
+          "docs/specs/TR-55.md",
+          "test/mobile-experience.test.mjs",
+          "panel/index.html",
+          "README.md",
+          "docs/claims.md",
+          "docs/architecture.md",
+          "examples/turn-receipt.json",
+          "test/mobile-view.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/62#pullrequestreview-6584121287",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/62#pullrequestreview-6584155876",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53155761555",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/60#issuecomment-8283737378"
+        ],
+        "limitations": "The original page and the new page were rendered from local files. At 390 px the owner view dropped from 144 whitespace-separated items to 30. Node 22 local and CI 90/90. Separate Chromium checks 9/9. One rapid touch and Space miss was reported in review. No miss in 48 follow-up pairs on the page or 48 on a native control, at zero and 100 ms delay. No iPhone, Safari or human comprehension study. No changes to service status or authority. The draft planning scope in #61 was checked separately.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "d639ee49e8752dd855955ab48753caa635f55801",
+          "confirmedHead": "162d4200a282d19930c63d5b4e19ff0df78e607d",
+          "authorization": "The owner confirmed coordinator absence at the start of this round and authorized the benchmark, Remote validation, design work, independent reviews and squash on green CI and gates. Later planning in #61 was checked separately. It has a different scope and no competing assignment. No live or lease changes. Local operational reconciliation pending.",
           "leaseChanged": false
         }
       }
