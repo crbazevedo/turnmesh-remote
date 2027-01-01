@@ -2813,7 +2813,19 @@
         ],
         "purposeSource": "crbazevedo/turnmesh#324",
         "previousReview": "https://github.com/crbazevedo/turnmesh-remote/pull/61",
-        "rehearsal": "Keep an operator pause local through objection, counterproposal, stale reply, refusal and renewal. Present Core evidence only. No accepted change or new authority."
+        "rehearsal": "Keep an operator pause local through objection, counterproposal, stale reply, refusal and renewal. Present Core evidence only. No accepted change or new authority.",
+        "studyProtocol": {
+          "version": 3,
+          "testFirst": "3c1512969869ac0d670cf2a5efb1bcd36cab635b",
+          "record": "docs/research/personal-continuity.md",
+          "sourceStories": [
+            "TR-58",
+            "TR-59"
+          ],
+          "status": "proposed-refinement",
+          "upstream": "crbazevedo/turnmesh#321",
+          "measurements": []
+        }
       },
       "execution": {
         "outcome": {

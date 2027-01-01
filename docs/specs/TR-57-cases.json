@@ -42,5 +42,39 @@
     {"choice":"replace","action":"continue-remaining","worker":"second","receipt":"moved","priorEffectResolved":true,"oldFenced":true,"accepted":true,"from":"lost","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","closed":false,"newCharge":false,"externalEffects":[]},
     {"choice":"manual","action":"return-private-brief","worker":"requester","priorEffectResolved":true,"oldFenced":true,"accepted":true,"from":"lost","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","closed":false,"newCharge":false,"externalEffects":[]}
   ],
-  "baseline": {"arms":["manual","guided"],"groups":["newcomer","builder"],"countFailures":true,"includeContent":false,"measurements":[]}
+  "baseline": {"arms":["manual","guided"],"groups":["newcomer","builder"],"countFailures":true,"includeContent":false,"measurements":[]},
+  "studyV3": {
+    "evidence": {
+      "tr9":{"level":"synthetic","manual":102,"hybrid":102,"batch":"hypothetical"},
+      "tr58":{"level":"synthetic","realIdentity":false},
+      "tr59":{"level":"synthetic","startsPerRoute":13,"acceptedPerRoute":5,"carries":[13,6,6,2],"acceptedCarries":[5,5,5,2],"ownerDecisions":5},
+      "core321":{"level":"proposed","usableAsAuthority":false}
+    },
+    "promise":{"case":"friday","owner":"requester","checkpoint":"comparison-v1","check":"Thursday 16:00 UTC","deadline":"Friday 17:00 UTC","result":"private draft","scope":["sample-a","sample-b"]},
+    "scenes": [
+      {"id":"start","action":"choose-help","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","writer":null,"review":"none","peers":0,"ownerAlias":null,"draft":"open","receipt":null,"holds":[],"send":false,"effects":[]},
+      {"id":"account-change","action":"verify-or-decline","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","writer":"first","review":"none","peers":0,"ownerAlias":"orange","draft":"open","receipt":null,"holds":["binding"],"send":false,"effects":[]},
+      {"id":"decline","action":"keep-manual","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","writer":"first","review":"none","peers":0,"ownerAlias":"orange","draft":"open","receipt":null,"holds":["binding"],"send":false,"effects":[]},
+      {"id":"new-consent","action":"review-scope","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","writer":"first","review":"none","peers":1,"ownerAlias":"orange","draft":"open","receipt":null,"holds":[],"send":false,"effects":[]},
+      {"id":"notice","action":"open-request","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","writer":"first","review":"none","peers":1,"ownerAlias":null,"draft":"open","receipt":null,"holds":[],"send":false,"effects":[]},
+      {"id":"proposal","action":"decide","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","writer":"first","review":"proposed","peers":1,"ownerAlias":null,"draft":"open","receipt":null,"holds":[],"send":false,"effects":[]},
+      {"id":"claim","action":"wait-for-review","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","writer":"first","review":"claimed","peers":1,"ownerAlias":null,"draft":"open","receipt":"review-claim","holds":[],"send":false,"effects":[]},
+      {"id":"lost-reply","action":"check-receipt","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","writer":"first","review":"claimed","peers":1,"ownerAlias":null,"draft":"open","receipt":"review-claim","holds":[],"send":false,"effects":[]},
+      {"id":"carrier-outage","action":"carry-brief","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","writer":"first","review":"proposed","peers":1,"ownerAlias":null,"draft":"open","receipt":null,"holds":[],"send":false,"effects":[]},
+      {"id":"uncertain-effect","action":"reconcile","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","writer":"first","review":"claimed","peers":1,"ownerAlias":null,"draft":"open","receipt":"review-claim","holds":["effect"],"send":false,"effects":[]},
+      {"id":"restored-with-hold","action":"reconcile","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","writer":"first","review":"claimed","peers":1,"ownerAlias":null,"draft":"open","receipt":"review-claim","holds":["effect","local-pause"],"send":false,"effects":[]},
+      {"id":"partition","action":"wait-for-authority","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","writer":"first","review":"unknown","peers":0,"ownerAlias":null,"draft":"open","receipt":null,"holds":["authority"],"send":false,"effects":[]},
+      {"id":"verified-draft","action":"show-result","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","writer":"first","review":"verified","peers":1,"ownerAlias":null,"draft":"verified","receipt":"draft-current","holds":[],"send":false,"effects":[]}
+    ],
+    "protocol": {
+      "groups":["newcomer","builder"],"arms":["manual","guided"],"participantsPerGroup":10,
+      "phases":["first-use","recovery"],"faults":["control","account-change","duplicate-lost-reply","carrier-outage","access-loss-uncertain-effect"],
+      "ordersPerFault":["manual-guided","guided-manual"],"variants":["A","B"],
+      "counts":["setup","relay","owner-decision","correction","check"],
+      "denominator":"all-consented-starts","missing":"report-separately","privatePairing":"local-only",
+      "thresholds":{"firstDraftsWithin600s":8,"correctExplanations":9,"recovery":"at-least-manual","effort":"fewer-median-interventions","allStarts":"not-worse"},
+      "stop":["duplicate-effect","unauthorized-disclosure","unapproved-cost","lost-obligation","bypassed-review"],
+      "requiresAdmission":true,"requiresPermission":true,"measurements":[]
+    }
+  }
 }
