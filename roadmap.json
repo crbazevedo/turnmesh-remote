@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T14:41:10.541Z",
+  "updatedAt": "2027-01-01T14:47:33.780Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1185,7 +1185,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Validate an end-to-end hybrid journey before claiming distributed execution",
-      "status": "backlog",
+      "status": "revisao",
       "priority": "P1",
       "effort": "M",
       "kind": "eval",
@@ -1228,9 +1228,7 @@
         "plannedTests": [
           "test/hybrid-journey.test.mjs"
         ],
-        "missing": [
-          "Separate delivery-only Core #193 observation and isolated hybrid admission for TR-9."
-        ],
+        "missing": [],
         "spec": "docs/specs/TR-9.md",
         "tests": [
           "test/hybrid-journey.test.mjs"
@@ -1353,51 +1351,12 @@
           "status": "pending"
         }
       ],
-      "execution": {
-        "outcome": {
-          "schema": "outcome.v1",
-          "at": "2027-01-01T14:27:12.414Z",
-          "reviewer": "Codex/OpenAI — separate non-author sessions pair_protocol and scope_protocol",
-          "independent": false,
-          "commit": "54dcfe2d275fa8f4b2689a091406cbc7b32aa4ee",
-          "raw": {
-            "testsPassed": true,
-            "confirmedFindings": 0
-          },
-          "corrected": {
-            "testsPassed": true,
-            "openFindings": 0,
-            "reReviewed": false
-          },
-          "taskId": "TR-9"
-        },
-        "scope": "refinement-only",
-        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/53",
-        "contextArtifacts": [
-          "docs/specs/TR-9.md",
-          "test/hybrid-journey.test.mjs"
-        ],
-        "outputArtifacts": [
-          "https://github.com/crbazevedo/turnmesh-remote/pull/53#pullrequestreview-6583940814",
-          "https://github.com/crbazevedo/turnmesh-remote/pull/53#pullrequestreview-6583941214",
-          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53151432110",
-          "https://github.com/crbazevedo/turnmesh/pull/319#issuecomment-8283091034"
-        ],
-        "limitations": "Pre-registration only. Two positive checks and two expected missing-fixture failures. Measurement awaits the Core #193 observation and separate admission. No live authority.",
-        "reconciliation": {
-          "status": "pending",
-          "scope": "local operational state",
-          "integrationBase": "6b718b7a72f1677bba22021857765249f0779edf",
-          "confirmedHead": "54dcfe2d275fa8f4b2689a091406cbc7b32aa4ee",
-          "authorization": "The owner confirmed no live coordinator and no competing Remote work for this round and authorized the Core benchmark, Remote validation, independent reviews and squash on green CI and gates. Live state, reservations and lease remain untouched. Local operational reconciliation is pending.",
-          "leaseChanged": false
-        }
-      },
       "benchmarkObservation": {
         "commit": "2b513bd970ea239a20a8ee632b783f6bd56f5918",
         "roadmapBlob": "bc38ff4a845bffbe42fd6d5c54b8e38770007451",
         "scope": "TMR-193-delivery-only"
-      }
+      },
+      "admission": "TR-54.TR-9.offline.1"
     },
     {
       "id": "TR-13",

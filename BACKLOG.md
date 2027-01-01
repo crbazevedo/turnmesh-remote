@@ -10,7 +10,7 @@
 - **TR-6** `concluida` `P1` `investigation` `M` [deps: TR-4, TR-5] — Model a local bridge and scoped federation under partition _(https://github.com/crbazevedo/turnmesh-remote/issues/6)_
 - **TR-7** `concluida` `P1` `investigation` `M` [deps: TR-3, TR-5] — Prove one remote adapter with explicit provider and turn capabilities _(https://github.com/crbazevedo/turnmesh-remote/issues/7)_
 - **TR-8** `concluida` `P1` `qa_usability` `S` [deps: TR-5] — Prototype a mobile supervision view before a native app _(https://github.com/crbazevedo/turnmesh-remote/issues/8)_
-- **TR-9** `backlog` `P1` `eval` `M` [deps: TR-3, TR-6, TR-7, TR-8] — Validate an end-to-end hybrid journey before claiming distributed execution _(https://github.com/crbazevedo/turnmesh-remote/issues/9)_
+- **TR-9** `revisao` `P1` `eval` `M` [deps: TR-3, TR-6, TR-7, TR-8] — Validate an end-to-end hybrid journey before claiming distributed execution _(https://github.com/crbazevedo/turnmesh-remote/issues/9)_
 - **TR-13** `concluida` `P0` `sdlc` `M` [deps: TR-1] — Make external Core prerequisites decidable by stage _(https://github.com/crbazevedo/turnmesh-remote/issues/13)_
 - **TR-18** `concluida` `P0` `sdlc` `M` [deps: TR-13] — Bind one offline investigation to prior approval and verified artifacts _(https://github.com/crbazevedo/turnmesh-remote/issues/18)_
 - **TR-22** `concluida` `P0` `sdlc` `M` [deps: TR-18] — Bind the TR-3 offline turn to its own admission and blind evidence _(https://github.com/crbazevedo/turnmesh-remote/issues/22)_
