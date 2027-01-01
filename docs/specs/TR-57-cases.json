@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "views": [
+    {"mode":"personal","requiresProject":false,"case":"friday","owner":"requester","nextCheck":"Thursday 16:00 UTC","result":"private draft","scope":["sample-a","sample-b"],"send":false},
+    {"mode":"build","independentReview":true,"case":"friday","owner":"requester","nextCheck":"Thursday 16:00 UTC","result":"private draft","scope":["sample-a","sample-b"],"send":false}
+  ],
+  "events": [
+    {"event":"paymentGrace","display":"show-grace","reason":"Access verified through Friday. Review renewal with the provider.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"first","externalEffects":[]},
+    {"event":"cancellation","display":"plan-cutoff","reason":"Service ends Saturday. Choose coverage for next week.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"first","externalEffects":[]},
+    {"event":"lost","display":"offer-alternative","reason":"Access ended. Compare a manual return with another eligible worker.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"first","externalEffects":[]},
+    {"event":"quota","display":"check-pool","reason":"Both tools use this allowance. Check the reset before Friday.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"first","externalEffects":[]},
+    {"event":"outage","display":"check-later","reason":"Next check Thursday. Recovery time unknown.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"first","externalEffects":[]},
+    {"event":"revoked","display":"block-route","reason":"New work blocked. Provider stop unconfirmed.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"first","externalEffects":[]},
+    {"event":"newRecipient","display":"request-consent","reason":"The proposed replacement would read both files. Decide first.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"first","externalEffects":[]},
+    {"event":"uncertain","display":"reconcile","reason":"Delivery unknown. Check the receipt before any retry.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"first","externalEffects":[]},
+    {"event":"duplicate","display":"group","reason":"Two notices refer to the same request. Only one draft is due.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"first","externalEffects":[]},
+    {"event":"ambiguous","display":"ask-owner","reason":"Possible match. Keep the proposals separate until confirmed.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"first","externalEffects":[]},
+    {"event":"partition","display":"hold","reason":"The current owner cannot be verified. Last known record only.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"first","externalEffects":[]},
+    {"event":"declined","display":"keep-owner","reason":"The replacement declined. The owner still owes the next check.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"first","externalEffects":[]},
+    {"event":"moved","display":"show-progress","reason":"The replacement accepted the unfinished comparison.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"second","externalEffects":[],"oldFenced":true,"eligible":true,"accepted":true,"authorized":true,"priorEffectResolved":true},
+    {"event":"late","display":"isolate","reason":"A reply from the previous attempt awaits review.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"second","externalEffects":[]},
+    {"event":"restored","display":"leave-in-place","reason":"Access returned. The new assignment still stands.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"second","externalEffects":[]},
+    {"event":"returned","display":"verify-draft","reason":"Check the draft against the requested comparison. Sending remains off.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"second","externalEffects":[]}
+  ],
+  "baseline": {"arms":["manual","guided"],"groups":["newcomer","builder"],"countFailures":true,"includeContent":false,"measurements":[]}
+}

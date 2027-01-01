@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T14:41:10.541Z",
+  "updatedAt": "2027-01-01T14:50:16.438Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -2648,6 +2648,67 @@
           "authorization": "The owner confirmed no live coordinator and no competing Remote work for this round and authorized the Core benchmark, Remote validation, independent reviews and squash on green CI and gates. Live state, reservations and lease remain untouched. Local operational reconciliation is pending.",
           "leaseChanged": false
         }
+      }
+    },
+    {
+      "id": "TR-57",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Test whether a person can keep a commitment when an assistant loses access",
+      "status": "backlog",
+      "priority": "P1",
+      "effort": "M",
+      "kind": "eval",
+      "dependsOn": [
+        "TR-7",
+        "TR-8"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/57",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Compare a personal first task and a build using the same case, limited access, an accountable owner, result and next check. Keep sending and review separate."
+          },
+          {
+            "id": "C2",
+            "text": "Rehearse payment, quota, cancellation, outage, revocation and recovery decisions. Keep one owner. Refuse automatic retries and overlapping work when an effect is uncertain."
+          },
+          {
+            "id": "C3",
+            "text": "Compare manual and guided recovery under matched conditions with opt-in counts, stop rules and explicit gaps. Report first-use and recovery evidence separately from synthetic examples."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-57.md",
+          "docs/specs/TR-57-cases.json",
+          "test/personal-continuity.test.mjs",
+          "docs/research/personal-continuity.md"
+        ],
+        "size": {
+          "files": 4,
+          "lines": 430
+        }
+      },
+      "refinement": {
+        "pending": false,
+        "spec": "docs/specs/TR-57.md",
+        "tests": [
+          "test/personal-continuity.test.mjs"
+        ],
+        "plannedSpec": "docs/specs/TR-57.md",
+        "plannedTests": [
+          "test/personal-continuity.test.mjs"
+        ],
+        "testFirst": "910e3bcd7a1966c35a7da176230fa277304f99ca",
+        "intake": [
+          58,
+          59
+        ],
+        "missing": [
+          "Separate admission and owner permission for the paired study. No participant data collected.",
+          "Confirm the current product boundary and conflicts before any work beyond synthetic examples."
+        ]
       }
     }
   ],
