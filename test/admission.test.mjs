@@ -115,6 +115,10 @@ test('C2 read trusted base and reviewed Git objects separately from the candidat
   const head = commit()
   const verify = (b, h, r) => checkTransition(repo, b, h, r)
   assert.equal(verify(base, head, reviewed).liveAuthorized, false)
+  const { fileURLToPath } = await import('node:url')
+  const cli = fileURLToPath(new URL('../tools/admission.mjs', import.meta.url))
+  const output = execFileSync(process.execPath, [cli, repo, base, head, reviewed], { encoding: 'utf8' })
+  assert.deepEqual(JSON.parse(output), { liveAuthorized: false })
   for (const args of [[base, head, missing], [base, head, base], [base, reviewed, reviewed],
     [head, head, reviewed], [missing, head, reviewed], [base, head, 'HEAD']])
     assert.throws(() => verify(...args))
