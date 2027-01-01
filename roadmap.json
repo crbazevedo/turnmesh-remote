@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:29:23.870Z",
+  "updatedAt": "2027-01-01T11:33:25.899Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1874,6 +1874,88 @@
           "confirmedHead": "71828792312c160b47026a09e0e888ae483ffca6",
           "authorization": "Owner confirmed no live coordinator or competing Remote work and authorized the full TR-6 round with pending local operational reconciliation, separate reviews and squash after green CI and gates. No live access.",
           "leaseChanged": false
+        }
+      }
+    },
+    {
+      "id": "TR-38",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Keep local artifacts out of the Remote tree",
+      "status": "concluida",
+      "priority": "P1",
+      "effort": "M",
+      "kind": "sdlc",
+      "dependsOn": [],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/38",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Exclude private inputs, run state, caches, process output and interrupted writes."
+          },
+          {
+            "id": "C2",
+            "text": "Detect tracked residue, including forced additions. Keep the synthetic receipt, Core pin and admission records visible."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-38.md",
+          "test/hygiene.test.mjs",
+          ".gitignore"
+        ],
+        "size": {
+          "files": 3,
+          "lines": 115
+        }
+      },
+      "refinement": {
+        "pending": false,
+        "spec": "docs/specs/TR-38.md",
+        "tests": [
+          "test/hygiene.test.mjs"
+        ],
+        "baseline": "f40397f625c2824b49e33e594ba9542b6b36997d",
+        "testFirst": "a6a711716c9176471facad950e5ff7983fa38ed0",
+        "baselineResult": "RED 1/2. Local process files and state enter the index.",
+        "missing": []
+      },
+      "execution": {
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/39",
+        "contextArtifacts": [
+          "docs/specs/TR-38.md",
+          "test/hygiene.test.mjs"
+        ],
+        "limitations": "Offline checks only. No operational admission, provider, lease or deployment.",
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T11:35:50Z",
+          "reviewer": "remote_resync (Codex/OpenAI)",
+          "independent": false,
+          "commit": "676a6179ae1106b1a758d9748737ce512d8b712c",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-38"
+        },
+        "validation": "Fresh C1-C2 review on the TR-7 refinement. Local hygiene 2/2. CI foundation 53/53. Full test discovery still includes the deliberately unimplemented TR-7 fixture from #40. Grant inputs preserved.",
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53132604572",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/39#pullrequestreview-6583065628"
+        ],
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "leaseChanged": false,
+          "integrationBase": "f1b8f2058a1f13f77941865bae90d8c44339fdc9",
+          "confirmedHead": "676a6179ae1106b1a758d9748737ce512d8b712c",
+          "authorization": "Owner confirmed absence and no concurrent work for this round. Recheck exact refs before squash. Reconcile local tasks, effects and reservations before operational use."
         }
       }
     }
