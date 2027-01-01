@@ -78,3 +78,47 @@ test('C1–C3 reject lost ownership, double effects, premature transfer and fals
     assert.throws(() => check(example), assert.AssertionError)
   }
 })
+
+function compareLoss({ events, alternatives }) {
+  const loss = events.find(e => e.event === 'lost')
+  assert.deepEqual(alternatives.map(a => a.choice), ['inaction', 'wait', 'replace', 'manual'])
+  const [none, wait, replace, manual] = alternatives
+  for (const a of alternatives) {
+    for (const key of ['case', 'owner', 'checkpoint', 'check']) assert.equal(a[key], loss[key])
+    assert.equal(a.from, loss.event)
+    assert.deepEqual(a.externalEffects, [])
+    assert.equal(a.closed, false)
+    assert.equal(a.newCharge, false)
+  }
+  assert.equal(none.action, 'flag-missed-check')
+  assert.equal(none.worker, null)
+  assert.equal(none.deadlineAtRisk, true)
+  assert.equal(wait.action, 'recheck-access')
+  assert.equal(wait.recheck, 'Thursday 13:00 UTC')
+  assert.equal(wait.worker, null)
+  assert.equal(replace.action, 'continue-remaining')
+  assert.equal(replace.worker, 'second')
+  assert.equal(replace.receipt, 'moved')
+  assert.ok(events.some(e => e.event === replace.receipt && e.worker === replace.worker))
+  assert.equal(manual.action, 'return-private-brief')
+  assert.equal(manual.worker, loss.owner)
+  for (const a of [manual, replace]) {
+    assert.equal(a.priorEffectResolved, true)
+    assert.equal(a.oldFenced, true)
+    assert.equal(a.accepted, true)
+  }
+}
+
+test('C2 compare no response, waiting, replacement and manual recovery for the same loss', () => {
+  compareLoss(study())
+  for (const mutate of [
+    a => a.shift(), a => a[0].closed = true, a => a[0].check = null,
+    a => a[1].recheck = null, a => a[1].worker = 'first',
+    a => a[2].accepted = false, a => a[2].externalEffects.push('retry'),
+    a => a[3].priorEffectResolved = false, a => a[3].worker = 'first'
+  ]) {
+    const example = study()
+    mutate(example.alternatives)
+    assert.throws(() => compareLoss(example), assert.AssertionError)
+  }
+})
