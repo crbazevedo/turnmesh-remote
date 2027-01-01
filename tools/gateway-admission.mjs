@@ -35,6 +35,8 @@ export function gatewayKeys(d, read) {
   const s = story(d)
   const bytes = trusted(grant)
   assert.deepEqual(read(grant), bytes, 'gateway grant changed')
+  // Freeze the historical grant. TR-35 binds the successor controls.
+  assert.equal(hash(bytes), '2c5a64fee1d595dcccb8e495ffcbbfa6cd439c07c2552f3632357546f1d37845')
   const r = JSON.parse(bytes)
   const { status, execution, admission, ...rest } = s
   assert.deepEqual(s.refinement.missing, status === 'backlog' ? [gap] : [], 'gateway admission gap')
@@ -44,7 +46,8 @@ export function gatewayKeys(d, read) {
     schema: 'remote-admission.v1', id: 'TR-30.TR-5.offline.1', repository, revision,
     story: 'TR-5', use: 'offline-gateway', observation,
     inputs: digest(inputs), key: admissionKey(inputs, observation),
-    policy: m.policy, spec: hash(m.spec.bytes), test: hash(m.tests[0].bytes),
+    policy: '39edb89b8e6bca1f2a82d8dd8ffd2dd5f58f8d00cff3e41264526e71e1d6a991',
+    spec: hash(m.spec.bytes), test: hash(m.tests[0].bytes),
     coreContract: r.coreContract
   }, 'gateway admission drift')
   // Compare with the isolated Core #205 contract digest before landing.
@@ -73,6 +76,15 @@ export function gatewayKeys(d, read) {
 }
 
 export function checkGatewayTransition(repo, base, head, reviewed) {
+  return checkDelivery(repo, base, head, reviewed, 'TR-5', modulePath, grant)
+}
+
+export function checkBridgeTransition(repo, base, head, reviewed) {
+  return checkDelivery(repo, base, head, reviewed, 'TR-6', 'src/local-bridge.mjs', 'tools/admissions/TR-6.json')
+}
+
+// Bind both entry points to fixed inputs. The candidate cannot choose the scope.
+function checkDelivery(repo, base, head, reviewed, id, delivery, boundGrant) {
   const git = (...args) => execFileSync('git', ['--no-replace-objects', '-C', repo, ...args])
   const text = (...args) => git(...args).toString().trim()
   for (const sha of [base, reviewed, head]) {
@@ -86,9 +98,9 @@ export function checkGatewayTransition(repo, base, head, reviewed) {
     const paths = git('diff-tree', '--no-renames', '--name-only', '-z', '-r', a, b)
     for (const p of paths.toString().split('\0').slice(0, -1)) assert.ok(allowed.includes(p), p)
   }
-  only(base, reviewed, [...books, modulePath])
+  only(base, reviewed, [...books, delivery])
   only(reviewed, head, books)
-  assert.equal(text('ls-tree', base, '--', modulePath), '', 'premature delivery')
+  assert.equal(text('ls-tree', base, '--', delivery), '', 'premature delivery')
 
   function snapshot(sha, status) {
     const blobs = new Map()
@@ -102,22 +114,26 @@ export function checkGatewayTransition(repo, base, head, reviewed) {
       if (!cache.has(p)) cache.set(p, git('cat-file', 'blob', blobs.get(p)))
       return cache.get(p)
     }
-    for (const p of [...protectedPaths, grant]) assert.deepEqual(read(p), trusted(p), p)
+    for (const p of [...protectedPaths, boundGrant]) assert.deepEqual(read(p), trusted(p), p)
     const raw = read('roadmap.json'), d = JSON.parse(raw)
     assert.deepEqual(raw, Buffer.from(JSON.stringify(d, null, 2) + '\n'))
     for (const id of ['TR-2', 'TR-3', 'TR-4', 'TR-26', 'TR-30'])
       assert.equal(story(d, id)?.status, 'concluida')
-    assert.equal(story(d).status, status)
+    if (id === 'TR-6') {
+      assert.equal(story(d, 'TR-5')?.status, 'concluida')
+      assert.equal(story(d, 'TR-35')?.status, 'concluida')
+    }
+    assert.equal(story(d, id).status, status)
     checkOffline(d, read)
     return d
   }
   const before = snapshot(base, 'backlog')
   const proposal = snapshot(reviewed, 'revisao')
   const final = snapshot(head, 'concluida')
-  assert.equal(story(final).execution.outcome.commit, reviewed)
-  assert.notEqual(story(before).execution?.outcome?.commit, reviewed)
+  assert.equal(story(final, id).execution.outcome.commit, reviewed)
+  assert.notEqual(story(before, id).execution?.outcome?.commit, reviewed)
   const others = ({ updatedAt, stories, ...fields }) => ({
-    ...fields, stories: stories.map(s => s.id === 'TR-5' ? null : s)
+    ...fields, stories: stories.map(s => s.id === id ? null : s)
   })
   assert.deepEqual(others(before), others(proposal))
   assert.deepEqual(others(before), others(final))

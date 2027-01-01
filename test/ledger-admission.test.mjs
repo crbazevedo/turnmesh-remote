@@ -14,6 +14,7 @@ const story = d => d.stories.find(x => x.id === 'TR-4')
 const fixture = p => p === model ? Buffer.from('fixture') : read(p)
 function reviewing() {
   const d = JSON.parse(read('roadmap.json')), s = story(d)
+  beforeBridge(d)
   beforeGateway(d)
   d.stories.find(x => x.id === 'TR-26').status = 'concluida'
   s.status = 'revisao'
@@ -37,7 +38,7 @@ test('C1 only the approved experiment can clear the recorded gap', async () => {
     mutate(story(d))
     assert.throws(() => checkOffline(d, fixture))
   }
-  for (const path of [...protectedPaths, grant, 'tools/admissions/TR-5.json', model, 'tools/admissions/TR-2.json',
+  for (const path of [...protectedPaths, grant, 'tools/admissions/TR-6.json', model, 'tools/admissions/TR-2.json',
     'tools/admissions/TR-3.json', 'docs/specs/TR-4.md', 'test/turn-ledger.test.mjs'])
     assert.throws(() => checkOffline(reviewing(), p => p === path ? Buffer.alloc(0) : fixture(p)))
   const d = reviewing(), s = story(d)
@@ -62,7 +63,7 @@ test('C2 compare Git objects from outside the candidate', async t => {
     mkdirSync(dirname(join(repo, p)), { recursive: true })
     writeFileSync(join(repo, p), bytes)
   }
-  for (const p of [...protectedPaths, grant, 'tools/admissions/TR-5.json', 'tools/admissions/TR-2.json', 'tools/admissions/TR-3.json',
+  for (const p of [...protectedPaths, grant, 'tools/admissions/TR-6.json', 'tools/admissions/TR-2.json', 'tools/admissions/TR-3.json',
     'docs/specs/TR-2.md', 'docs/specs/TR-3.md', 'docs/specs/TR-4.md', 'docs/core-boundary.md',
     'test/core-boundary.test.mjs', 'test/remote-turn.test.mjs', 'test/turn-ledger.test.mjs',
     'docs/remote-turn.md', 'examples/turn-receipt.json']) put(p, read(p))
@@ -124,6 +125,7 @@ const gatewayStory = d => d.stories.find(s => s.id === 'TR-5')
 const supplied = p => p === policy ? Buffer.from('throw Error("do not import")') : read(p)
 function proposed() {
   const d = JSON.parse(read('roadmap.json')), s = gatewayStory(d)
+  beforeBridge(d)
   d.stories.find(x => x.id === 'TR-30').status = 'concluida'
   s.status = 'revisao'
   s.refinement.missing = []
@@ -170,7 +172,7 @@ test('TR-30 C2 independent Git history binds one policy and a fresh review', asy
     mkdirSync(dirname(join(repo, p)), { recursive: true })
     writeFileSync(join(repo, p), value)
   }
-  for (const p of [...protectedPaths, gatewayGrant, 'docs/specs/TR-2.md', 'docs/specs/TR-3.md',
+  for (const p of [...protectedPaths, bridgeGrant, 'docs/specs/TR-2.md', 'docs/specs/TR-3.md',
     'docs/remote-turn.md', 'examples/turn-receipt.json', 'docs/core-boundary.md',
     'test/core-boundary.test.mjs', 'test/remote-turn.test.mjs', model]) put(p, read(p))
   const d = proposed(), s = gatewayStory(d), id = s.admission
@@ -216,5 +218,114 @@ test('TR-30 C3 prior controls and live prerequisites stay in force', async () =>
     const d = proposed()
     d.stories.find(x => x.id === id).status = 'revisao'
     assert.throws(() => checkOffline(d, supplied))
+  }
+})
+
+const bridgeGrant = 'tools/admissions/TR-6.json'
+const bridge = 'src/local-bridge.mjs'
+const bridgeStory = d => d.stories.find(s => s.id === 'TR-6')
+const bridgeApi = () => import('../tools/bridge-admission.mjs')
+const simulate = p => p === bridge ? Buffer.from('throw Error("never import a proposal")') : read(p)
+function beforeBridge(d) {
+  const s = bridgeStory(d)
+  s.status = 'backlog'
+  s.refinement.missing = ['Separate offline bridge admission and conflict check for TR-6. Earlier grants do not apply.']
+  delete s.admission
+  delete s.execution
+}
+function bridgeReview() {
+  const d = JSON.parse(read('roadmap.json')), s = bridgeStory(d)
+  d.stories.find(x => x.id === 'TR-35').status = 'concluida'
+  s.status = 'revisao'
+  s.refinement.missing = []
+  s.admission = JSON.parse(read(bridgeGrant)).id
+  delete s.execution
+  return d
+}
+
+test('TR-35 C1 only the frozen bridge inputs can clear the remaining gap', async () => {
+  await bridgeApi()
+  const { checkOffline, protectedPaths } = await import('../tools/admission.mjs')
+  assert.deepEqual(checkOffline(bridgeReview(), simulate), { liveAuthorized: false })
+  for (const mutate of [
+    s => s.admission = 'TR-30.TR-5.offline.1', s => s.priority = 'P0',
+    s => s.contract.writeScope.pop(), s => s.contract.size.lines++, s => s.dependsOn.pop(),
+    s => s.refinement.testFirst = '0'.repeat(40), s => s.refinement.missing = ['conflict'],
+    s => s.assignment = 'agent', s => s.execution = {}, s => s.status = 'pronta',
+    s => s.status = 'concluida', s => s.externalPrerequisites.pop()
+  ]) {
+    const d = bridgeReview()
+    mutate(bridgeStory(d))
+    assert.throws(() => checkOffline(d, simulate))
+  }
+  for (const path of [...protectedPaths, bridgeGrant, bridge])
+    assert.throws(() => checkOffline(bridgeReview(), p => p === path ? Buffer.alloc(0) : simulate(p)), path)
+  const d = bridgeReview(), s = bridgeStory(d)
+  beforeBridge(d)
+  assert.deepEqual(checkOffline(d, read), { liveAuthorized: false })
+  const [gap] = s.refinement.missing
+  for (const value of [[], null, [gap, gap], [gap, 'extra'], ['other']]) {
+    s.refinement.missing = value
+    assert.throws(() => checkOffline(d, read))
+  }
+})
+
+test('TR-35 C2 immutable Git objects anchor a single bridge and fresh review', async t => {
+  const { checkBridgeTransition: check } = await bridgeApi()
+  const { protectedPaths } = await import('../tools/admission.mjs')
+  const repo = mkdtempSync(join(tmpdir(), 'bridge-check-'))
+  t.after(() => rmSync(repo, { recursive: true, force: true }))
+  const git = (...args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8' }).trim()
+  git('init', '-q')
+  function put(p, bytes) {
+    mkdirSync(dirname(join(repo, p)), { recursive: true })
+    writeFileSync(join(repo, p), bytes)
+  }
+  for (const p of [...protectedPaths, bridgeGrant, model, policy, 'docs/specs/TR-2.md',
+    'docs/specs/TR-3.md', 'docs/remote-turn.md', 'examples/turn-receipt.json',
+    'docs/core-boundary.md', 'test/core-boundary.test.mjs', 'test/remote-turn.test.mjs']) put(p, read(p))
+  const d = bridgeReview(), s = bridgeStory(d), id = s.admission
+  function commit(parent) {
+    put('roadmap.json', JSON.stringify(d, null, 2) + '\n')
+    git('add', '-A')
+    return git('-c', 'user.name=fixture', '-c', 'user.email=fixture.invalid',
+      'commit-tree', git('write-tree'), '-m', 'fixture', ...(parent ? ['-p', parent] : []))
+  }
+  beforeBridge(d)
+  const base = commit()
+  s.status = 'revisao'
+  s.admission = id
+  s.refinement.missing = []
+  const missing = commit(base)
+  put(bridge, simulate(bridge))
+  const reviewed = commit(base)
+  s.status = 'concluida'
+  s.execution = { scope: 'offline-bridge', outcome: { schema: 'outcome.v1', taskId: 'TR-6',
+    commit: reviewed, corrected: { testsPassed: true, openFindings: 0 } } }
+  const head = commit(reviewed)
+  assert.deepEqual(check(repo, base, head, reviewed), { liveAuthorized: false })
+  for (const args of [[base, head, base], [head, head, reviewed], [base, head, 'HEAD'],
+    [reviewed, head, reviewed], [base, commit(missing), missing]]) assert.throws(() => check(repo, ...args))
+  for (const p of [bridgeGrant, bridge, 'test/local-bridge.test.mjs', 'tools/bridge-admission.mjs']) {
+    put(p, 'changed')
+    assert.throws(() => check(repo, base, commit(reviewed), reviewed))
+    put(p, simulate(p))
+  }
+  s.execution.outcome.commit = base
+  assert.throws(() => check(repo, base, commit(reviewed), reviewed))
+  s.execution.outcome.commit = reviewed
+  d.stories[0].title += ' changed'
+  assert.throws(() => check(repo, base, commit(reviewed), reviewed))
+})
+
+test('TR-35 C3 earlier controls and the live block remain in force', async () => {
+  await bridgeApi()
+  const { checkOffline } = await import('../tools/admission.mjs')
+  const { assessStage } = await import('../tools/prerequisites.mjs')
+  assert.deepEqual(assessStage(bridgeStory(bridgeReview()), 'live'), { missing: [192, 210], liveAuthorized: false })
+  for (const id of ['TR-4', 'TR-5', 'TR-30', 'TR-35']) {
+    const d = bridgeReview()
+    d.stories.find(s => s.id === id).status = 'revisao'
+    assert.throws(() => checkOffline(d, simulate))
   }
 })

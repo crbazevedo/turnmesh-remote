@@ -31,6 +31,12 @@ if (gateway.status === 'backlog') {
 } else {
   await import('./gateway-policy.test.mjs')
 }
+const bridge = roadmap().stories.find(s => s.id === 'TR-6')
+if (bridge.status === 'backlog') {
+  assert.equal(existsSync(new URL('src/local-bridge.mjs', root)), false, 'premature bridge delivery')
+} else {
+  await import('./local-bridge.test.mjs')
+}
 const requireText = (path, terms) => {
   const content = read(path).toLowerCase()
   for (const term of terms) assert.ok(content.includes(term.toLowerCase()), path + ': ' + term)
