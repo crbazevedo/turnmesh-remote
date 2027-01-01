@@ -9,3 +9,17 @@ events.jsonl
 pointers.json
 last-*.json
 usage-ledger.jsonl
+# Local outputs
+.DS_Store
+*.log
+*.pid
+*.tmp-*
+*.json.[0-9]*.[0-9]*.new
+/snapshot.json
+/coordinator-alive.json
+/decisions.jsonl
+/gh-history.json
+/tasks.json
+/external-review.json
+/quota-samples.jsonl
+/backlog-samples.jsonl
