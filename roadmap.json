@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T14:53:32.423Z",
+  "updatedAt": "2027-01-01T14:56:22.945Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -2651,6 +2651,58 @@
           "authorization": "The owner confirmed no live coordinator and no competing Remote work for this round and authorized the Core benchmark, Remote validation, independent reviews and squash on green CI and gates. Live state, reservations and lease remain untouched. Local operational reconciliation is pending.",
           "leaseChanged": false
         }
+      }
+    },
+    {
+      "id": "TR-55",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Tell the owner who acts next on a phone",
+      "kind": "qa_usability",
+      "priority": "P1",
+      "effort": "M",
+      "status": "backlog",
+      "dependsOn": [
+        "TR-8",
+        "TR-9"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/55",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Present the hold, age, next person and synthetic read-only context in at most 36 visible tokens before disclosure."
+          },
+          {
+            "id": "C2",
+            "text": "One original scene and one disclosure, no stacked cards or side stripes. Show history, identifiers and the distinction between stale and unknown on demand."
+          },
+          {
+            "id": "C3",
+            "text": "Preserve the offline TR-8 receipt, approval boundary and tests. Check keyboard, touch, reflow, focus, reduced motion and forced colors."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-55.md",
+          "test/mobile-experience.test.mjs",
+          "panel/index.html",
+          "README.md",
+          "docs/claims.md",
+          "docs/architecture.md"
+        ],
+        "size": {
+          "files": 6,
+          "lines": 500
+        }
+      },
+      "refinement": {
+        "pending": false,
+        "spec": "docs/specs/TR-55.md",
+        "tests": [
+          "test/mobile-experience.test.mjs"
+        ],
+        "baseline": "d639ee49e8752dd855955ab48753caa635f55801",
+        "missing": []
       }
     }
   ],
