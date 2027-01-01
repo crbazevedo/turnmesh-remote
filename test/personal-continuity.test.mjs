@@ -168,7 +168,8 @@ function checkStudyV3(data) {
     tr58: { level: 'synthetic', realIdentity: false },
     tr59: { level: 'synthetic', startsPerRoute: 13, acceptedPerRoute: 5,
       carries: [13, 6, 6, 2], acceptedCarries: [5, 5, 5, 2], ownerDecisions: 5 },
-    core321: { level: 'proposed', usableAsAuthority: false }
+    core321: { atRegistration: 'proposed', level: 'synthetic', pull: 336,
+      commit: 'b55428928d8a71b336909de7d178e6634d9c7d8c', usableAsAuthority: false }
   })
   const { promise, scenes, protocol } = s
   assert.deepEqual(promise, { case: 'friday', owner: 'requester', checkpoint: 'comparison-v1',
@@ -235,6 +236,8 @@ test('v3 C1–C3 oracle rejects unsafe choices and contaminated measurement', ()
   for (const mutate of [
     s => s.evidence.tr9.hybrid = 48, s => s.evidence.tr59.level = 'human',
     s => s.evidence.core321.usableAsAuthority = true,
+    s => s.evidence.core321.level = 'proposed', s => s.evidence.core321.level = 'live',
+    s => s.evidence.core321.commit = 'other', s => s.evidence.core321.atRegistration = 'synthetic',
     s => scene(s, 'account-change').peers = 1, s => scene(s, 'decline').writer = 'second',
     s => scene(s, 'new-consent').peerAlias = 'orange', s => scene(s, 'notice').review = 'claimed',
     s => scene(s, 'proposal').receipt = 'review-claim', s => scene(s, 'claim').draft = 'verified',
@@ -250,5 +253,20 @@ test('v3 C1–C3 oracle rejects unsafe choices and contaminated measurement', ()
     assert.ok(data.studyV3, 'missing v3 study manifest')
     mutate(data.studyV3)
     assert.throws(() => checkStudyV3(data), assert.AssertionError)
+  }
+})
+
+test('v3 C3 the registered study remains unmeasured and cites the delivered preview separately from the CI pin', () => {
+  const plan = read('roadmap.json')
+  const protocol = plan.stories.find(s => s.id === 'TR-57').refinement.studyProtocol
+  const evidence = study().studyV3.evidence.core321
+  assert.equal(protocol.upstream, 'crbazevedo/turnmesh#321')
+  assert.deepEqual(protocol.sourceStories, ['TR-58', 'TR-59'])
+  assert.deepEqual(protocol.measurements, [])
+  assert.equal(plan.coreReference.commit, 'd465a071567fae86f64e1f72f5c44b61b3ab6d28')
+  for (const path of ['docs/specs/TR-57.md', protocol.record]) {
+    const doc = readFileSync(new URL('../' + path, import.meta.url), 'utf8')
+    assert.ok(doc.includes('https://github.com/crbazevedo/turnmesh/commit/' + evidence.commit))
+    assert.ok(doc.includes('https://github.com/crbazevedo/turnmesh/pull/' + evidence.pull))
   }
 })
