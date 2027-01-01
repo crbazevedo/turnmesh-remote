@@ -24,4 +24,4 @@
 - **TR-47** `concluida` `P0` `sdlc` `M` [deps: TR-14, TR-41] — Bind the read-only supervision example to the approved TR-8 contract _(https://github.com/crbazevedo/turnmesh-remote/issues/47)_
 - **TR-50** `concluida` `P0` `sdlc` `S` [deps: TR-47] — Isolate the TR-2 prerequisite fixtures before TR-8 delivery _(https://github.com/crbazevedo/turnmesh-remote/issues/50)_
 - **TR-54** `concluida` `P0` `code` `M` [deps: TR-8, TR-50] — Bind the comparison to its verified Core benchmark _(https://github.com/crbazevedo/turnmesh-remote/issues/54)_
-- **TR-55** `backlog` `P1` `qa_usability` `M` [deps: TR-8, TR-9] — Tell the owner who acts next on a phone _(https://github.com/crbazevedo/turnmesh-remote/issues/55)_
+- **TR-55** `revisao` `P1` `qa_usability` `M` [deps: TR-8, TR-9] — Tell the owner who acts next on a phone _(https://github.com/crbazevedo/turnmesh-remote/issues/55)_

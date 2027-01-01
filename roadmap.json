@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T14:56:22.945Z",
+  "updatedAt": "2027-01-01T15:02:00.871Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -2661,7 +2661,7 @@
       "kind": "qa_usability",
       "priority": "P1",
       "effort": "M",
-      "status": "backlog",
+      "status": "revisao",
       "dependsOn": [
         "TR-8",
         "TR-9"
@@ -2702,7 +2702,8 @@
           "test/mobile-experience.test.mjs"
         ],
         "baseline": "d639ee49e8752dd855955ab48753caa635f55801",
-        "missing": []
+        "missing": [],
+        "testFirst": "ba4ca6617afdc80308e4687cde4f0265ab195830"
       }
     }
   ],
