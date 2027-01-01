@@ -23,4 +23,4 @@
 - **TR-14** `concluida` `P1` `sdlc` `M` [deps: TR-11, TR-38, TR-41, TR-7] — Verify the offline product guide and preserve historical grants _(https://github.com/crbazevedo/turnmesh-remote/issues/14)_
 - **TR-47** `concluida` `P0` `sdlc` `M` [deps: TR-14, TR-41] — Bind the read-only supervision example to the approved TR-8 contract _(https://github.com/crbazevedo/turnmesh-remote/issues/47)_
 - **TR-50** `concluida` `P0` `sdlc` `S` [deps: TR-47] — Isolate the TR-2 prerequisite fixtures before TR-8 delivery _(https://github.com/crbazevedo/turnmesh-remote/issues/50)_
-- **TR-54** `backlog` `P0` `code` `M` [deps: TR-8, TR-50] — Bind the comparison to its verified Core benchmark _(https://github.com/crbazevedo/turnmesh-remote/issues/54)_
+- **TR-54** `revisao` `P0` `code` `M` [deps: TR-8, TR-50] — Bind the comparison to its verified Core benchmark _(https://github.com/crbazevedo/turnmesh-remote/issues/54)_

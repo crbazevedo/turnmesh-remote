@@ -28,6 +28,14 @@ const merges = new Map([
   [207, '0e0a8770b74c02f3238bf91b756d174839ea2ce4']
 ])
 
+// TR-54 adds one verified receipt. Earlier edges retain their original observation.
+export const benchmark = Object.freeze({
+  commit: '2b513bd970ea239a20a8ee632b783f6bd56f5918',
+  roadmapBlob: 'bc38ff4a845bffbe42fd6d5c54b8e38770007451',
+  scope: 'TMR-193-delivery-only'
+})
+const delivery = (id, issue) => id === 'TR-9' && issue === 193 ? benchmark.commit : merges.get(issue)
+
 const rules = {
   'TR-2': { local: [1], design: [185, 190, 206], implementation: [205] },
   'TR-3': { local: [2], design: [185], implementation: [205, 206] },
@@ -59,8 +67,8 @@ function inventory(story) {
     assert.ok(['pending', 'delivered'].includes(e.status), label + ' status')
     const keys = ['issue', 'relationship', 'repository', 'status', 'url']
     if (e.status === 'delivered') {
-      assert.ok(merges.has(e.issue), label + ' unverified delivery')
-      assert.equal(e.evidence, core + '/commit/' + merges.get(e.issue), label + ' evidence')
+      assert.ok(delivery(id, e.issue), label + ' unverified delivery')
+      assert.equal(e.evidence, core + '/commit/' + delivery(id, e.issue), label + ' evidence')
       keys.push('evidence')
     }
     assert.deepEqual(Object.keys(e).sort(), keys.sort(), label + ' evidence or unexpected field')
@@ -106,9 +114,10 @@ export function checkPrerequisites(doc, admissions = new Set()) {
     assert.equal(s.externalDep.kind, 'core_compatibility')
     assert.equal(s.externalDep.statusUrl, core + '/blob/main/roadmap.json', id + ' moving source')
     assert.equal(s.externalDep.stage, 'implementation', id + ' ready stage')
+    if (id === 'TR-9') assert.deepEqual(s.benchmarkObservation, benchmark, 'benchmark observation')
     const { missing } = assessStage(s, s.externalDep.stage)
     for (const e of s.externalPrerequisites)
-      assert.equal(e.status, merges.has(e.issue) ? 'delivered' : 'pending', id + ' snapshot #' + e.issue)
+      assert.equal(e.status, delivery(id, e.issue) ? 'delivered' : 'pending', id + ' snapshot #' + e.issue)
     const r = s.refinement
     assert.equal(typeof r.pending, 'boolean', id + ' refinement flag')
     if (['backlog', 'bloqueada', 'arquivada'].includes(s.status)) {
@@ -126,5 +135,5 @@ export function checkPrerequisites(doc, admissions = new Set()) {
     requiredAdmissions.push(s)
   }
   for (const s of requiredAdmissions)
-    assert.ok(admissions.has(admissionKey(s, observation.commit)), s.id + ' missing admission')
+    assert.ok(admissions.has(admissionKey(s, s.id === 'TR-9' ? benchmark.commit : observation.commit)), s.id + ' missing admission')
 }

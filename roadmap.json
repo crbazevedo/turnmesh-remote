@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T14:30:35.103Z",
+  "updatedAt": "2027-01-01T14:31:38.233Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1281,7 +1281,8 @@
           "issue": 193,
           "url": "https://github.com/crbazevedo/turnmesh/issues/193",
           "relationship": "implementation",
-          "status": "pending"
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/2b513bd970ea239a20a8ee632b783f6bd56f5918"
         },
         {
           "repository": "crbazevedo/turnmesh",
@@ -1391,6 +1392,11 @@
           "authorization": "The owner confirmed no live coordinator and no competing Remote work for this round and authorized the Core benchmark, Remote validation, independent reviews and squash on green CI and gates. Live state, reservations and lease remain untouched. Local operational reconciliation is pending.",
           "leaseChanged": false
         }
+      },
+      "benchmarkObservation": {
+        "commit": "2b513bd970ea239a20a8ee632b783f6bd56f5918",
+        "roadmapBlob": "bc38ff4a845bffbe42fd6d5c54b8e38770007451",
+        "scope": "TMR-193-delivery-only"
       }
     },
     {
@@ -2542,7 +2548,7 @@
       "kind": "code",
       "priority": "P0",
       "effort": "M",
-      "status": "backlog",
+      "status": "revisao",
       "dependsOn": [
         "TR-8",
         "TR-50"
@@ -2588,7 +2594,8 @@
           "test/foundation.test.mjs"
         ],
         "baseline": "7313e9aaf5a61e68c87d8e9b58f10e7a73f17cc0",
-        "missing": []
+        "missing": [],
+        "testFirst": "6c60cae24c57737c998d742acf48d81d69704d89"
       }
     }
   ],
