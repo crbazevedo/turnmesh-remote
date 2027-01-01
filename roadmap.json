@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T20:09:41.771Z",
+  "updatedAt": "2027-01-01T20:30:29.217Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -2947,6 +2947,109 @@
           "integrationBase": "7faca8708adef8e7791e36714eac5391916bfd1f",
           "confirmedHead": "419396f28abb2705a602ea56b6faff959742209d",
           "authorization": "The owner confirmed the absence of a live coordinator for TR-58 and authorized a squash after review, CI and green gates. No competing Remote PR at review. Recheck the final refs before landing. No change to the live state or lease.",
+          "leaseChanged": false
+        }
+      }
+    },
+    {
+      "id": "TR-59",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Recognize one review request across manual, mail, chat and connector copies",
+      "status": "concluida",
+      "priority": "P1",
+      "effort": "M",
+      "kind": "synthetic_eval",
+      "dependsOn": [
+        "TR-4",
+        "TR-5",
+        "TR-6",
+        "TR-7",
+        "TR-58"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/59",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Compare the same proposal by manual carry, opt-in mail or chat notice and a documented connector stand-in. Keep direction, origin, bound account, operation, expiry and receipt in private evidence."
+          },
+          {
+            "id": "C2",
+            "text": "Keep one native acceptance boundary across channels. Exercise a shared alias, untrusted sender, replay, ambiguous match, loop, late delivery, revocation and partition. A notice grants no action or completion."
+          },
+          {
+            "id": "C3",
+            "text": "Compare handoffs, relays, time, lost work and excess disclosure on matched trials. Reject duplicate effects and crossed grants. Provide a manual return on outage or unsupported direction."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-59.md",
+          "test/hybrid-handoff.test.mjs",
+          "examples/hybrid-handoff.mjs",
+          "examples/compare-handoffs.mjs",
+          "docs/research/hybrid-handoff.md",
+          "README.md"
+        ],
+        "size": {
+          "files": 6,
+          "lines": 500
+        }
+      },
+      "refinement": {
+        "pending": false,
+        "spec": "docs/specs/TR-59.md",
+        "tests": [
+          "test/hybrid-handoff.test.mjs"
+        ],
+        "testFirst": "40fab629ce8d3b621beb366d8826d5055571c589",
+        "baseline": "1bda81f62e88fca93f0140afb037dbfb52b3ae12",
+        "missing": []
+      },
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T20:30:03Z",
+          "taskId": "TR-59",
+          "reviewer": "Codex/OpenAI, non-author sessions tr59_boundary and tr59_comparison, rechecked by tr59_recheck and tr59_evidence",
+          "independent": false,
+          "commit": "83b86a63e159c68bc3db88c0fbfb57cbb149a480",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 1
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": true
+          }
+        },
+        "scope": "offline-hybrid-handoff",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/65",
+        "contextArtifacts": [
+          "docs/specs/TR-59.md",
+          "test/hybrid-handoff.test.mjs",
+          "examples/hybrid-handoff.mjs",
+          "examples/compare-handoffs.mjs",
+          "docs/specs/TR-58.md",
+          "docs/specs/TR-57.md"
+        ],
+        "outputArtifacts": [
+          "docs/research/hybrid-handoff.md",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/65#pullrequestreview-6585864104",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/65#pullrequestreview-6585865660",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/65#pullrequestreview-6585881661",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/65#pullrequestreview-6585884801",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/65#issuecomment-8290202844",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53194913848"
+        ],
+        "limitations": "One synthetic proposal and four inbound paths. The original ten cases passed, but the additional F1 reproduction failed during a viewer change. Regression 0cacbd92fd7b8a39bc3c7db159eada957e5cd801 failed before the fix. The corrected directory check passed 11/11 and 61/61 combined. Pinned CI verified the separate 90-test foundation. Both fresh re-reviews accepted the fix and the criteria as COMMENT on the same account. Same vendor. Local timings exclude real providers and human effort. No accounts, delivery, billing or user trials. Only roadmap and backlog may change after review.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "1bda81f62e88fca93f0140afb037dbfb52b3ae12",
+          "confirmedHead": "83b86a63e159c68bc3db88c0fbfb57cbb149a480",
+          "authorization": "The owner confirmed no live coordinator for TR-59 and authorized a squash after independent session reviews, CI and green gates. No concurrent Remote PR at re-review. Recheck final refs before squash. No live or lease changes.",
           "leaseChanged": false
         }
       }
