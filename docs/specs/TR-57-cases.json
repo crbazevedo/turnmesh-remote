@@ -4,6 +4,20 @@
     {"mode":"personal","requiresProject":false,"case":"friday","owner":"requester","nextCheck":"Thursday 16:00 UTC","result":"private draft","scope":["sample-a","sample-b"],"send":false},
     {"mode":"build","independentReview":true,"case":"friday","owner":"requester","nextCheck":"Thursday 16:00 UTC","result":"private draft","scope":["sample-a","sample-b"],"send":false}
   ],
+  "purpose": {
+    "source": "crbazevedo/turnmesh#324",
+    "goal": "private draft",
+    "benefit": "preserve local capacity",
+    "objection": "another team could lose a reviewer",
+    "alternative": "retain the pause in one workspace",
+    "steps": [
+      {"signal":"wider-default","show":"negotiate","owner":"requester","here":"paused","elsewhere":"unchanged","effects":[]},
+      {"signal":"counterproposal","show":"review-revision","owner":"requester","here":"paused","elsewhere":"unchanged","effects":[]},
+      {"signal":"old-reply","show":"refresh","owner":"requester","here":"paused","elsewhere":"unchanged","effects":[]},
+      {"signal":"decline","show":"keep-current","owner":"requester","here":"paused","elsewhere":"unchanged","effects":[]},
+      {"signal":"renewal","show":"check-again","owner":"requester","here":"paused","elsewhere":"unchanged","effects":[]}
+    ]
+  },
   "events": [
     {"event":"paymentGrace","display":"show-grace","reason":"Access verified through Friday. Review renewal with the provider.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"first","externalEffects":[]},
     {"event":"cancellation","display":"plan-cutoff","reason":"Service ends Saturday. Choose coverage for next week.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"first","externalEffects":[]},

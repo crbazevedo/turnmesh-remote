@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T18:01:42.218Z",
+  "updatedAt": "2027-01-01T18:29:24.474Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -2756,7 +2756,7 @@
       "id": "TR-57",
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
-      "title": "Test whether a person can keep a commitment when an assistant loses access",
+      "title": "Test whether a person can keep a commitment through a local pause or loss of access",
       "status": "backlog",
       "priority": "P1",
       "effort": "M",
@@ -2802,7 +2802,7 @@
         "plannedTests": [
           "test/personal-continuity.test.mjs"
         ],
-        "testFirst": "910e3bcd7a1966c35a7da176230fa277304f99ca",
+        "testFirst": "5acd03d9a3edef9a6dd741ab69cf57a673fa721a",
         "intake": [
           58,
           59
@@ -2810,7 +2810,10 @@
         "missing": [
           "Separate admission and owner permission for the paired study. No participant data collected.",
           "Confirm the current product boundary and conflicts before any work beyond synthetic examples."
-        ]
+        ],
+        "purposeSource": "crbazevedo/turnmesh#324",
+        "previousReview": "https://github.com/crbazevedo/turnmesh-remote/pull/61",
+        "rehearsal": "Keep an operator pause local through objection, counterproposal, stale reply, refusal and renewal. Present Core evidence only. No accepted change or new authority."
       },
       "execution": {
         "outcome": {
