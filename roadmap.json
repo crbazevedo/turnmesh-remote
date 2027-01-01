@@ -1840,7 +1840,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Keep local artifacts out of the Remote tree",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P1",
       "effort": "M",
       "kind": "sdlc",
@@ -1884,7 +1884,37 @@
           "docs/specs/TR-38.md",
           "test/hygiene.test.mjs"
         ],
-        "limitations": "Offline checks only. No operational admission, provider, lease or deployment."
+        "limitations": "Offline checks only. No operational admission, provider, lease or deployment.",
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T11:20:04Z",
+          "reviewer": "remote_hygiene (Codex/OpenAI)",
+          "independent": false,
+          "commit": "4b2a1325bb5ba681815a7bebc25931ee30c1103b",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-38"
+        },
+        "validation": "C1-C2 pass. Test-first 1/2 to 2/2. Local foundation plus hygiene 55/55. CI foundation 53/53. Hygiene runs separately until #14.",
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53130863635",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/39#pullrequestreview-6582989503"
+        ],
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "leaseChanged": false,
+          "integrationBase": "f40397f625c2824b49e33e594ba9542b6b36997d",
+          "confirmedHead": "4b2a1325bb5ba681815a7bebc25931ee30c1103b",
+          "authorization": "No live access. Integration requires separate current presence evidence on the final refs. Reconcile local tasks, effects and reservations before operational use."
+        }
       }
     }
   ],
