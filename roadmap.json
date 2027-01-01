@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T09:34:59.108Z",
+  "updatedAt": "2027-01-01T09:39:23.958Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1727,7 +1727,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Admit the paired bridge experiment against its frozen partition tests",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P0",
       "effort": "M",
       "kind": "sdlc",
@@ -1777,6 +1777,46 @@
         "baseline": "cbbbc1078735780410eb2fd74e799bef1be34783",
         "testFirst": "13b0b4d3b874766617df12078ec6d4f3d1feaea5",
         "missing": []
+      },
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T09:39:08Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions git35 and grant35",
+          "independent": false,
+          "commit": "71828792312c160b47026a09e0e888ae483ffca6",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-35"
+        },
+        "scope": "offline-admission",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/36",
+        "contextArtifacts": [
+          "docs/specs/TR-35.md",
+          "tools/admissions/TR-6.json",
+          "test/ledger-admission.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/36#pullrequestreview-6582491210",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/36#pullrequestreview-6582492230",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53120227217"
+        ],
+        "limitations": "Admission for a disposable offline bridge only. Core comparison used a test resolver and the refinement outcome. No production issuer, network or runtime authority.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "cbbbc1078735780410eb2fd74e799bef1be34783",
+          "confirmedHead": "71828792312c160b47026a09e0e888ae483ffca6",
+          "authorization": "Owner confirmed no live coordinator or competing Remote work and authorized the full TR-6 round with pending local operational reconciliation, separate reviews and squash after green CI and gates. No live access.",
+          "leaseChanged": false
+        }
       }
     }
   ],

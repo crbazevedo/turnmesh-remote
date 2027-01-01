@@ -1,7 +1,7 @@
 # TurnMesh Backlog (derived from roadmap.json)
 
-## Remote product and control plane (67% · 10/15)
-### Product foundation and safe hybrid prototype — 67% (10/15)
+## Remote product and control plane (73% · 11/15)
+### Product foundation and safe hybrid prototype — 73% (11/15)
 - **TR-1** `concluida` `P0` `sdlc` `M` — Establish the optional Remote product charter and repository contract _(https://github.com/crbazevedo/turnmesh-remote/issues/1)_
 - **TR-2** `concluida` `P0` `investigation` `S` [deps: TR-1] — Define the versioned Core boundary and provider capability contract _(https://github.com/crbazevedo/turnmesh-remote/issues/2)_
 - **TR-3** `concluida` `P0` `sdlc` `S` [deps: TR-2] — Record a GitHub-first remote turn without assuming live authority _(https://github.com/crbazevedo/turnmesh-remote/issues/3)_
@@ -16,4 +16,4 @@
 - **TR-22** `concluida` `P0` `sdlc` `M` [deps: TR-18] — Bind the TR-3 offline turn to its own admission and blind evidence _(https://github.com/crbazevedo/turnmesh-remote/issues/22)_
 - **TR-26** `concluida` `P0` `sdlc` `M` [deps: TR-22] — Admit the offline ledger experiment against its frozen contract _(https://github.com/crbazevedo/turnmesh-remote/issues/26)_
 - **TR-30** `concluida` `P0` `sdlc` `M` [deps: TR-26] — Admit the offline gateway policy against its frozen tests _(https://github.com/crbazevedo/turnmesh-remote/issues/30)_
-- **TR-35** `revisao` `P0` `sdlc` `M` [deps: TR-30] — Admit the paired bridge experiment against its frozen partition tests _(https://github.com/crbazevedo/turnmesh-remote/issues/35)_
+- **TR-35** `concluida` `P0` `sdlc` `M` [deps: TR-30] — Admit the paired bridge experiment against its frozen partition tests _(https://github.com/crbazevedo/turnmesh-remote/issues/35)_
