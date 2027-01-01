@@ -1,7 +1,7 @@
 # TurnMesh Backlog (derived from roadmap.json)
 
-## Remote product and control plane (86% · 18/21)
-### Product foundation and safe hybrid prototype — 86% (18/21)
+## Remote product and control plane (90% · 19/21)
+### Product foundation and safe hybrid prototype — 90% (19/21)
 - **TR-1** `concluida` `P0` `sdlc` `M` — Establish the optional Remote product charter and repository contract _(https://github.com/crbazevedo/turnmesh-remote/issues/1)_
 - **TR-2** `concluida` `P0` `investigation` `S` [deps: TR-1] — Define the versioned Core boundary and provider capability contract _(https://github.com/crbazevedo/turnmesh-remote/issues/2)_
 - **TR-3** `concluida` `P0` `sdlc` `S` [deps: TR-2] — Record a GitHub-first remote turn without assuming live authority _(https://github.com/crbazevedo/turnmesh-remote/issues/3)_
@@ -22,4 +22,4 @@
 - **TR-41** `concluida` `P0` `sdlc` `M` [deps: TR-35] — Admit the manual conversation fixture against the frozen TR-7 contract _(https://github.com/crbazevedo/turnmesh-remote/issues/41)_
 - **TR-14** `concluida` `P1` `sdlc` `M` [deps: TR-11, TR-38, TR-41, TR-7] — Verify the offline product guide and preserve historical grants _(https://github.com/crbazevedo/turnmesh-remote/issues/14)_
 - **TR-47** `concluida` `P0` `sdlc` `M` [deps: TR-14, TR-41] — Bind the read-only supervision example to the approved TR-8 contract _(https://github.com/crbazevedo/turnmesh-remote/issues/47)_
-- **TR-50** `revisao` `P0` `sdlc` `S` [deps: TR-47] — Isolate the TR-2 prerequisite fixtures before TR-8 delivery _(https://github.com/crbazevedo/turnmesh-remote/issues/50)_
+- **TR-50** `concluida` `P0` `sdlc` `S` [deps: TR-47] — Isolate the TR-2 prerequisite fixtures before TR-8 delivery _(https://github.com/crbazevedo/turnmesh-remote/issues/50)_

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T13:45:32.836Z",
+  "updatedAt": "2027-01-01T13:52:48.321Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -2392,7 +2392,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Isolate the TR-2 prerequisite fixtures before TR-8 delivery",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P0",
       "effort": "S",
       "kind": "sdlc",
@@ -2438,6 +2438,48 @@
         "baseline": "9e7bc78d53ccf0e7c0d157ea0a0a1d04b0642014",
         "testFirst": "f26cedf812929f9316adcb1f4e40089966242612",
         "missing": []
+      },
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T13:52:47.833Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions bind50 and fixed50",
+          "independent": false,
+          "commit": "cc9cefbcc90da0985aa097551e9b60cf7933c4d9",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-50"
+        },
+        "scope": "offline-admission",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/51",
+        "contextArtifacts": [
+          "docs/specs/TR-50.md",
+          "test/prerequisites.mjs",
+          "test/mobile-admission.test.mjs",
+          "tools/admissions/TR-8.v2.json"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/51#pullrequestreview-6583698006",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/51#pullrequestreview-6583699445",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53147075773",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/49#issuecomment-8282332066"
+        ],
+        "limitations": "One isolated historical fixture regression from #49, resolved without changing the production prerequisite rule. Seven previous grants unchanged. Targeted 12/12, CI verification 81/81. No page, live access or provider service.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "9e7bc78d53ccf0e7c0d157ea0a0a1d04b0642014",
+          "confirmedHead": "cc9cefbcc90da0985aa097551e9b60cf7933c4d9",
+          "authorization": "The owner confirmed no live coordinator or competing Remote work and authorized the full TR-8 round with local operational reconciliation pending, separate reviews and squash after green CI and gates. No live access or lease changes.",
+          "leaseChanged": false
+        }
       }
     }
   ],
