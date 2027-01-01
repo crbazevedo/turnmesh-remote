@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T12:12:32.543Z",
+  "updatedAt": "2027-01-01T12:19:50.263Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -2152,7 +2152,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Verify the offline product guide and preserve historical grants",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P1",
       "effort": "M",
       "kind": "sdlc",
@@ -2210,7 +2210,37 @@
           "docs/specs/TR-14.md",
           "test/documentation.test.mjs"
         ],
-        "limitations": "Offline evidence only. No provider, live system, release or change in operational authority."
+        "limitations": "Offline evidence only. No provider, live system, release or change in operational authority.",
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T12:19:25Z",
+          "reviewer": "foundation_review (Codex/OpenAI)",
+          "independent": false,
+          "commit": "1c04045dffc62e092459d313b8010029997c702a",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-14"
+        },
+        "validation": "RED 0/3. C1-C3 passed in separate review and CI verify 74/74. Standalone exercise 4/4 without Core. Wrong checkout rejected. All six historical grants and both Core references match the accepted TR-7 base. All 32 protected paths checked. Offline only, liveAuthorized false. Local reconciliation pending.",
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53137098726",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/45#pullrequestreview-6583263592"
+        ],
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "leaseChanged": false,
+          "integrationBase": "8017ca992079f25b93948b238cacc9b14776fd42",
+          "confirmedHead": "1c04045dffc62e092459d313b8010029997c702a",
+          "authorization": "Owner confirmed no live coordinator for this round. Concurrent Remote work declared. Serialize shared projections and preserve other grants. Recheck refs and conflicts before squash. Reconcile local tasks, effects and reservations before operational use."
+        }
       }
     }
   ],
