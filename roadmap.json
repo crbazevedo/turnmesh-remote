@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T09:28:38.543Z",
+  "updatedAt": "2027-01-01T09:32:10.794Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -852,7 +852,46 @@
           "relationship": "live",
           "status": "pending"
         }
-      ]
+      ],
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T09:32:00Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions spec6 and matrix6",
+          "independent": false,
+          "commit": "2730b25d5a60b49439757730ad1e359469e17ae4",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-6"
+        },
+        "scope": "refinement-only",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/34",
+        "contextArtifacts": [
+          "docs/specs/TR-6.md",
+          "test/local-bridge.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/34#pullrequestreview-6582460384",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/34#pullrequestreview-6582464233",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53119405497"
+        ],
+        "limitations": "Refinement in backlog. Eight bridge cases intentionally await a missing module, separate admission and offline delivery. Core #192 and #210 remain live prerequisites.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "fd5a9cb47781cdb2a59f7371b725b00730338004",
+          "confirmedHead": "2730b25d5a60b49439757730ad1e359469e17ae4",
+          "authorization": "Owner confirmed no live coordinator or competing Remote work and authorized the full TR-6 round with pending local operational reconciliation, separate reviews and squash after green CI and gates. No live access.",
+          "leaseChanged": false
+        }
+      }
     },
     {
       "id": "TR-7",
