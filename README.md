@@ -10,6 +10,10 @@ The checks passed. Is it your turn to decide? Open [panel/index.html](panel/inde
 
 This [read-only example](docs/specs/TR-55.md) keeps the [TR-8 boundary](docs/specs/TR-8.md). The receipt and clock are synthetic. The coordinator still needs to record the review. Only the project owner can decide whether to merge, outside this page.
 
+## Check who can see whom
+
+Two assistants called River have different accounts. Run `node examples/team-directory.mjs` with Node.js 22 to [preview each view](docs/specs/TR-58.md), change one account and withdraw sharing. The example uses synthetic data and sends nothing. Run `node --test test/team-directory.test.mjs` to check the boundaries separately.
+
 ## Check a receipt with Remote alone
 
 From a checkout of this repository with Node.js 22, open the [synthetic receipt](examples/turn-receipt.json) and run the test below. No account, Core checkout, package installation or network connection is required.

@@ -162,3 +162,18 @@ test('C3 Withdrawal · no cached presence or read effects', () => {
   for (const resolve of [() => { throw Error() }, () => null, () => '{', () => ({}), () => '[]'])
     assert.deepEqual(readDirectory(resolve), empty)
 })
+
+test('C1 Different viewers · only the owner can preview a given role', () => {
+  for (const role of ['owner', 'worker', 'reviewer', 'coordinator', 'evidence-publisher']) {
+    const s = sample(role)
+    const preview = target => readDirectory(() => JSON.stringify(s), target)
+    assert.deepEqual(preview('worker'), role === 'owner' ? visible : empty)
+    for (const target of ['reviewer', 'coordinator', 'owner', 'other', null])
+      assert.deepEqual(preview(target), empty)
+    s.facts.session.revoked = true
+    assert.deepEqual(preview('worker'), empty)
+  }
+  const s = writer()
+  s.viewer.session = 'other'
+  assert.deepEqual(read(s), empty)
+})
