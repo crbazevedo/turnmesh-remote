@@ -57,6 +57,7 @@ export function exercise() {
     return route?.origin === origin && route.enabled === true && route.account === from &&
       route.verified === true && route.matches === 1 && route.hops === 1 &&
       link.snapshot('north') !== null && team?.facts?.now < expiresAt &&
+      team.facts.session?.role === 'worker' && team.facts.session.principal === roles.worker &&
       team.revision === initial.revision && team.facts.generation === initial.facts.generation &&
       equal(team.facts.roles, roles) && equal(team.facts.target, target) &&
       ['worker', 'reviewer'].every(r => equal(team.members?.[r]?.binding, initial.members[r].binding)) &&
