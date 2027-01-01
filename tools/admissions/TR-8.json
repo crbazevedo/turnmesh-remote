@@ -1,0 +1,16 @@
+{
+  "schema": "remote-admission.v1",
+  "id": "TR-47.TR-8.offline.1",
+  "repository": "crbazevedo/turnmesh-remote",
+  "revision": "9328e462b504d44031a125103c12a06f2de0ba6d",
+  "story": "TR-8",
+  "use": "offline-supervision",
+  "observation": "2a6d8422703a6d7df01fbaa524b5fff0b197ad71",
+  "inputs": "2ea5add3a1ca456a53306b608a145dd609dc36f4d47f6ec6fe7270961a7869ad",
+  "key": "cc65253bfe689b35c76a715b86fdf6ee3b397939bdfdeced248ad62d836d543d",
+  "policy": "7b78cc61d9e58b65c572e738975a59961d6ec222c6d650bf4808d91f1b0bf0c6",
+  "spec": "60c344c8acb7e924f1ae75f96f2535aa3ab06dab2417ffe5ea02e5cb194e79ab",
+  "test": "ac00357d953223c612bedfce23ce71e2699817b3a44b2617b5792c516e440b6b",
+  "receipt": "c73e851717a139a3f314903d393459c2ea02f300ed9f4e964b120e68628ba32a",
+  "coreContract": "b7236ea82be59b4614158d88a7d649f4ea123663b825f952838ae77671da0b83"
+}

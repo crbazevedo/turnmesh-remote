@@ -1,3 +1,5 @@
+import './mobile-admission.test.mjs'
+import './mobile-view.test.mjs'
 import './documentation.test.mjs'
 import './authority-docs.test.mjs'
 import './hygiene.test.mjs'

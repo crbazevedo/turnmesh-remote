@@ -119,6 +119,11 @@ test('C3 cumulative stages preserve mock work, require the benchmark and never a
 test('C3 trusted mock admission, refinement, dependencies and contract drift', async () => {
   const { checkPrerequisites, admissionKey } = await checks()
   const d = roadmap(), s = story(d, 2)
+  const mobile = d.stories.find(x => x.id === 'TR-8')
+  mobile.status = 'backlog'
+  mobile.refinement.missing = ['Separate offline supervision admission and conflict check for TR-8. Earlier grants do not apply.']
+  delete mobile.admission
+  delete mobile.execution
   s.status = 'pronta'
   story(d, 3).status = 'backlog'
   story(d, 7).status = 'backlog'
