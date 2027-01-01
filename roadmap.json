@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T20:03:59.423Z",
+  "updatedAt": "2027-01-01T20:09:41.771Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -2856,7 +2856,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Preview what each assistant may learn about a peer before sharing a task",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P1",
       "effort": "M",
       "kind": "synthetic_eval",
@@ -2903,6 +2903,52 @@
         "testFirst": "25f0b16b0a80aaea98da39c678c2b5c294332ce9",
         "baseline": "7faca8708adef8e7791e36714eac5391916bfd1f",
         "missing": []
+      },
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T20:08:55Z",
+          "taskId": "TR-58",
+          "reviewer": "Codex/OpenAI, separate non-author sessions tr58_visibility and tr58_journey",
+          "independent": false,
+          "commit": "419396f28abb2705a602ea56b6faff959742209d",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          }
+        },
+        "scope": "offline-team-directory",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/64",
+        "contextArtifacts": [
+          "docs/specs/TR-58.md",
+          "test/team-directory.test.mjs",
+          "examples/directory-view.mjs",
+          "examples/team-directory.mjs",
+          "docs/specs/TR-57.md",
+          "src/gateway-policy.mjs",
+          "https://github.com/crbazevedo/turnmesh/pull/327"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/64#pullrequestreview-6585779800",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/64#pullrequestreview-6585788663",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53192254888",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/64#issuecomment-8289789957",
+          "https://github.com/crbazevedo/turnmesh-remote/issues/57#issuecomment-8289863217"
+        ],
+        "limitations": "Synthetic host and one task. No live identity checks, deployment, transport, subscription or user study. Both reviews accepted C1 through C3 as COMMENT on the shared account. The separate sessions used the same vendor. Local directory tests passed 13/13. Foundation passed 90/90 locally and in CI, which excludes the directory tests. The candidate gate awaited the outcome. Only roadmap and generated backlog may change after review. The account replacement prompt belongs to #57.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "7faca8708adef8e7791e36714eac5391916bfd1f",
+          "confirmedHead": "419396f28abb2705a602ea56b6faff959742209d",
+          "authorization": "The owner confirmed the absence of a live coordinator for TR-58 and authorized a squash after review, CI and green gates. No competing Remote PR at review. Recheck the final refs before landing. No change to the live state or lease.",
+          "leaseChanged": false
+        }
       }
     }
   ],
