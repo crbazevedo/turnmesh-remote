@@ -18,4 +18,6 @@ Evidence follows the [Core claims discipline](https://github.com/crbazevedo/turn
 | Core independence and optional adoption | Design requirement | [Vision](vision.md). Deployment remains untested. |
 | Production recovery, costs and routing benefits | Unknown | The [offline comparison](research/hybrid-validation.md) found no first-use step saving. It cannot predict provider costs, recovery in production or human effort. |
 
+The [directory exercise](../examples/team-directory.mjs) uses [synthetic views](../examples/directory-view.mjs) and [consent cases](../test/team-directory.test.mjs). A trusted host supplies all identity checks. Real identity, account enrollment and communication remain untested.
+
 A new implementation claim needs a versioned acceptance test, an independent review and a delivered artifact. Keep unknown capabilities explicit. A passing model test only establishes behavior in that model.
