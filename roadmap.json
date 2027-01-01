@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T01:51:52.620Z",
+  "updatedAt": "2027-01-01T02:00:29.879Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1560,6 +1560,103 @@
           "integrationBase": "5a9682e3437ba479ee6b8201c35adfe557a6ae5d",
           "confirmedHead": "9fb10e056b36d3c33d44cf596f47337488e5a5a6",
           "authorization": "Owner confirmed no coordinator or competing work and authorized the TR-4 round including TR-26 with pending operational reconciliation, fresh session reviews, green CI and green gates. No live access.",
+          "leaseChanged": false
+        }
+      }
+    },
+    {
+      "id": "TR-30",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Admit the offline gateway policy against its frozen tests",
+      "status": "concluida",
+      "priority": "P0",
+      "effort": "M",
+      "kind": "sdlc",
+      "dependsOn": [
+        "TR-26"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/30",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Bind the approved TR-5 story, scope, exact gap, spec and tests to a separate offline grant. Preserve earlier grants, the historical pin and the delivery observation."
+          },
+          {
+            "id": "C2",
+            "text": "Check the one-file delivery, trusted Git snapshots and fresh review outcome outside the candidate. Reject replay, drift and self-admission. Grant no live authority."
+          },
+          {
+            "id": "C3",
+            "text": "Run the policy suite in foundation CI at review and completion. Retain prior regressions and compare the approved manifest separately against Core #205."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-30.md",
+          "tools/gateway-admission.mjs",
+          "tools/admission.mjs",
+          "tools/ledger-admission.mjs",
+          "tools/admissions/TR-5.json",
+          "test/ledger-admission.test.mjs",
+          "test/foundation.test.mjs",
+          "test/turn-admission.test.mjs",
+          "test/admission.test.mjs",
+          "test/prerequisites.mjs"
+        ],
+        "size": {
+          "files": 10,
+          "lines": 480
+        }
+      },
+      "refinement": {
+        "pending": false,
+        "spec": "docs/specs/TR-30.md",
+        "tests": [
+          "test/ledger-admission.test.mjs",
+          "test/foundation.test.mjs"
+        ],
+        "baseline": "eb3c0ecc2f858265ef609149afb7657c34e5b20c",
+        "testFirst": "d98e7ada9aad001a9c7330ae08659427eda7f0c9",
+        "missing": []
+      },
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T02:00:13Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions grant30 and git30",
+          "independent": false,
+          "commit": "be1bd7e529c3a684f2f32f600bc10b8ae9026fbb",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-30"
+        },
+        "scope": "offline-admission",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/31",
+        "contextArtifacts": [
+          "docs/specs/TR-30.md",
+          "tools/admissions/TR-5.json",
+          "test/ledger-admission.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/31#pullrequestreview-6580499160",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/31#pullrequestreview-6580499480",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53072449106"
+        ],
+        "limitations": "Admission for a disposable offline gateway policy only. The separate Core comparison uses a test resolver. No network, production issuer or runtime authority.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "eb3c0ecc2f858265ef609149afb7657c34e5b20c",
+          "confirmedHead": "be1bd7e529c3a684f2f32f600bc10b8ae9026fbb",
+          "authorization": "Owner confirmed no live coordinator or competing Remote work and authorized the full TR-5 round with pending local reconciliation, separate reviews and squash after green checks. No live access.",
           "leaseChanged": false
         }
       }
