@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T12:02:57.011Z",
+  "updatedAt": "2027-01-01T12:06:57.985Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -914,7 +914,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Prove one remote adapter with explicit provider and turn capabilities",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P1",
       "effort": "M",
       "kind": "investigation",
@@ -1003,7 +1003,52 @@
           "evidence": "https://github.com/crbazevedo/turnmesh/commit/0e0a8770b74c02f3238bf91b756d174839ea2ce4"
         }
       ],
-      "admission": "TR-41.TR-7.offline.1"
+      "admission": "TR-41.TR-7.offline.1",
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T12:06:44Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions binding7 and manual7",
+          "independent": false,
+          "commit": "a3d6b4691e1aa7898c6c139edcf5034999f05ccf",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-7"
+        },
+        "scope": "offline-manual",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/44",
+        "contextArtifacts": [
+          "docs/specs/TR-7.md",
+          "docs/provider-capabilities.md",
+          "test/remote-adapter.test.mjs",
+          "tools/admissions/TR-7.json",
+          "src/gateway-policy.mjs",
+          "src/adapters/manual-conversation.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/44#pullrequestreview-6583209183",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/44#pullrequestreview-6583209694",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53135741108",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/40#issuecomment-8280022283",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/43#issuecomment-8280506472"
+        ],
+        "limitations": "Synthetic manual ChatGPT proposal only. The trusted host must establish consent, current facts, timeliness and result identity. In-memory replay guard only. No provider call, credentials, real acceptance, inferred quota or stop evidence. Live operation requires separate authorization.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "9dcd37b0bf7f7597ab0aa00dcce36258c673b6ee",
+          "confirmedHead": "a3d6b4691e1aa7898c6c139edcf5034999f05ccf",
+          "authorization": "Owner reconfirmed no live coordinator or competing Remote work and authorized the full TR-7 round with local operational reconciliation pending, separate reviews and squash after green CI and gates. Waited for #39 and #42 and verified both trees and unchanged TR-7 refinement. No live access.",
+          "leaseChanged": false
+        }
+      }
     },
     {
       "id": "TR-8",
