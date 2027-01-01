@@ -122,3 +122,40 @@ test('C2 compare no response, waiting, replacement and manual recovery for the s
     assert.throws(() => compareLoss(example), assert.AssertionError)
   }
 })
+
+function purpose(data) {
+  const p = data.purpose
+  assert.equal(p.source, 'crbazevedo/turnmesh#324')
+  assert.equal(p.goal, data.views[0].result)
+  assert.equal(p.benefit, 'preserve local capacity')
+  assert.equal(p.objection, 'another team could lose a reviewer')
+  assert.equal(p.alternative, 'retain the pause in one workspace')
+  assert.deepEqual(p.steps.map(s => [s.signal, s.show]), [
+    ['wider-default', 'negotiate'], ['counterproposal', 'review-revision'],
+    ['old-reply', 'refresh'], ['decline', 'keep-current'], ['renewal', 'check-again']
+  ])
+  for (const step of p.steps) {
+    assert.deepEqual(Object.keys(step).sort(), ['effects', 'elsewhere', 'here', 'owner', 'show', 'signal'])
+    assert.equal(step.owner, data.views[0].owner)
+    assert.equal(step.here, 'paused')
+    assert.equal(step.elsewhere, 'unchanged')
+    assert.deepEqual(step.effects, [])
+  }
+  const [story] = read('roadmap.json').stories.filter(s => s.id === 'TR-57')
+  assert.equal(story.refinement.purposeSource, p.source)
+  assert.deepEqual(story.refinement.intake, [58, 59])
+}
+
+test('C1/C2 a challenge to scope keeps the worker paused locally and the commitment visible', () => {
+  purpose(study())
+  for (const mutate of [
+    p => p.steps[0].elsewhere = 'paused', p => p.steps[2].show = 'accept',
+    p => p.steps[3].owner = null, p => p.steps[4].here = 'enabled',
+    p => p.steps[1].effects.push('dispatch'), p => p.steps[0].account = 'private',
+    p => p.objection = ''
+  ]) {
+    const data = study()
+    mutate(data.purpose)
+    assert.throws(() => purpose(data))
+  }
+})
