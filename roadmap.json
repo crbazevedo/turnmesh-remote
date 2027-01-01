@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:33:25.899Z",
+  "updatedAt": "2027-01-01T11:40:23.207Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1957,6 +1957,63 @@
           "confirmedHead": "676a6179ae1106b1a758d9748737ce512d8b712c",
           "authorization": "Owner confirmed absence and no concurrent work for this round. Recheck exact refs before squash. Reconcile local tasks, effects and reservations before operational use."
         }
+      }
+    },
+    {
+      "id": "TR-11",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Define the acceptance boundary and recovery responsibilities",
+      "status": "revisao",
+      "priority": "P1",
+      "effort": "M",
+      "kind": "docs",
+      "dependsOn": [],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/11",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Use the same concurrency rule in vision and architecture. Name the manual decision maker and the enrollment boundary."
+          },
+          {
+            "id": "C2",
+            "text": "Map each fact to its canonical store and definition. Separate existing local behavior from planned shared admission."
+          },
+          {
+            "id": "C3",
+            "text": "Explain who holds work during an outage, stale restore or permanent loss. Verify the existing offline recovery scenarios without network access."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-11.md",
+          "test/authority-docs.test.mjs",
+          "docs/architecture.md",
+          "docs/vision.md"
+        ],
+        "size": {
+          "files": 4,
+          "lines": 190
+        }
+      },
+      "refinement": {
+        "pending": false,
+        "spec": "docs/specs/TR-11.md",
+        "tests": [
+          "test/authority-docs.test.mjs"
+        ],
+        "baseline": "8ac7ae5de758b3f7f9f9f0690f6d3b2dcc23e8a3",
+        "testFirst": "0dc26ea6152f78d46211b1349945e8ba6c2d715b",
+        "baselineResult": "RED 0/3 on the unchanged implementation. See named acceptance tests.",
+        "missing": []
+      },
+      "execution": {
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/42",
+        "contextArtifacts": [
+          "docs/specs/TR-11.md",
+          "test/authority-docs.test.mjs"
+        ],
+        "limitations": "Offline checks only. No operational admission, provider, lease or deployment."
       }
     }
   ],
