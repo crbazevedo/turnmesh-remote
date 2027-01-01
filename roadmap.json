@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T02:12:14.771Z",
+  "updatedAt": "2027-01-01T09:28:38.543Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -776,17 +776,19 @@
         }
       },
       "refinement": {
-        "pending": true,
+        "pending": false,
         "plannedSpec": "docs/specs/TR-6.md",
         "plannedTests": [
           "test/local-bridge.test.mjs"
         ],
         "missing": [
-          "accepted versioned spec and exact write scope",
-          "executable acceptance tests",
-          "verified dependency and authority evidence",
-          "admission; local conflicts unknown"
-        ]
+          "Separate offline bridge admission and conflict check for TR-6. Earlier grants do not apply."
+        ],
+        "spec": "docs/specs/TR-6.md",
+        "tests": [
+          "test/local-bridge.test.mjs"
+        ],
+        "testFirst": "3a8ba1c47abfd2905796a151e20d885cae15fe8b"
       },
       "externalDep": {
         "kind": "core_compatibility",
