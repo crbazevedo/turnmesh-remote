@@ -7,7 +7,7 @@
 - **TR-3** `concluida` `P0` `sdlc` `S` [deps: TR-2] — Record a GitHub-first remote turn without assuming live authority _(https://github.com/crbazevedo/turnmesh-remote/issues/3)_
 - **TR-4** `concluida` `P0` `investigation` `M` [deps: TR-2, TR-3] — Characterize a transactional turn ledger with a single acceptance authority _(https://github.com/crbazevedo/turnmesh-remote/issues/4)_
 - **TR-5** `concluida` `P0` `code` `M` [deps: TR-4] — Design and test a least-privilege gateway before network activation _(https://github.com/crbazevedo/turnmesh-remote/issues/5)_
-- **TR-6** `backlog` `P1` `investigation` `M` [deps: TR-4, TR-5] — Model a local bridge and scoped federation under partition _(https://github.com/crbazevedo/turnmesh-remote/issues/6)_
+- **TR-6** `revisao` `P1` `investigation` `M` [deps: TR-4, TR-5] — Model a local bridge and scoped federation under partition _(https://github.com/crbazevedo/turnmesh-remote/issues/6)_
 - **TR-7** `backlog` `P1` `investigation` `M` [deps: TR-3, TR-5] — Prove one remote adapter with explicit provider and turn capabilities _(https://github.com/crbazevedo/turnmesh-remote/issues/7)_
 - **TR-8** `backlog` `P1` `qa_usability` `S` [deps: TR-5] — Prototype a mobile supervision view before a native app _(https://github.com/crbazevedo/turnmesh-remote/issues/8)_
 - **TR-9** `backlog` `P1` `eval` `M` [deps: TR-3, TR-6, TR-7, TR-8] — Validate an end-to-end hybrid journey before claiming distributed execution _(https://github.com/crbazevedo/turnmesh-remote/issues/9)_
