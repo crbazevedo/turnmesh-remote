@@ -1882,7 +1882,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Keep local artifacts out of the Remote tree",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P1",
       "effort": "M",
       "kind": "sdlc",
@@ -1926,7 +1926,37 @@
           "docs/specs/TR-38.md",
           "test/hygiene.test.mjs"
         ],
-        "limitations": "Offline checks only. No operational admission, provider, lease or deployment."
+        "limitations": "Offline checks only. No operational admission, provider, lease or deployment.",
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T11:35:50Z",
+          "reviewer": "remote_resync (Codex/OpenAI)",
+          "independent": false,
+          "commit": "676a6179ae1106b1a758d9748737ce512d8b712c",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-38"
+        },
+        "validation": "Fresh C1-C2 review on the TR-7 refinement. Local hygiene 2/2. CI foundation 53/53. Full test discovery still includes the deliberately unimplemented TR-7 fixture from #40. Grant inputs preserved.",
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53132604572",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/39#pullrequestreview-6583065628"
+        ],
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "leaseChanged": false,
+          "integrationBase": "f1b8f2058a1f13f77941865bae90d8c44339fdc9",
+          "confirmedHead": "676a6179ae1106b1a758d9748737ce512d8b712c",
+          "authorization": "Owner confirmed absence and no concurrent work for this round. Recheck exact refs before squash. Reconcile local tasks, effects and reservations before operational use."
+        }
       }
     }
   ],
