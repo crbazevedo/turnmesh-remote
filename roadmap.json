@@ -2712,6 +2712,39 @@
           "Separate admission and owner permission for the paired study. No participant data collected.",
           "Confirm the current product boundary and conflicts before any work beyond synthetic examples."
         ]
+      },
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T15:00:35Z",
+          "taskId": "TR-57",
+          "reviewer": "Codex/OpenAI, separate non-author sessions remote_scope and remote_journeys",
+          "independent": false,
+          "commit": "01a97f6e4ffd4632a3e17cd895b2c69e62f1257a",
+          "raw": {
+            "testsPassed": false,
+            "confirmedFindings": 1
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": true
+          }
+        },
+        "scope": "refinement-only",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/61",
+        "contextArtifacts": [
+          "docs/specs/TR-57.md",
+          "test/personal-continuity.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/61#pullrequestreview-6584061396",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/61#pullrequestreview-6584068203",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/61#pullrequestreview-6584086036",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/61#pullrequestreview-6584086719",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53155214810"
+        ],
+        "limitations": "Refinement only. The initial three examples tests passed but the separate RS1 check failed. Four focused tests passed after correction. No participant study, admission, provider or operational reconciliation."
       }
     }
   ],
