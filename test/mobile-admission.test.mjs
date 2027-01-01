@@ -7,7 +7,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { checkOffline, protectedPaths } from '../tools/admission.mjs'
 
 const read = p => readFileSync(new URL('../' + p, import.meta.url))
-const grant = 'tools/admissions/TR-8.json'
+const grant = 'tools/admissions/TR-8.v2.json'
 const page = 'panel/index.html'
 const guides = ['README.md', 'docs/architecture.md', 'docs/claims.md']
 const sample = p => p === page ? Buffer.from('<p>fixture</p>') : read(p)
@@ -17,6 +17,7 @@ function snapshot(status) {
   const d = JSON.parse(read('roadmap.json'))
   const s = mobile(d)
   d.stories.find(x => x.id === 'TR-47').status = 'concluida'
+  d.stories.find(x => x.id === 'TR-50').status = 'concluida'
   delete s.execution
   s.status = status
   s.refinement.missing = status === 'backlog' ? [gap] : []
@@ -105,4 +106,21 @@ test('TR-47 C3 enforce predecessors and preserve the offline boundary', () => {
     d.stories.find(s => s.id === id).status = 'revisao'
     assert.throws(() => checkOffline(d, sample), id)
   }
+})
+
+test('TR-50 C2 require the corrected policy and preserve the prior record', () => {
+  const prior = 'tools/admissions/TR-8.json'
+  const d = snapshot('revisao')
+  const old = JSON.parse(read(prior))
+  assert.notEqual(mobile(d).admission, old.id)
+  const current = JSON.parse(read(grant))
+  for (const field of ['spec', 'test', 'receipt', 'observation', 'revision', 'inputs', 'key', 'repository', 'story', 'use'])
+    assert.equal(current[field], old[field], field)
+  for (const field of ['policy', 'coreContract']) assert.notEqual(current[field], old[field], field)
+  assert.deepEqual(checkOffline(d, sample), { liveAuthorized: false })
+  mobile(d).admission = old.id
+  assert.throws(() => checkOffline(d, sample))
+  const early = snapshot('revisao')
+  early.stories.find(s => s.id === 'TR-50').status = 'revisao'
+  assert.throws(() => checkOffline(early, sample))
 })
