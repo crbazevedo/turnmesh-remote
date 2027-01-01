@@ -16,6 +16,11 @@ const fixture = p => delivery.includes(p) ? Buffer.from('fixture') : read(p)
 
 function reviewing() {
   const d = doc(), s = turn(d)
+  const bridge = d.stories.find(x => x.id === 'TR-6')
+  bridge.status = 'backlog'
+  bridge.refinement.missing = ['Separate offline bridge admission and conflict check for TR-6. Earlier grants do not apply.']
+  delete bridge.admission
+  delete bridge.execution
   // Restore the pre-delivery gateway in historical fixtures.
   const gateway = d.stories.find(x => x.id === 'TR-5')
   gateway.status = 'backlog'
@@ -67,7 +72,7 @@ test('C2 coordinator compares Git snapshots and an external blind result', async
     writeFileSync(join(repo, p), bytes)
   }
   const { protectedPaths } = await import('../tools/admission.mjs')
-  for (const p of [...protectedPaths, grant, 'tools/admissions/TR-5.json', 'tools/admissions/TR-4.json', 'tools/admissions/TR-2.json', 'docs/core-boundary.md',
+  for (const p of [...protectedPaths, grant, 'tools/admissions/TR-6.json', 'tools/admissions/TR-4.json', 'tools/admissions/TR-2.json', 'docs/core-boundary.md',
     'docs/specs/TR-2.md', 'test/core-boundary.test.mjs', 'docs/specs/TR-3.md', 'test/remote-turn.test.mjs'])
     put(p, read(p))
   const d = reviewing(), s = turn(d)
