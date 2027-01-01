@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T02:03:43.432Z",
+  "updatedAt": "2027-01-01T02:12:14.771Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -588,7 +588,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Design and test a least-privilege gateway before network activation",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P0",
       "effort": "M",
       "kind": "code",
@@ -674,7 +674,67 @@
           "status": "pending"
         }
       ],
-      "admission": "TR-30.TR-5.offline.1"
+      "admission": "TR-30.TR-5.offline.1",
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T02:12:09Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions recheck5 and policy5",
+          "independent": false,
+          "commit": "7255f999313896087205514274e1eaf593988b30",
+          "raw": {
+            "testsPassed": false,
+            "confirmedFindings": 1
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": true
+          },
+          "taskId": "TR-5"
+        },
+        "scope": "offline-gateway",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/33",
+        "contextArtifacts": [
+          "docs/specs/TR-5.md",
+          "test/gateway-policy.test.mjs",
+          "src/gateway-policy.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/33#pullrequestreview-6580548355",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/33#pullrequestreview-6580549655",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53073766242",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/32#pullrequestreview-6580529864",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/32#pullrequestreview-6580532365",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/32#issuecomment-8270789046",
+          "https://github.com/crbazevedo/turnmesh-remote/issues/5#issuecomment-8270798692",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/33#issuecomment-8270858467"
+        ],
+        "limitations": "Offline simulation with synthetic host facts and a volatile spent set. No real authentication, approval, provider call, durable replay, atomic ledger integration or deployment. Core #208 remains pending for live use.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "d85f037d2b700735d654d66a3f295e88a0efb70d",
+          "confirmedHead": "7255f999313896087205514274e1eaf593988b30",
+          "authorization": "Owner confirmed no live coordinator or competing Remote work and authorized the full TR-5 round with pending local reconciliation, separate reviews and squash after green checks. No live access.",
+          "leaseChanged": false
+        },
+        "verification": {
+          "foundationPassed": 42,
+          "policyPassed": 7,
+          "permissionCases": 5040,
+          "scopedReads": 120,
+          "simulatedActions": 12,
+          "refusals": 4908,
+          "freshSnapshotRefusals": 168,
+          "validRotations": 6,
+          "ledgerComparisonSchedules": 16,
+          "staleResultRefusals": 32,
+          "initialCandidate": "1aaaafa3d0dd87ccf744f842a3c908a4d861048c",
+          "correction": "F1. The initial 42 tests passed but the required resolver call was missing on unknown modes. Both supplemental regressions passed after reordering the lookup.",
+          "liveAuthorized": false
+        }
+      }
     },
     {
       "id": "TR-6",
