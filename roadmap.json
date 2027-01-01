@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T12:19:50.263Z",
+  "updatedAt": "2027-01-01T13:18:46.329Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1080,26 +1080,31 @@
         ],
         "writeScope": [
           "docs/specs/TR-8.md",
-          "panel/",
-          "test/mobile-view.test.mjs"
+          "test/mobile-view.test.mjs",
+          "panel/index.html",
+          "README.md",
+          "docs/claims.md",
+          "docs/architecture.md"
         ],
         "size": {
-          "files": 5,
+          "files": 6,
           "lines": 450
         }
       },
       "refinement": {
-        "pending": true,
+        "pending": false,
         "plannedSpec": "docs/specs/TR-8.md",
         "plannedTests": [
           "test/mobile-view.test.mjs"
         ],
         "missing": [
-          "accepted versioned spec and exact write scope",
-          "executable acceptance tests",
-          "verified dependency and authority evidence",
-          "admission; local conflicts unknown"
-        ]
+          "Separate offline supervision admission and conflict check for TR-8. Earlier grants do not apply."
+        ],
+        "spec": "docs/specs/TR-8.md",
+        "tests": [
+          "test/mobile-view.test.mjs"
+        ],
+        "testFirst": "44cc8eb864159bca7268dcc46485751416a89400"
       },
       "externalDep": {
         "kind": "core_compatibility",
