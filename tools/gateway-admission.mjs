@@ -83,7 +83,12 @@ export function checkBridgeTransition(repo, base, head, reviewed) {
   return checkDelivery(repo, base, head, reviewed, 'TR-6', 'src/local-bridge.mjs', 'tools/admissions/TR-6.json')
 }
 
-// Bind both entry points to fixed inputs. The candidate cannot choose the scope.
+export function checkAdapterTransition(repo, base, head, reviewed) {
+  return checkDelivery(repo, base, head, reviewed,
+    'TR-7', 'src/adapters/manual-conversation.mjs', 'tools/admissions/TR-7.json')
+}
+
+// Bind all entry points to fixed inputs. The candidate cannot choose the scope.
 function checkDelivery(repo, base, head, reviewed, id, delivery, boundGrant) {
   const git = (...args) => execFileSync('git', ['--no-replace-objects', '-C', repo, ...args])
   const text = (...args) => git(...args).toString().trim()
@@ -119,10 +124,11 @@ function checkDelivery(repo, base, head, reviewed, id, delivery, boundGrant) {
     assert.deepEqual(raw, Buffer.from(JSON.stringify(d, null, 2) + '\n'))
     for (const id of ['TR-2', 'TR-3', 'TR-4', 'TR-26', 'TR-30'])
       assert.equal(story(d, id)?.status, 'concluida')
-    if (id === 'TR-6') {
+    if (id === 'TR-6' || id === 'TR-7') {
       assert.equal(story(d, 'TR-5')?.status, 'concluida')
       assert.equal(story(d, 'TR-35')?.status, 'concluida')
     }
+    if (id === 'TR-7') assert.equal(story(d, 'TR-41')?.status, 'concluida')
     assert.equal(story(d, id).status, status)
     checkOffline(d, read)
     return d

@@ -33,6 +33,8 @@ export function bridgeKeys(d, read) {
   const s = story('TR-6')
   const bytes = readFileSync(new URL('../' + grant, import.meta.url))
   assert.deepEqual(read(grant), bytes, 'bridge grant changed')
+  // Preserve the historical grant. TR-41 binds the current policy.
+  assert.equal(hash(bytes), 'b8f2a5b95843d5de64850bdc93f67b4160917866c7b60cfbfaf9ce563ed937e7')
   const r = JSON.parse(bytes)
   const { status, admission, execution, ...rest } = s
   assert.deepEqual(s.refinement.missing, status === 'backlog' ? [gap] : [], 'bridge admission gap')
@@ -42,7 +44,8 @@ export function bridgeKeys(d, read) {
     schema: 'remote-admission.v1', id: 'TR-35.TR-6.offline.1', repository, revision,
     story: 'TR-6', use: 'offline-bridge', observation,
     inputs: digest(inputs), key: admissionKey(inputs, observation),
-    policy: m.policy, spec: hash(m.spec.bytes), test: hash(m.tests[0].bytes),
+    policy: '20100bc0015582d23e5f746a7d373fe9168701f00b61291414dee415d2346d89',
+    spec: hash(m.spec.bytes), test: hash(m.tests[0].bytes),
     coreContract: r.coreContract
   }, 'bridge admission drift')
   // Compare the contract to the isolated Core observation before landing.

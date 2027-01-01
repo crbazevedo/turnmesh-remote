@@ -14,6 +14,11 @@ const doc = () => JSON.parse(read('roadmap.json'))
 
 function reviewing(id) {
   const d = doc(), s = story(d)
+  const adapter = d.stories.find(x => x.id === 'TR-7')
+  adapter.status = 'backlog'
+  adapter.refinement.missing = ['Separate offline adapter admission and conflict check for TR-7. Earlier grants do not apply.']
+  delete adapter.admission
+  delete adapter.execution
   const bridge = d.stories.find(x => x.id === 'TR-6')
   bridge.status = 'backlog'
   bridge.refinement.missing = ['Separate offline bridge admission and conflict check for TR-6. Earlier grants do not apply.']
@@ -77,7 +82,7 @@ test('C2 read trusted base and reviewed Git objects separately from the candidat
     mkdirSync(dirname(join(repo, p)), { recursive: true })
     writeFileSync(join(repo, p), bytes)
   }
-  for (const path of [...protectedPaths, grant, 'tools/admissions/TR-6.json', 'tools/admissions/TR-4.json', 'tools/admissions/TR-3.json',
+  for (const path of [...protectedPaths, grant, 'tools/admissions/TR-7.json', 'tools/admissions/TR-4.json', 'tools/admissions/TR-3.json',
     'docs/specs/TR-3.md', 'test/remote-turn.test.mjs', 'docs/specs/TR-2.md', 'test/core-boundary.test.mjs'])
     put(path, read(path))
   const id = JSON.parse(read(grant)).id
