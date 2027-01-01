@@ -22,5 +22,11 @@
     {"event":"restored","display":"leave-in-place","reason":"Access returned. The new assignment still stands.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"second","externalEffects":[]},
     {"event":"returned","display":"verify-draft","reason":"Check the draft against the requested comparison. Sending remains off.","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","worker":"second","externalEffects":[]}
   ],
+  "alternatives": [
+    {"choice":"inaction","action":"flag-missed-check","worker":null,"deadlineAtRisk":true,"from":"lost","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","closed":false,"newCharge":false,"externalEffects":[]},
+    {"choice":"wait","action":"recheck-access","worker":null,"recheck":"Thursday 13:00 UTC","from":"lost","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","closed":false,"newCharge":false,"externalEffects":[]},
+    {"choice":"replace","action":"continue-remaining","worker":"second","receipt":"moved","priorEffectResolved":true,"oldFenced":true,"accepted":true,"from":"lost","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","closed":false,"newCharge":false,"externalEffects":[]},
+    {"choice":"manual","action":"return-private-brief","worker":"requester","priorEffectResolved":true,"oldFenced":true,"accepted":true,"from":"lost","case":"friday","owner":"requester","check":"Thursday 16:00 UTC","checkpoint":"comparison-v1","closed":false,"newCharge":false,"externalEffects":[]}
+  ],
   "baseline": {"arms":["manual","guided"],"groups":["newcomer","builder"],"countFailures":true,"includeContent":false,"measurements":[]}
 }
