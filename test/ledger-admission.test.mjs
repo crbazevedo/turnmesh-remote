@@ -338,7 +338,15 @@ const adapter = 'src/adapters/manual-conversation.mjs'
 const adapterStory = d => d.stories.find(s => s.id === 'TR-7')
 const adapterApi = () => import('../tools/gateway-admission.mjs')
 const sample = p => p === adapter ? Buffer.from('throw Error("never import a proposal")') : read(p)
+function beforeMobile(d) {
+  const mobile = d.stories.find(x => x.id === 'TR-8')
+  mobile.status = 'backlog'
+  mobile.refinement.missing = ['Separate offline supervision admission and conflict check for TR-8. Earlier grants do not apply.']
+  delete mobile.admission
+  delete mobile.execution
+}
 function beforeAdapter(d) {
+  beforeMobile(d)
   const s = adapterStory(d)
   s.status = 'backlog'
   s.refinement.missing = ['Separate offline adapter admission and conflict check for TR-7. Earlier grants do not apply.']
@@ -347,6 +355,7 @@ function beforeAdapter(d) {
 }
 function adapterReview() {
   const d = JSON.parse(read('roadmap.json')), s = adapterStory(d)
+  beforeMobile(d)
   d.stories.find(x => x.id === 'TR-41').status = 'concluida'
   s.status = 'revisao'
   s.refinement.missing = []

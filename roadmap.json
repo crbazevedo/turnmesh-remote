@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T13:24:00.619Z",
+  "updatedAt": "2027-01-01T13:35:12.167Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -2284,6 +2284,106 @@
           "integrationBase": "8017ca992079f25b93948b238cacc9b14776fd42",
           "confirmedHead": "1c04045dffc62e092459d313b8010029997c702a",
           "authorization": "Owner confirmed no live coordinator for this round. Concurrent Remote work declared. Serialize shared projections and preserve other grants. Recheck refs and conflicts before squash. Reconcile local tasks, effects and reservations before operational use."
+        }
+      }
+    },
+    {
+      "id": "TR-47",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Bind the read-only supervision example to the approved TR-8 contract",
+      "status": "concluida",
+      "priority": "P0",
+      "effort": "M",
+      "kind": "sdlc",
+      "dependsOn": [
+        "TR-14",
+        "TR-41"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/47",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Bind the approved TR-8 contract, exact gap, spec, tests, receipt and controls without reissuing any historical grant or changing Core references."
+          },
+          {
+            "id": "C2",
+            "text": "Verify base, review and completion from immutable Git objects. Permit only the new static page, its three guides and coordinator records. Refuse late product edits and unrelated changes."
+          },
+          {
+            "id": "C3",
+            "text": "Run the mobile checks in the foundation suite at the appropriate stage. Exercise prerequisites, mutations, historical regressions and the isolated Core digest. Keep live authorization false."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-47.md",
+          "tools/admission.mjs",
+          "tools/gateway-admission.mjs",
+          "tools/admissions/TR-8.json",
+          "test/foundation.test.mjs",
+          "test/admission.test.mjs",
+          "test/turn-admission.test.mjs",
+          "test/ledger-admission.test.mjs",
+          "test/prerequisites.mjs",
+          "test/mobile-admission.test.mjs"
+        ],
+        "size": {
+          "files": 10,
+          "lines": 450
+        }
+      },
+      "refinement": {
+        "pending": false,
+        "spec": "docs/specs/TR-47.md",
+        "tests": [
+          "test/mobile-admission.test.mjs",
+          "test/foundation.test.mjs"
+        ],
+        "baseline": "9328e462b504d44031a125103c12a06f2de0ba6d",
+        "testFirst": "4074a6ea7b7ab96ed067bb9149f014777b513bb9",
+        "missing": []
+      },
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T13:35:11.771Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions policy47 and history47",
+          "independent": false,
+          "commit": "e2b67062800882aed073dcf8c91b8acf39d9c922",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-47"
+        },
+        "scope": "offline-admission",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/48",
+        "contextArtifacts": [
+          "docs/specs/TR-47.md",
+          "test/mobile-admission.test.mjs",
+          "tools/admissions/TR-8.json",
+          "docs/specs/TR-8.md",
+          "test/mobile-view.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/48#pullrequestreview-6583624724",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/48#pullrequestreview-6583625118",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53145465340"
+        ],
+        "limitations": "Admission only. The TR-8 page is still absent. RED 0/3, then GREEN 3/3 and 79/79 foundation cases. The isolated Core #205 comparison uses a test resolver. No live authorization or production service.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "9328e462b504d44031a125103c12a06f2de0ba6d",
+          "confirmedHead": "e2b67062800882aed073dcf8c91b8acf39d9c922",
+          "authorization": "The owner confirmed no live coordinator or competing Remote work and authorized the full TR-8 round with local operational reconciliation pending, separate reviews and squash after green CI and gates. No live access or lease changes.",
+          "leaseChanged": false
         }
       }
     }

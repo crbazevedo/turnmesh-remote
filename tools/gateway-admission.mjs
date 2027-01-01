@@ -88,6 +88,11 @@ export function checkAdapterTransition(repo, base, head, reviewed) {
     'TR-7', 'src/adapters/manual-conversation.mjs', 'tools/admissions/TR-7.json')
 }
 
+export function checkMobileTransition(repo, base, head, reviewed) {
+  return checkDelivery(repo, base, head, reviewed,
+    'TR-8', 'panel/index.html', 'tools/admissions/TR-8.json')
+}
+
 // Bind all entry points to fixed inputs. The candidate cannot choose the scope.
 function checkDelivery(repo, base, head, reviewed, id, delivery, boundGrant) {
   const git = (...args) => execFileSync('git', ['--no-replace-objects', '-C', repo, ...args])
@@ -103,7 +108,11 @@ function checkDelivery(repo, base, head, reviewed, id, delivery, boundGrant) {
     const paths = git('diff-tree', '--no-renames', '--name-only', '-z', '-r', a, b)
     for (const p of paths.toString().split('\0').slice(0, -1)) assert.ok(allowed.includes(p), p)
   }
-  only(base, reviewed, [...books, delivery])
+  const guides = id === 'TR-8' ? ['README.md', 'docs/architecture.md', 'docs/claims.md'] : []
+  only(base, reviewed, [...books, delivery, ...guides])
+  for (const path of guides) {
+    assert.notEqual(text('rev-parse', base + ':' + path), text('rev-parse', reviewed + ':' + path), path)
+  }
   only(reviewed, head, books)
   assert.equal(text('ls-tree', base, '--', delivery), '', 'premature delivery')
 
@@ -120,6 +129,9 @@ function checkDelivery(repo, base, head, reviewed, id, delivery, boundGrant) {
       return cache.get(p)
     }
     for (const p of [...protectedPaths, boundGrant]) assert.deepEqual(read(p), trusted(p), p)
+    for (const path of guides) assert.ok(read(path).toString().trim(), path)
+    if (id === 'TR-8')
+      assert.deepEqual(read('examples/turn-receipt.json'), trusted('examples/turn-receipt.json'))
     const raw = read('roadmap.json'), d = JSON.parse(raw)
     assert.deepEqual(raw, Buffer.from(JSON.stringify(d, null, 2) + '\n'))
     for (const id of ['TR-2', 'TR-3', 'TR-4', 'TR-26', 'TR-30'])
@@ -129,6 +141,11 @@ function checkDelivery(repo, base, head, reviewed, id, delivery, boundGrant) {
       assert.equal(story(d, 'TR-35')?.status, 'concluida')
     }
     if (id === 'TR-7') assert.equal(story(d, 'TR-41')?.status, 'concluida')
+    if (id === 'TR-8') {
+      for (const prior of ['TR-5', 'TR-6', 'TR-7', 'TR-14', 'TR-47'])
+        assert.equal(story(d, prior)?.status, 'concluida')
+      if (status !== 'backlog') read(delivery)
+    }
     assert.equal(story(d, id).status, status)
     checkOffline(d, read)
     return d

@@ -14,6 +14,11 @@ const doc = () => JSON.parse(read('roadmap.json'))
 
 function reviewing(id) {
   const d = doc(), s = story(d)
+  const mobile = d.stories.find(x => x.id === 'TR-8')
+  mobile.status = 'backlog'
+  mobile.refinement.missing = ['Separate offline supervision admission and conflict check for TR-8. Earlier grants do not apply.']
+  delete mobile.admission
+  delete mobile.execution
   const adapter = d.stories.find(x => x.id === 'TR-7')
   adapter.status = 'backlog'
   adapter.refinement.missing = ['Separate offline adapter admission and conflict check for TR-7. Earlier grants do not apply.']
