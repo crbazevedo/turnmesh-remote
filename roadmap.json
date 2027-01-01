@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T09:46:03.256Z",
+  "updatedAt": "2027-01-01T11:18:18.448Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -950,17 +950,19 @@
         }
       },
       "refinement": {
-        "pending": true,
+        "pending": false,
         "plannedSpec": "docs/specs/TR-7.md",
         "plannedTests": [
           "test/remote-adapter.test.mjs"
         ],
         "missing": [
-          "accepted versioned spec and exact write scope",
-          "executable acceptance tests",
-          "verified dependency and authority evidence",
-          "admission; local conflicts unknown"
-        ]
+          "Separate offline adapter admission and conflict check for TR-7. Earlier grants do not apply."
+        ],
+        "spec": "docs/specs/TR-7.md",
+        "tests": [
+          "test/remote-adapter.test.mjs"
+        ],
+        "testFirst": "4c3fdf92356c524d5682b61e7860fe5ce4c1f30e"
       },
       "externalDep": {
         "kind": "core_compatibility",
