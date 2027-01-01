@@ -25,6 +25,12 @@ if (ledger.status === 'backlog') {
 } else {
   await import('./turn-ledger.test.mjs')
 }
+const gateway = roadmap().stories.find(s => s.id === 'TR-5')
+if (gateway.status === 'backlog') {
+  assert.equal(existsSync(new URL('src/gateway-policy.mjs', root)), false, 'premature gateway delivery')
+} else {
+  await import('./gateway-policy.test.mjs')
+}
 const requireText = (path, terms) => {
   const content = read(path).toLowerCase()
   for (const term of terms) assert.ok(content.includes(term.toLowerCase()), path + ': ' + term)

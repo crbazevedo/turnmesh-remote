@@ -33,6 +33,8 @@ export function ledgerManifest(s, read) {
 function receipt(s, read) {
   const bytes = trusted(grant)
   assert.deepEqual(read(grant), bytes, 'changed admission record')
+  // Preserve the TR-4 receipt. TR-30 binds the successor controls separately.
+  assert.equal(hash(bytes), 'dbb69365206aac75ba605f5d63582c94a2cc1a2d882b650219bd00835bae9e84')
   const r = JSON.parse(bytes)
   const gap = 'Separate offline ledger admission and conflict check for TR-4. Earlier receipts do not apply.'
   assert.deepEqual(s.refinement.missing, s.status === 'backlog' ? [gap] : [], 'unexpected admission gap')
@@ -43,7 +45,8 @@ function receipt(s, read) {
     schema: 'remote-admission.v1', id: 'TR-26.TR-4.offline.1', repository, revision,
     story: 'TR-4', use: 'offline-ledger', observation,
     inputs: digest(inputs), key: admissionKey(inputs, observation),
-    policy: m.policy, spec: hash(m.spec.bytes), test: hash(m.tests[0].bytes),
+    policy: '2f182f20aea6ed88213f672c65f4b2ce5e7864c0303f32286b85a5e9f0253be4',
+    spec: hash(m.spec.bytes), test: hash(m.tests[0].bytes),
     coreContract: r.coreContract
   }, 'ledger admission drift')
   // The coordinator compares this to contractDigest from the isolated observation.

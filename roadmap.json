@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T01:51:52.620Z",
+  "updatedAt": "2027-01-01T01:55:27.649Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1562,6 +1562,63 @@
           "authorization": "Owner confirmed no coordinator or competing work and authorized the TR-4 round including TR-26 with pending operational reconciliation, fresh session reviews, green CI and green gates. No live access.",
           "leaseChanged": false
         }
+      }
+    },
+    {
+      "id": "TR-30",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Admit the offline gateway policy against its frozen tests",
+      "status": "revisao",
+      "priority": "P0",
+      "effort": "M",
+      "kind": "sdlc",
+      "dependsOn": [
+        "TR-26"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/30",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Bind the approved TR-5 story, scope, exact gap, spec and tests to a separate offline grant. Preserve earlier grants, the historical pin and the delivery observation."
+          },
+          {
+            "id": "C2",
+            "text": "Check the one-file delivery, trusted Git snapshots and fresh review outcome outside the candidate. Reject replay, drift and self-admission. Grant no live authority."
+          },
+          {
+            "id": "C3",
+            "text": "Run the policy suite in foundation CI at review and completion. Retain prior regressions and compare the approved manifest separately against Core #205."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-30.md",
+          "tools/gateway-admission.mjs",
+          "tools/admission.mjs",
+          "tools/ledger-admission.mjs",
+          "tools/admissions/TR-5.json",
+          "test/ledger-admission.test.mjs",
+          "test/foundation.test.mjs",
+          "test/turn-admission.test.mjs",
+          "test/admission.test.mjs",
+          "test/prerequisites.mjs"
+        ],
+        "size": {
+          "files": 10,
+          "lines": 480
+        }
+      },
+      "refinement": {
+        "pending": false,
+        "spec": "docs/specs/TR-30.md",
+        "tests": [
+          "test/ledger-admission.test.mjs",
+          "test/foundation.test.mjs"
+        ],
+        "baseline": "eb3c0ecc2f858265ef609149afb7657c34e5b20c",
+        "testFirst": "d98e7ada9aad001a9c7330ae08659427eda7f0c9",
+        "missing": []
       }
     }
   ],

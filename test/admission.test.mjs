@@ -14,6 +14,12 @@ const doc = () => JSON.parse(read('roadmap.json'))
 
 function reviewing(id) {
   const d = doc(), s = story(d)
+  // Restore the pre-delivery gateway in historical fixtures.
+  const gateway = d.stories.find(x => x.id === 'TR-5')
+  gateway.status = 'backlog'
+  gateway.refinement.missing = ['Separate offline policy admission and conflict check for TR-5. Earlier grants do not apply.']
+  delete gateway.admission
+  delete gateway.execution
   // This fixture predates ledger delivery.
   const ledger = d.stories.find(x => x.id === 'TR-4')
   ledger.status = 'backlog'
@@ -66,7 +72,7 @@ test('C2 read trusted base and reviewed Git objects separately from the candidat
     mkdirSync(dirname(join(repo, p)), { recursive: true })
     writeFileSync(join(repo, p), bytes)
   }
-  for (const path of [...protectedPaths, grant, 'tools/admissions/TR-4.json', 'tools/admissions/TR-3.json',
+  for (const path of [...protectedPaths, grant, 'tools/admissions/TR-5.json', 'tools/admissions/TR-4.json', 'tools/admissions/TR-3.json',
     'docs/specs/TR-3.md', 'test/remote-turn.test.mjs', 'docs/specs/TR-2.md', 'test/core-boundary.test.mjs'])
     put(path, read(path))
   const id = JSON.parse(read(grant)).id

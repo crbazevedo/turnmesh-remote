@@ -14,6 +14,7 @@ const story = d => d.stories.find(x => x.id === 'TR-4')
 const fixture = p => p === model ? Buffer.from('fixture') : read(p)
 function reviewing() {
   const d = JSON.parse(read('roadmap.json')), s = story(d)
+  beforeGateway(d)
   d.stories.find(x => x.id === 'TR-26').status = 'concluida'
   s.status = 'revisao'
   s.admission = JSON.parse(read(grant)).id
@@ -36,7 +37,7 @@ test('C1 only the approved experiment can clear the recorded gap', async () => {
     mutate(story(d))
     assert.throws(() => checkOffline(d, fixture))
   }
-  for (const path of [...protectedPaths, grant, model, 'tools/admissions/TR-2.json',
+  for (const path of [...protectedPaths, grant, 'tools/admissions/TR-5.json', model, 'tools/admissions/TR-2.json',
     'tools/admissions/TR-3.json', 'docs/specs/TR-4.md', 'test/turn-ledger.test.mjs'])
     assert.throws(() => checkOffline(reviewing(), p => p === path ? Buffer.alloc(0) : fixture(p)))
   const d = reviewing(), s = story(d)
@@ -61,7 +62,7 @@ test('C2 compare Git objects from outside the candidate', async t => {
     mkdirSync(dirname(join(repo, p)), { recursive: true })
     writeFileSync(join(repo, p), bytes)
   }
-  for (const p of [...protectedPaths, grant, 'tools/admissions/TR-2.json', 'tools/admissions/TR-3.json',
+  for (const p of [...protectedPaths, grant, 'tools/admissions/TR-5.json', 'tools/admissions/TR-2.json', 'tools/admissions/TR-3.json',
     'docs/specs/TR-2.md', 'docs/specs/TR-3.md', 'docs/specs/TR-4.md', 'docs/core-boundary.md',
     'test/core-boundary.test.mjs', 'test/remote-turn.test.mjs', 'test/turn-ledger.test.mjs',
     'docs/remote-turn.md', 'examples/turn-receipt.json']) put(p, read(p))

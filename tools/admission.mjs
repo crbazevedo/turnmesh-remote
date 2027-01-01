@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { admissionKey, checkPrerequisites } from './prerequisites.mjs'
 
+import { gatewayKeys } from './gateway-admission.mjs'
 import { ledgerKeys } from './ledger-admission.mjs'
 import { turnKeys } from './turn-admission.mjs'
 
@@ -22,6 +23,8 @@ const digest = value => hash(JSON.stringify(value))
 const story = d => d.stories.find(s => s.id === 'TR-2')
 const offline = Object.freeze({ liveAuthorized: false })
 export const protectedPaths = Object.freeze([
+  'tools/gateway-admission.mjs', 'docs/specs/TR-5.md', 'test/gateway-policy.test.mjs',
+  'tools/admissions/TR-2.json', 'tools/admissions/TR-3.json', 'tools/admissions/TR-4.json',
   'tools/ledger-admission.mjs', 'test/ledger-admission.test.mjs',
   'docs/specs/TR-4.md', 'test/turn-ledger.test.mjs',
   'tools/turn-admission.mjs', 'test/turn-admission.test.mjs',
@@ -52,7 +55,7 @@ function receipt(s, read) {
   assert.equal(hash(bytes), '35cb9807f600179293da51c06cb82e7468ffcf14ec5515407e2bff00c66904f3')
   const r = JSON.parse(bytes)
   const m = manifest(s, read)
-  assert.equal(m.policy, JSON.parse(trusted('tools/admissions/TR-4.json')).policy)
+  assert.equal(m.policy, JSON.parse(trusted('tools/admissions/TR-5.json')).policy)
   assert.deepEqual(r, {
     schema: 'remote-admission.v1', id: 'TR-18.TR-2.offline.1', repository, revision,
     story: 'TR-2', use: 'offline-investigation', observation,
@@ -78,7 +81,7 @@ export function checkOffline(d, read) {
   assert.equal(d.stories.find(x => x.id === 'TR-18')?.status, 'concluida')
   assert.equal(s.admission, r.id)
   assert.equal(s.assignment, undefined)
-  checkPrerequisites(d, new Set([r.key, ...turnKeys(d, read), ...ledgerKeys(d, read)]))
+  checkPrerequisites(d, new Set([r.key, ...turnKeys(d, read), ...ledgerKeys(d, read), ...gatewayKeys(d, read)]))
   assert.ok(read(report).toString().trim(), 'empty delivery')
   if (s.status === 'revisao') assert.equal(s.execution, undefined)
   else {
