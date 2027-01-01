@@ -107,3 +107,113 @@ test('C3 predecessors and grant must already be complete', async () => {
     assert.throws(() => checkOffline(d, fixture))
   }
 })
+
+function beforeGateway(d) {
+  const s = d.stories.find(x => x.id === 'TR-5')
+  s.status = 'backlog'
+  s.refinement.missing = ['Separate offline policy admission and conflict check for TR-5. Earlier grants do not apply.']
+  delete s.admission
+  delete s.execution
+}
+
+const policy = 'src/gateway-policy.mjs'
+const gatewayGrant = 'tools/admissions/TR-5.json'
+const gatewayApi = () => import('../tools/gateway-admission.mjs')
+const gatewayStory = d => d.stories.find(s => s.id === 'TR-5')
+const supplied = p => p === policy ? Buffer.from('throw Error("do not import")') : read(p)
+function proposed() {
+  const d = JSON.parse(read('roadmap.json')), s = gatewayStory(d)
+  d.stories.find(x => x.id === 'TR-30').status = 'concluida'
+  s.status = 'revisao'
+  s.refinement.missing = []
+  s.admission = JSON.parse(read(gatewayGrant)).id
+  delete s.execution
+  return d
+}
+
+test('TR-30 C1 only the exact gateway grant can resolve the frozen gap', async () => {
+  await gatewayApi()
+  const { checkOffline, protectedPaths } = await import('../tools/admission.mjs')
+  assert.deepEqual(checkOffline(proposed(), supplied), { liveAuthorized: false })
+  for (const change of [
+    s => s.admission = 'TR-26.TR-4.offline.1', s => s.priority = 'P1',
+    s => s.contract.writeScope.pop(), s => s.contract.size.lines++,
+    s => s.refinement.tests.pop(), s => s.refinement.missing = ['conflict'],
+    s => s.execution = {}, s => s.assignment = 'agent', s => s.status = 'pronta',
+    s => s.status = 'concluida', s => s.externalPrerequisites.pop()
+  ]) {
+    const d = proposed()
+    change(gatewayStory(d))
+    assert.throws(() => checkOffline(d, supplied))
+  }
+  for (const p of [...protectedPaths, gatewayGrant, policy])
+    assert.throws(() => checkOffline(proposed(), file => file === p ? Buffer.alloc(0) : supplied(file)), p)
+  const d = proposed(), s = gatewayStory(d)
+  beforeGateway(d)
+  assert.deepEqual(checkOffline(d, read), { liveAuthorized: false })
+  const [missing] = s.refinement.missing
+  for (const value of [[], null, [missing, missing], [missing, 'conflict'], ['other']]) {
+    s.refinement.missing = value
+    assert.throws(() => checkOffline(d, read))
+  }
+})
+
+test('TR-30 C2 independent Git history binds one policy and a fresh review', async t => {
+  const { checkGatewayTransition: check } = await gatewayApi()
+  const { protectedPaths } = await import('../tools/admission.mjs')
+  const repo = mkdtempSync(join(tmpdir(), 'tr30-'))
+  t.after(() => rmSync(repo, { recursive: true, force: true }))
+  const git = (...args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8' }).trim()
+  git('init', '-q')
+  function put(p, value) {
+    mkdirSync(dirname(join(repo, p)), { recursive: true })
+    writeFileSync(join(repo, p), value)
+  }
+  for (const p of [...protectedPaths, gatewayGrant, 'docs/specs/TR-2.md', 'docs/specs/TR-3.md',
+    'docs/remote-turn.md', 'examples/turn-receipt.json', 'docs/core-boundary.md',
+    'test/core-boundary.test.mjs', 'test/remote-turn.test.mjs', model]) put(p, read(p))
+  const d = proposed(), s = gatewayStory(d), id = s.admission
+  function commit(parent) {
+    put('roadmap.json', JSON.stringify(d, null, 2) + '\n')
+    git('add', '-A')
+    return git('-c', 'user.name=fixture', '-c', 'user.email=fixture.invalid',
+      'commit-tree', git('write-tree'), '-m', 'fixture', ...(parent ? ['-p', parent] : []))
+  }
+  beforeGateway(d)
+  const base = commit()
+  s.status = 'revisao'
+  s.admission = id
+  s.refinement.missing = []
+  const missing = commit(base)
+  put(policy, supplied(policy))
+  const reviewed = commit(base)
+  s.status = 'concluida'
+  s.execution = { scope: 'offline-gateway', outcome: { schema: 'outcome.v1', taskId: 'TR-5',
+    commit: reviewed, corrected: { testsPassed: true, openFindings: 0 } } }
+  const head = commit(reviewed)
+  assert.deepEqual(check(repo, base, head, reviewed), { liveAuthorized: false })
+  for (const args of [[base, head, missing], [base, head, base], [head, head, reviewed],
+    [reviewed, head, reviewed], [base, head, 'HEAD']]) assert.throws(() => check(repo, ...args))
+  for (const path of [gatewayGrant, policy, 'test/gateway-policy.test.mjs', 'tools/gateway-admission.mjs']) {
+    put(path, 'changed')
+    assert.throws(() => check(repo, base, commit(reviewed), reviewed))
+    put(path, supplied(path))
+  }
+  s.execution.outcome.commit = base
+  assert.throws(() => check(repo, base, commit(reviewed), reviewed))
+  s.execution.outcome.commit = reviewed
+  d.stories[0].title += ' changed'
+  assert.throws(() => check(repo, base, commit(reviewed), reviewed))
+})
+
+test('TR-30 C3 prior controls and live prerequisites stay in force', async () => {
+  await gatewayApi()
+  const { checkOffline } = await import('../tools/admission.mjs')
+  const { assessStage } = await import('../tools/prerequisites.mjs')
+  assert.deepEqual(assessStage(gatewayStory(proposed()), 'live'), { missing: [208], liveAuthorized: false })
+  for (const id of ['TR-4', 'TR-26', 'TR-30']) {
+    const d = proposed()
+    d.stories.find(x => x.id === id).status = 'revisao'
+    assert.throws(() => checkOffline(d, supplied))
+  }
+})
