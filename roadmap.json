@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T14:27:12.697Z",
+  "updatedAt": "2027-01-01T14:30:35.103Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -2532,6 +2532,63 @@
           "authorization": "The owner confirmed no live coordinator or competing Remote work and authorized the full TR-8 round with local operational reconciliation pending, separate reviews and squash after green CI and gates. No live access or lease changes.",
           "leaseChanged": false
         }
+      }
+    },
+    {
+      "id": "TR-54",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Bind the comparison to its verified Core benchmark",
+      "kind": "code",
+      "priority": "P0",
+      "effort": "M",
+      "status": "backlog",
+      "dependsOn": [
+        "TR-8",
+        "TR-50"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/54",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Verify the additional Core #193 observation for TR-9 while preserving historical evidence."
+          },
+          {
+            "id": "C2",
+            "text": "Protect the comparison contract, receipt, source and trusted delivery transition with a separate grant."
+          },
+          {
+            "id": "C3",
+            "text": "Keep earlier experiments isolated and enforce all remaining live holds in regression tests."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-54.md",
+          "tools/admission.mjs",
+          "tools/prerequisites.mjs",
+          "tools/admissions/TR-9.json",
+          "test/prerequisites.mjs",
+          "test/admission.test.mjs",
+          "test/ledger-admission.test.mjs",
+          "test/turn-admission.test.mjs",
+          "test/mobile-admission.test.mjs",
+          "test/foundation.test.mjs"
+        ],
+        "size": {
+          "files": 10,
+          "lines": 420
+        }
+      },
+      "refinement": {
+        "pending": false,
+        "spec": "docs/specs/TR-54.md",
+        "tests": [
+          "test/prerequisites.mjs",
+          "test/foundation.test.mjs"
+        ],
+        "baseline": "7313e9aaf5a61e68c87d8e9b58f10e7a73f17cc0",
+        "missing": []
       }
     }
   ],

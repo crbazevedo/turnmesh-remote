@@ -1,3 +1,4 @@
+import { beforeJourney } from './prerequisites.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
@@ -14,6 +15,7 @@ const doc = () => JSON.parse(read('roadmap.json'))
 
 function reviewing(id) {
   const d = doc(), s = story(d)
+  beforeJourney(d)
   const mobile = d.stories.find(x => x.id === 'TR-8')
   mobile.status = 'backlog'
   mobile.refinement.missing = ['Separate offline supervision admission and conflict check for TR-8. Earlier grants do not apply.']

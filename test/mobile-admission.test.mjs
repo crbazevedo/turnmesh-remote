@@ -1,3 +1,4 @@
+import { beforeJourney } from './prerequisites.mjs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { execFileSync } from 'node:child_process'
@@ -15,6 +16,7 @@ const mobile = d => d.stories.find(s => s.id === 'TR-8')
 const gap = 'Separate offline supervision admission and conflict check for TR-8. Earlier grants do not apply.'
 function snapshot(status) {
   const d = JSON.parse(read('roadmap.json'))
+  beforeJourney(d)
   const s = mobile(d)
   d.stories.find(x => x.id === 'TR-47').status = 'concluida'
   d.stories.find(x => x.id === 'TR-50').status = 'concluida'

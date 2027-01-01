@@ -1,3 +1,4 @@
+import { beforeJourney } from './prerequisites.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -16,6 +17,7 @@ const fixture = p => delivery.includes(p) ? Buffer.from('fixture') : read(p)
 
 function reviewing() {
   const d = doc(), s = turn(d)
+  beforeJourney(d)
   const mobile = d.stories.find(x => x.id === 'TR-8')
   mobile.status = 'backlog'
   mobile.refinement.missing = ['Separate offline supervision admission and conflict check for TR-8. Earlier grants do not apply.']
