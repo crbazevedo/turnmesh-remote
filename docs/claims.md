@@ -14,7 +14,7 @@ Evidence follows the [Core claims discipline](https://github.com/crbazevedo/turn
 | Human-carried proposal | Offline model | [Manual conversation adapter](../src/adapters/manual-conversation.mjs) and [test](../test/remote-adapter.test.mjs) use supplied evidence. |
 | Federated execution | Proposal | [Architecture](architecture.md). Enrollment and shared writes remain disabled. |
 | Provider services | Proposal | [Capabilities](provider-capabilities.md). A manual exchange establishes no API access or subscription rights. |
-| Mobile supervision | Proposal | TR-8 covers a future interface. There is no remote endpoint or app. |
+| Mobile supervision | Proposal | Live supervision and approvals remain proposed. The [static exercise](../panel/index.html) shows one synthetic receipt. See the [TR-8 limits](specs/TR-8.md) and [view tests](../test/mobile-view.test.mjs). There is no remote endpoint or app. |
 | Core independence and optional adoption | Design requirement | [Vision](vision.md). Deployment remains untested. |
 | Production recovery, costs and routing benefits | Unknown | TR-9 still needs measurements. |
 

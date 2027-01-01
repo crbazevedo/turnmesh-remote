@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TR-3 · Approval blocked · TurnMesh Remote example</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f9f8f2;
+      --ink: #143639;
+      --muted: #476361;
+      --teal: #106452;
+      --line: #aec5bb;
+      --amber: #854315;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      width: min(90%, 740px);
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.5 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    h1, h2, .brand { font-family: Georgia, serif; font-weight: normal; line-height: 1.15; }
+    h1, h2, p, dl, dd { margin: 0; }
+    h1 { font-size: clamp(2rem, 6vw, 2.75rem); letter-spacing: -.035em; }
+    h2 { font-size: 1.45rem; }
+    header, .line, .brand, .meta, .status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .4rem .8rem;
+    }
+    header, .line { justify-content: space-between; }
+    header { padding: 1.1rem 0; border-bottom: 2px solid var(--teal); }
+    .brand { gap: .45rem; font-size: 1.3rem; letter-spacing: -.03em; }
+    .brand span { color: var(--teal); }
+    .mark { display: inline-block; width: 1.6rem; height: 1.25rem; position: relative; }
+    .mark::before, .mark::after {
+      content: "";
+      position: absolute;
+      width: .82rem;
+      height: .82rem;
+      border: .12rem solid var(--teal);
+      border-radius: 50% 50% 50% 0;
+    }
+    .mark::before { left: 0; bottom: 0; }
+    .mark::after { top: 0; right: 0; transform: rotate(180deg); }
+    .mode, .status, .eyebrow { font-size: .8rem; font-weight: 650; }
+    .mode, .ok { color: var(--teal); }
+    .meta, .time, footer, .caption { font-size: .875rem; color: var(--muted); }
+    .time span { display: inline-block; }
+    .project { padding: 1.25rem 0; }
+    .project .meta { margin-bottom: .5rem; }
+    .status { gap: .45rem; color: var(--amber); }
+    .clock { position: relative; width: 1em; height: 1em; border: 1.5px solid; border-radius: 50%; }
+    .clock::before {
+      content: "";
+      position: absolute;
+      left: 43%;
+      top: 18%;
+      width: 23%;
+      height: 32%;
+      border: solid;
+      border-width: 0 0 1.5px 1.5px;
+    }
+    .decision {
+      padding: clamp(1rem, 4vw, 1.65rem);
+      background: #f8edda;
+      border-left: .25rem solid #ab6028;
+    }
+    .eyebrow { letter-spacing: .09em; text-transform: uppercase; color: var(--amber); margin-bottom: .55rem; }
+    .decision p:last-child { margin-top: .75rem; max-width: 57ch; }
+    .columns { display: grid; gap: 1.5rem; margin: 1.6rem 0; }
+    section { min-width: 0; }
+    .caption { margin-top: .4rem; }
+    dl { margin-top: .8rem; }
+    dl > div, .node { border-top: 1px solid var(--line); }
+    dl > div { padding: .7rem 0; }
+    dt, summary { font-weight: 650; }
+    dd { color: var(--muted); }
+    .line dd { font-size: .92rem; }
+    details { border-block: 1px solid var(--line); }
+    summary {
+      color: var(--teal);
+      cursor: pointer;
+      padding: .8rem .15rem;
+      min-height: 48px;
+    }
+    summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+    summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+    details dl { margin: 0; font-size: .9rem; }
+    code { font: .9rem/1.5 ui-monospace, monospace; }
+    .node { padding: 1rem 0; }
+    .node h2 { margin-bottom: .55rem; }
+    .node .meta { gap: .25rem 1.25rem; color: var(--ink); font-weight: 550; }
+    footer { padding: 1rem 0 2rem; border-top: 1px solid var(--line); }
+    @media (min-width: 43rem) {
+      .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem; }
+    }
+    @media (forced-colors: active) {
+      summary:focus-visible { outline-color: Highlight; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><i class="mark" aria-hidden="true"></i>TurnMesh <span>Remote</span></div>
+    <p class="mode">Synthetic example · Read only</p>
+  </header>
+  <main>
+    <div class="project">
+      <div class="line meta">
+        <strong>crbazevedo/turnmesh-remote</strong>
+        <span class="status"><i class="clock" aria-hidden="true"></i>Stale · 20 min old</span>
+      </div>
+      <p class="time"><time datetime="2026-05-14">14 May 2026</time> · Freshness limit of 10 min</p>
+      <p class="time"><span>Captured <time datetime="2026-05-14T14:00:00Z">14:00 UTC</time></span> ·
+        <span>Viewed <time datetime="2026-05-14T14:20:00Z">14:20 UTC</time></span></p>
+    </div>
+    <section class="decision" aria-labelledby="decision">
+      <p class="eyebrow">Task TR-3 · Attempt 1</p>
+      <h1 id="decision">Approval blocked</h1>
+      <p>The coordinator must <strong>record the review outcome</strong> and
+        rerun the land gate. The project owner then decides whether to merge.</p>
+    </section>
+    <div class="columns">
+      <section aria-labelledby="ready">
+        <h2 id="ready">Ready for inspection</h2>
+        <p class="caption">All three records name the same commit.</p>
+        <dl>
+          <div class="line"><dt>Draft PR #101</dt><dd><code>dddddddd</code></dd></div>
+          <div class="line"><dt>Review #202</dt><dd>Comment · 0 open findings</dd></div>
+          <div class="line"><dt>CI #303</dt><dd><strong class="ok">Passed</strong></dd></div>
+        </dl>
+        <details>
+          <summary>Inspect the turn receipt</summary>
+          <dl>
+            <div><dt>Candidate commit</dt><dd><code>dddddddddddddddddddddddddddddddddddddddd</code></dd></div>
+            <div><dt>Base commit</dt><dd><code>cccccccccccccccccccccccccccccccccccccccc</code></dd></div>
+            <div><dt>Intent</dt><dd>fixture-01</dd></div>
+            <div><dt>Author</dt><dd>author-A</dd></div>
+            <div><dt>Reviewer</dt><dd>reviewer-B · COMMENTED</dd></div>
+            <div><dt>Merge permission</dt><dd>None</dd></div>
+            <div><dt>Live permission</dt><dd>None</dd></div>
+          </dl>
+        </details>
+      </section>
+      <section aria-labelledby="pending">
+        <h2 id="pending">Pending checks</h2>
+        <p class="caption">Only the owner can authorize a merge.</p>
+        <dl>
+          <div class="line"><dt>Review outcome</dt><dd>Missing</dd></div>
+          <div class="line"><dt>Land gate</dt><dd>Blocked</dd></div>
+          <div class="line"><dt>Local reconciliation</dt><dd>Pending</dd></div>
+        </dl>
+      </section>
+    </div>
+    <section class="node" aria-labelledby="node">
+      <h2 id="node">Local node</h2>
+      <p class="meta"><span>Connection unknown</span><span>Stop status unknown</span><span>Quota unknown</span></p>
+      <p class="caption">There is no recent signal from the computer. Work may still be running.</p>
+    </section>
+  </main>
+  <footer>Offline exercise from <code>examples/turn-receipt.json</code>. The times and node conditions are invented. This page cannot contact a project or approve work.</footer>
+</body>
+</html>

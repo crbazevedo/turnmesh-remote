@@ -2,7 +2,13 @@
 
 Your laptop goes offline while a reviewer returns a result on GitHub. Can the next session accept the change? In a manual turn, the **project owner** decides after checking the contract, review and gates. A receipt lets a new session check the evidence. It grants no permission to merge.
 
-TurnMesh Remote is an optional extension of [TurnMesh Core](https://github.com/crbazevedo/turnmesh). This repository has a manual exercise and four offline models. It has no deployed gateway, provider connection or mobile app. Core works on its own.
+TurnMesh Remote is an optional extension of [TurnMesh Core](https://github.com/crbazevedo/turnmesh). This repository has a manual exercise, a static browser example and four offline models. It has no deployed gateway, provider connection or mobile app. Core works on its own.
+
+## Inspect a draft on a phone
+
+Why is approval blocked when the tests passed? Open [panel/index.html](panel/index.html) from a local copy in a browser. The page works by itself, without a server or account. Expand **Inspect the turn receipt** to compare the candidate with the review and test evidence. The coordinator still needs to record the outcome. Only the project owner decides whether to merge.
+
+This [read-only example](docs/specs/TR-8.md) uses a synthetic receipt and a fixed clock. It never connects to the local node or requests approval. The example shows how stale and missing observations differ.
 
 ## Check a receipt with Remote alone
 
