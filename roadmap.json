@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T11:40:23.207Z",
+  "updatedAt": "2027-01-01T11:49:49.117Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1964,7 +1964,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Define the acceptance boundary and recovery responsibilities",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P1",
       "effort": "M",
       "kind": "docs",
@@ -2013,7 +2013,37 @@
           "docs/specs/TR-11.md",
           "test/authority-docs.test.mjs"
         ],
-        "limitations": "Offline checks only. No operational admission, provider, lease or deployment."
+        "limitations": "Offline checks only. No operational admission, provider, lease or deployment.",
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T11:48:52Z",
+          "reviewer": "remote_authority (Codex/OpenAI)",
+          "independent": false,
+          "commit": "f879794a7148a28113455c68d06f73573544b1cc",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-11"
+        },
+        "validation": "RED 0/3. C1-C3 passed. Local foundation, authority and hygiene 59/59, independent session 17/17 with outage and restore probes. Initial CI verify 53/53. TR-7 adapter pending outside the foundation suite. TR-41 owns its admission.",
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53133407835",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/42#pullrequestreview-6583120725"
+        ],
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "leaseChanged": false,
+          "integrationBase": "8ac7ae5de758b3f7f9f9f0690f6d3b2dcc23e8a3",
+          "confirmedHead": "f879794a7148a28113455c68d06f73573544b1cc",
+          "authorization": "Owner confirmed no live coordinator for this round. Concurrent Remote work declared. Serialize shared projections and preserve other grants. Recheck refs and conflicts before squash. Reconcile local tasks, effects and reservations before operational use."
+        }
       }
     }
   ],
