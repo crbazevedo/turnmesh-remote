@@ -1,3 +1,4 @@
+import { beforeJourney } from './prerequisites.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
@@ -339,6 +340,7 @@ const adapterStory = d => d.stories.find(s => s.id === 'TR-7')
 const adapterApi = () => import('../tools/gateway-admission.mjs')
 const sample = p => p === adapter ? Buffer.from('throw Error("never import a proposal")') : read(p)
 function beforeMobile(d) {
+  beforeJourney(d)
   const mobile = d.stories.find(x => x.id === 'TR-8')
   mobile.status = 'backlog'
   mobile.refinement.missing = ['Separate offline supervision admission and conflict check for TR-8. Earlier grants do not apply.']

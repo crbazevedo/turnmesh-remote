@@ -46,7 +46,7 @@ test('C2 all deliveries require immutable issue-specific evidence, even in backl
   const { checkPrerequisites } = await checks()
   const doc = roadmap()
   const done = edges(doc).filter(e => e.status === 'delivered')
-  assert.equal(done.length, 34)
+  assert.equal(done.length, 35)
   for (const e of done) {
     const original = e.evidence
     delete e.evidence
@@ -106,6 +106,10 @@ test('C3 cumulative stages preserve mock work, require the benchmark and never a
   assert.deepEqual(missing(5, 'live'), [208])
   assert.deepEqual(missing(8, 'implementation'), [])
   assert.deepEqual(missing(9, 'design'), [])
+  assert.deepEqual(missing(9, 'implementation'), [])
+  assert.deepEqual(missing(9, 'live'), [192,208,209,210,211])
+  edge(d, 9, 193).status = 'pending'
+  delete edge(d, 9, 193).evidence
   assert.deepEqual(missing(9, 'implementation'), [193])
   assert.deepEqual(missing(9, 'live'), [192,193,208,209,210,211])
   edge(d, 4, 190).status = 'pending'
@@ -152,4 +156,109 @@ test('TR-50 C1 keep the actual dependency even when staging historical tests', a
     for (const n of [6, 7, 9]) story(d, n).status = 'backlog'
     assert.throws(() => checkPrerequisites(d), /TR-8 incomplete predecessor/)
   }
+})
+
+// Historical fixtures must rewind the dependent story with its predecessors.
+export function beforeJourney(d) {
+  const s = story(d, 9)
+  s.status = 'backlog'
+  s.refinement.missing = ['Separate delivery-only Core #193 observation and isolated hybrid admission for TR-9.']
+  delete s.execution
+  delete s.admission
+}
+
+const read = p => readFileSync(new URL('../' + p, import.meta.url))
+const hybrid = 'test/fixtures/hybrid.mjs'
+const report = 'docs/research/hybrid-validation.md'
+const stub = p => [hybrid, report].includes(p) ? Buffer.from('fixture') : read(p)
+function reviewing() {
+  const d = roadmap(), s = story(d, 9)
+  beforeJourney(d)
+  story(d, 54).status = 'concluida'
+  s.status = 'revisao'
+  s.admission = 'TR-54.TR-9.offline.1'
+  s.refinement.missing = []
+  return d
+}
+
+test('TR-54 C1 additive observation only for the experiment', async () => {
+  const { checkOffline } = await import('../tools/admission.mjs')
+  const d = reviewing()
+  assert.equal(story(d, 9).benchmarkObservation.commit, '2b513bd970ea239a20a8ee632b783f6bd56f5918')
+  assert.equal(edge(d, 8, 193).status, 'pending')
+  for (const change of [
+    x => x.benchmarkObservation.commit = d.coreReference.commit,
+    x => x.benchmarkObservation.roadmapBlob = d.coreObservation.roadmapBlob,
+    x => x.externalPrerequisites.find(e => e.issue === 193).evidence = edge(d, 3, 185).evidence
+  ]) {
+    const copy = structuredClone(d)
+    change(story(copy, 9))
+    assert.throws(() => checkOffline(copy, stub))
+  }
+})
+
+test('TR-54 C2 and C3 protect the reviewed inputs and actual predecessors', async () => {
+  const { checkOffline, protectedPaths } = await import('../tools/admission.mjs')
+  const d = reviewing()
+  assert.deepEqual(checkOffline(d, stub), { liveAuthorized: false })
+  for (const change of [
+    v => story(v, 54).status = 'revisao', v => story(v, 8).status = 'revisao',
+    v => story(v, 9).contract.writeScope.pop(), v => story(v, 9).assignment = {},
+    v => story(v, 9).admission = story(v, 8).admission, v => story(v, 9).execution = {},
+    v => story(v, 9).refinement.testFirst = '0'.repeat(40)
+  ]) {
+    const copy = structuredClone(d)
+    change(copy)
+    assert.throws(() => checkOffline(copy, stub))
+  }
+  for (const path of [...protectedPaths, hybrid, report, 'examples/turn-receipt.json'])
+    assert.throws(() => checkOffline(d, p => p === path ? Buffer.alloc(0) : stub(p)), path)
+})
+
+test('TR-54 C2 bind one reviewed delivery and one outcome from immutable objects', async t => {
+  const { checkHybridTransition: check } = await import('../tools/admission.mjs')
+  assert.equal(typeof check, 'function')
+  const { execFileSync } = await import('node:child_process')
+  const { mkdtempSync, writeFileSync, mkdirSync, rmSync } = await import('node:fs')
+  const { tmpdir } = await import('node:os')
+  const { join, dirname } = await import('node:path')
+  const repo = mkdtempSync(join(tmpdir(), 'hybrid-'))
+  t.after(() => rmSync(repo, { recursive: true, force: true }))
+  const git = (...args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8' }).trim()
+  const put = (p, v) => {
+    mkdirSync(dirname(join(repo, p)), { recursive: true })
+    writeFileSync(join(repo, p), v)
+  }
+  git('init', '-q')
+  const paths = execFileSync('git', ['ls-files', '-z'], { cwd: new URL('../', import.meta.url), encoding: 'utf8' })
+  for (const p of paths.split('\0').filter(Boolean)) if (![report, hybrid].includes(p)) put(p, read(p))
+  function commit(d, parent) {
+    put('roadmap.json', JSON.stringify(d, null, 2) + '\n')
+    git('add', '-A')
+    return git('-c', 'user.name=fixture', '-c', 'user.email=fixture.invalid',
+      'commit-tree', git('write-tree'), '-m', 'fixture', ...(parent ? ['-p', parent] : []))
+  }
+  const d = reviewing(), b = structuredClone(d)
+  beforeJourney(b)
+  const base = commit(b)
+  put(hybrid, 'throw Error("never execute a proposal")')
+  const partial = commit(d, base)
+  put(report, 'fixture')
+  const reviewed = commit(d, base)
+  const finish = parent => {
+    const f = structuredClone(d), s = story(f, 9)
+    s.status = 'concluida'
+    s.execution = { scope: 'offline-comparison', outcome: { schema: 'outcome.v1', taskId: s.id,
+      commit: parent, corrected: { testsPassed: true, openFindings: 0 } } }
+    return commit(f, parent)
+  }
+  const head = finish(reviewed)
+  assert.deepEqual(check(repo, base, head, reviewed), { liveAuthorized: false })
+  assert.throws(() => check(repo, base, head, 'HEAD'))
+  assert.throws(() => check(repo, base, head, base))
+  assert.throws(() => check(repo, base, finish(partial), partial))
+  put('other', 'extra')
+  const extra = commit(d, base)
+  assert.throws(() => check(repo, base, finish(extra), extra))
+  assert.throws(() => check(repo, base, finish(reviewed), reviewed))
 })

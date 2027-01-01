@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
-import { admissionKey, checkPrerequisites } from './prerequisites.mjs'
+import { admissionKey, benchmark, checkPrerequisites } from './prerequisites.mjs'
 
 import { bridgeKeys } from './bridge-admission.mjs'
 import { gatewayKeys } from './gateway-admission.mjs'
@@ -26,7 +26,9 @@ const offline = Object.freeze({ liveAuthorized: false })
 const inventory = 'tools/foundation-policy.json'
 const priorMobile = 'tools/admissions/TR-8.json'
 const mobileGrant = 'tools/admissions/TR-8.v2.json'
+const hybridGrant = 'tools/admissions/TR-9.json'
 export const protectedPaths = Object.freeze([
+  hybridGrant, 'docs/specs/TR-54.md', 'docs/specs/TR-9.md', 'test/hybrid-journey.test.mjs',
   mobileGrant, priorMobile, 'docs/specs/TR-50.md',
   'docs/specs/TR-8.md', 'test/mobile-view.test.mjs',
   'docs/specs/TR-47.md', 'test/mobile-admission.test.mjs',
@@ -80,7 +82,7 @@ function receipt(s, read) {
   assert.equal(hash(read(priorMobile)), '09ebee07740ca31cbb710e97909753c8f6545af44bc3d46a284ab93bade297b4')
   const current = trusted(mobileGrant)
   assert.deepEqual(read(mobileGrant), current, 'mobile grant changed')
-  assert.equal(JSON.parse(current).policy, mobilePolicy(read), 'control drift')
+  assert.equal(hash(current), '2b831bbb514d497c577f60131869fedf4ad6a4ea357ec4d5e64bf33f8fd8c5d2')
   assert.deepEqual(r, {
     schema: 'remote-admission.v1', id: 'TR-18.TR-2.offline.1', repository, revision,
     story: 'TR-2', use: 'offline-investigation', observation,
@@ -154,7 +156,8 @@ export function adapterKeys(d, read) {
 }
 
 // TR-50. Exclude the record that contains the digest. Compare it separately.
-const mobilePolicy = read => digest(protectedPaths.filter(p => p !== mobileGrant).map(p => [p, hash(read(p))]))
+// The archived grant still binds the historical policy. TR-54 binds the current bytes.
+const mobilePolicy = () => JSON.parse(trusted(mobileGrant)).policy
 const mobileRevision = '9328e462b504d44031a125103c12a06f2de0ba6d'
 const mobileGap = 'Separate offline supervision admission and conflict check for TR-8. Earlier grants do not apply.'
 
@@ -221,7 +224,7 @@ export function checkOffline(d, read) {
   assert.equal(s.admission, r.id)
   assert.equal(s.assignment, undefined)
   checkPrerequisites(d, new Set([r.key, ...turnKeys(d, read), ...ledgerKeys(d, read), ...gatewayKeys(d, read),
-    ...bridgeKeys(d, read), ...adapterKeys(d, read), ...mobileKeys(d, read)]))
+    ...bridgeKeys(d, read), ...adapterKeys(d, read), ...mobileKeys(d, read), ...hybridKeys(d, read)]))
   assert.ok(read(report).toString().trim(), 'empty delivery')
   if (s.status === 'revisao') assert.equal(s.execution, undefined)
   else {
@@ -274,6 +277,107 @@ export function checkTransition(repo, base, head, reviewed) {
   const rest = ({ updatedAt, stories, ...fields }) => ({ ...fields, stories: stories.filter(x => x.id !== 'TR-2') })
   assert.deepEqual(rest(before.d), rest(proposal.d))
   assert.deepEqual(rest(before.d), rest(final.d))
+  return offline
+}
+
+// TR-54. Bind the sole additional observation and the paired, offline experiment.
+const journeyRevision = '7313e9aaf5a61e68c87d8e9b58f10e7a73f17cc0'
+const exercise = ['test/fixtures/hybrid.mjs', 'docs/research/hybrid-validation.md']
+const sources = ['examples/turn-receipt.json', 'src/turn-ledger.mjs', 'src/gateway-policy.mjs',
+  'src/local-bridge.mjs', 'src/adapters/manual-conversation.mjs']
+const byId = (doc, id) => doc.stories.find(s => s.id === id)
+const journey = d => byId(d, 'TR-9')
+const models = read => digest(sources.map(p => [p, hash(read(p))]))
+
+export function hybridManifest(s, read) {
+  const spec = 'docs/specs/TR-9.md', test = 'test/hybrid-journey.test.mjs'
+  return {
+    schema: 'contract.v1', repository, story: 'TR-9', revision: journeyRevision,
+    policy: digest(protectedPaths.filter(p => p !== hybridGrant).map(p => [p, hash(read(p))])),
+    ...s.contract, spec: { path: spec, bytes: read(spec) },
+    tests: [{ id: 'journey', path: test, bytes: read(test) }]
+  }
+}
+
+function hybridKeys(d, read) {
+  const s = journey(d), { status, admission, execution } = s
+  const bytes = trusted(hybridGrant), r = JSON.parse(bytes), m = hybridManifest(s, read)
+  assert.deepEqual(read(hybridGrant), bytes, 'comparison grant changed')
+  assert.deepEqual(s.refinement.missing, status === 'backlog' ? ['Separate delivery-only Core #193 observation and isolated hybrid admission for TR-9.'] : [])
+  assert.equal(s.assignment, undefined)
+  assert.deepEqual(r, {
+    schema: 'remote-admission.v1', id: 'TR-54.TR-9.offline.1', repository,
+    revision: journeyRevision, story: 'TR-9', use: 'offline-comparison', observation: benchmark,
+    inputs: digest(approved(s)), key: admissionKey(approved(s), benchmark.commit),
+    policy: m.policy, spec: hash(m.spec.bytes), test: hash(m.tests[0].bytes),
+    sources: models(trusted), coreContract: r.coreContract
+  }, 'comparison admission drift')
+  assert.match(r.coreContract, /^[0-9a-f]{64}$/)
+  if (status === 'backlog') {
+    assert.equal(admission, undefined)
+    if (execution) assert.equal(execution.scope, 'refinement-only')
+    return []
+  }
+  assert.equal(byId(d, 'TR-54')?.status, 'concluida')
+  assert.ok(['revisao', 'concluida'].includes(status))
+  assert.equal(admission, r.id)
+  assert.equal(models(read), r.sources)
+  for (const p of exercise) assert.ok(read(p).toString().trim(), 'empty delivery ' + p)
+  if (status === 'revisao') assert.equal(execution, undefined)
+  else {
+    assert.equal(execution.scope, r.use)
+    const o = execution.outcome
+    assert.equal(o.schema, 'outcome.v1')
+    assert.equal(o.taskId, s.id)
+    assert.match(o.commit, /^(?!0{40}$)[a-f0-9]{40}$/)
+    assert.equal(o.corrected.testsPassed, true)
+    assert.equal(o.corrected.openFindings, 0)
+  }
+  return [r.key]
+}
+
+// Run only from the approved admission checkout. Never execute delivery code.
+export function checkHybridTransition(repo, base, head, reviewed) {
+  const git = (...args) => execFileSync('git', ['--no-replace-objects', '-C', repo, ...args])
+  const text = (...args) => git(...args).toString().trim()
+  for (const sha of [base, reviewed, head]) {
+    assert.match(sha, /^[a-f0-9]{40}$/)
+    assert.equal(text('cat-file', '-t', sha), 'commit')
+  }
+  const books = ['roadmap.json', 'BACKLOG.md']
+  for (const [a, b] of [[base, reviewed], [reviewed, head]]) {
+    assert.equal(text('show', '-s', '--format=%P', b), a)
+    const paths = git('diff-tree', '--no-renames', '--name-only', '-z', '-r', a, b)
+    const allowed = a === base ? [...books, ...exercise] : books
+    for (const p of paths.toString().split('\0').filter(Boolean)) assert.ok(allowed.includes(p), p)
+  }
+  for (const p of exercise) assert.equal(text('ls-tree', base, '--', p), '')
+  function snapshot(sha, status) {
+    const entries = new Map()
+    for (const row of git('ls-tree', '-rz', sha).toString().split('\0')) {
+      const m = /^100644 blob ([a-f0-9]{40})\t(.+)$/.exec(row)
+      if (m) entries.set(m[2], m[1])
+    }
+    const cache = new Map()
+    const read = p => {
+      assert.ok(entries.has(p), 'missing regular file ' + p)
+      if (!cache.has(p)) cache.set(p, git('cat-file', 'blob', entries.get(p)))
+      return cache.get(p)
+    }
+    for (const p of [...protectedPaths, ...sources]) assert.deepEqual(read(p), trusted(p), p)
+    const raw = read('roadmap.json'), d = JSON.parse(raw)
+    assert.deepEqual(raw, Buffer.from(JSON.stringify(d, null, 2) + '\n'))
+    assert.equal(byId(d, 'TR-54').status, 'concluida')
+    assert.equal(journey(d).status, status)
+    checkOffline(d, read)
+    return d
+  }
+  const b = snapshot(base, 'backlog'), r = snapshot(reviewed, 'revisao'), f = snapshot(head, 'concluida')
+  const others = ({ updatedAt, stories, ...d }) => ({ ...d, stories: stories.map(s => s.id === 'TR-9' ? null : s) })
+  assert.deepEqual(others(b), others(r))
+  assert.deepEqual(others(b), others(f))
+  assert.equal(journey(f).execution.outcome.commit, reviewed)
+  assert.notEqual(journey(b).execution?.outcome?.commit, reviewed)
   return offline
 }
 

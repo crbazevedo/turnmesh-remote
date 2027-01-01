@@ -1,3 +1,4 @@
+import './hybrid-journey.test.mjs'
 import './mobile-admission.test.mjs'
 import './mobile-view.test.mjs'
 import './documentation.test.mjs'

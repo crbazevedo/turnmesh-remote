@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T14:27:12.697Z",
+  "updatedAt": "2027-01-01T14:41:10.541Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1281,7 +1281,8 @@
           "issue": 193,
           "url": "https://github.com/crbazevedo/turnmesh/issues/193",
           "relationship": "implementation",
-          "status": "pending"
+          "status": "delivered",
+          "evidence": "https://github.com/crbazevedo/turnmesh/commit/2b513bd970ea239a20a8ee632b783f6bd56f5918"
         },
         {
           "repository": "crbazevedo/turnmesh",
@@ -1391,6 +1392,11 @@
           "authorization": "The owner confirmed no live coordinator and no competing Remote work for this round and authorized the Core benchmark, Remote validation, independent reviews and squash on green CI and gates. Live state, reservations and lease remain untouched. Local operational reconciliation is pending.",
           "leaseChanged": false
         }
+      },
+      "benchmarkObservation": {
+        "commit": "2b513bd970ea239a20a8ee632b783f6bd56f5918",
+        "roadmapBlob": "bc38ff4a845bffbe42fd6d5c54b8e38770007451",
+        "scope": "TMR-193-delivery-only"
       }
     },
     {
@@ -2530,6 +2536,116 @@
           "integrationBase": "9e7bc78d53ccf0e7c0d157ea0a0a1d04b0642014",
           "confirmedHead": "cc9cefbcc90da0985aa097551e9b60cf7933c4d9",
           "authorization": "The owner confirmed no live coordinator or competing Remote work and authorized the full TR-8 round with local operational reconciliation pending, separate reviews and squash after green CI and gates. No live access or lease changes.",
+          "leaseChanged": false
+        }
+      }
+    },
+    {
+      "id": "TR-54",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Bind the comparison to its verified Core benchmark",
+      "kind": "code",
+      "priority": "P0",
+      "effort": "M",
+      "status": "concluida",
+      "dependsOn": [
+        "TR-8",
+        "TR-50"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/54",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Verify the additional Core #193 observation for TR-9 while preserving historical evidence."
+          },
+          {
+            "id": "C2",
+            "text": "Protect the comparison contract, receipt, source and trusted delivery transition with a separate grant."
+          },
+          {
+            "id": "C3",
+            "text": "Keep earlier experiments isolated and enforce all remaining live holds in regression tests."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-54.md",
+          "tools/admission.mjs",
+          "tools/prerequisites.mjs",
+          "tools/admissions/TR-9.json",
+          "test/prerequisites.mjs",
+          "test/admission.test.mjs",
+          "test/ledger-admission.test.mjs",
+          "test/turn-admission.test.mjs",
+          "test/mobile-admission.test.mjs",
+          "test/foundation.test.mjs"
+        ],
+        "size": {
+          "files": 10,
+          "lines": 420
+        }
+      },
+      "refinement": {
+        "pending": false,
+        "spec": "docs/specs/TR-54.md",
+        "tests": [
+          "test/prerequisites.mjs",
+          "test/foundation.test.mjs"
+        ],
+        "baseline": "7313e9aaf5a61e68c87d8e9b58f10e7a73f17cc0",
+        "missing": [],
+        "testFirst": "6c60cae24c57737c998d742acf48d81d69704d89"
+      },
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T14:41:10.106Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions cli_retest and control_retest",
+          "independent": false,
+          "commit": "ae319666b9033f2239a314d616775cf499e791f5",
+          "raw": {
+            "testsPassed": false,
+            "confirmedFindings": 1
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": true
+          },
+          "taskId": "TR-54"
+        },
+        "scope": "offline-admission",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/56",
+        "contextArtifacts": [
+          "docs/specs/TR-54.md",
+          "tools/admission.mjs",
+          "tools/prerequisites.mjs",
+          "tools/admissions/TR-9.json",
+          "test/prerequisites.mjs",
+          "test/admission.test.mjs",
+          "test/ledger-admission.test.mjs",
+          "test/turn-admission.test.mjs",
+          "test/mobile-admission.test.mjs",
+          "test/foundation.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/56#pullrequestreview-6584000359",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/56#pullrequestreview-6584000436",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53152898529",
+          "https://github.com/crbazevedo/turnmesh/pull/319#issuecomment-8283091034",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/53#issuecomment-8283279806",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/56#pullrequestreview-6583983348",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/56#pullrequestreview-6583983435",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53152344569"
+        ],
+        "limitations": "F1 found by both initial reviews in the historical CLI was reproduced, fixed and re-reviewed. Delivery-only observation for #9. Prior eight grants, historical pin, runtime and CI unchanged. 89/89 local and CI, 43 protected paths. An isolated resolver rejected 13 changed inputs. No product measurement or live permission.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "7313e9aaf5a61e68c87d8e9b58f10e7a73f17cc0",
+          "confirmedHead": "ae319666b9033f2239a314d616775cf499e791f5",
+          "authorization": "The owner confirmed no live coordinator and no competing Remote work for this round and authorized the Core benchmark, Remote validation, independent reviews and squash on green CI and gates. Live state, reservations and lease remain untouched. Local operational reconciliation is pending.",
           "leaseChanged": false
         }
       }
