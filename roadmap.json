@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T13:29:49.143Z",
+  "updatedAt": "2027-01-01T13:35:12.167Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -2292,7 +2292,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Bind the read-only supervision example to the approved TR-8 contract",
-      "status": "revisao",
+      "status": "concluida",
       "priority": "P0",
       "effort": "M",
       "kind": "sdlc",
@@ -2343,6 +2343,48 @@
         "baseline": "9328e462b504d44031a125103c12a06f2de0ba6d",
         "testFirst": "4074a6ea7b7ab96ed067bb9149f014777b513bb9",
         "missing": []
+      },
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T13:35:11.771Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions policy47 and history47",
+          "independent": false,
+          "commit": "e2b67062800882aed073dcf8c91b8acf39d9c922",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-47"
+        },
+        "scope": "offline-admission",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/48",
+        "contextArtifacts": [
+          "docs/specs/TR-47.md",
+          "test/mobile-admission.test.mjs",
+          "tools/admissions/TR-8.json",
+          "docs/specs/TR-8.md",
+          "test/mobile-view.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/48#pullrequestreview-6583624724",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/48#pullrequestreview-6583625118",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53145465340"
+        ],
+        "limitations": "Admission only. The TR-8 page is still absent. RED 0/3, then GREEN 3/3 and 79/79 foundation cases. The isolated Core #205 comparison uses a test resolver. No live authorization or production service.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "9328e462b504d44031a125103c12a06f2de0ba6d",
+          "confirmedHead": "e2b67062800882aed073dcf8c91b8acf39d9c922",
+          "authorization": "The owner confirmed no live coordinator or competing Remote work and authorized the full TR-8 round with local operational reconciliation pending, separate reviews and squash after green CI and gates. No live access or lease changes.",
+          "leaseChanged": false
+        }
       }
     }
   ],
