@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { exercise, packet, notice, proof } from '../examples/hybrid-handoff.mjs'
 import { trial, score } from '../examples/compare-handoffs.mjs'
+import { sample } from '../examples/team-directory.mjs'
 
 const routes = ['manual', 'mail', 'chat', 'connector']
 const wire = route => ['mail', 'chat'].includes(route) ? notice : packet
@@ -135,4 +136,18 @@ test('C3 Unsafe observations · detect dropped work, repeated effects and leaks'
   state.writer = null
   const t = score(state, [{ ...result('held'), account: 'gold' }], false)
   assert.ok(t.duplicates && t.lost && t.disclosures)
+})
+
+test('C2 Fresh decision · switching to a different viewer holds delivery and confirmation', () => {
+  for (const role of ['owner', 'coordinator', 'reviewer', 'evidence-publisher']) {
+    for (const origin of routes) for (const when of ['receive', 'decide']) {
+      if (when === 'decide' && wire(origin) === notice) continue
+      const s = open()
+      if (when === 'decide') assert.deepEqual(s.receive(origin, packet), result('prompt'))
+      s.host.team = sample(role)
+      const out = when === 'receive' ? s.receive(origin, wire(origin)) : s.decide(origin)
+      assert.deepEqual(out, result('held'))
+      assert.deepEqual(s.inspect().events, [])
+    }
+  }
 })
