@@ -72,24 +72,27 @@ test('C2 all deliveries require immutable issue-specific evidence, even in backl
 
 test('C3 issue 13 regressions fail in the same check used on the real roadmap', async () => {
   const { checkPrerequisites } = await checks()
-  const first = roadmap(), s = story(first, 2)
-  // Model only TR-2 in this pre-delivery fixture.
-  story(first, 3).status = 'backlog'
-  story(first, 7).status = 'backlog'
-  delete story(first, 7).admission
-  delete story(first, 7).execution
-  story(first, 6).status = 'backlog'
-  delete story(first, 6).admission
-  delete story(first, 6).execution
-  story(first, 5).status = 'backlog'
-  delete story(first, 5).admission
-  delete story(first, 5).execution
-  story(first, 4).status = 'backlog'
-  delete story(first, 4).admission
-  delete story(first, 4).execution
-  s.status = 'pronta'
-  s.refinement.pending = false
-  assert.throws(() => checkPrerequisites(first), /admission|refinement/)
+  for (const status of ['backlog', 'revisao', 'concluida']) {
+    const first = roadmap(), s = story(first, 2)
+    story(first, 8).status = status
+    // Model only TR-2 in this pre-delivery fixture.
+    story(first, 3).status = 'backlog'
+    story(first, 7).status = 'backlog'
+    delete story(first, 7).admission
+    delete story(first, 7).execution
+    story(first, 6).status = 'backlog'
+    delete story(first, 6).admission
+    delete story(first, 6).execution
+    story(first, 5).status = 'backlog'
+    delete story(first, 5).admission
+    delete story(first, 5).execution
+    story(first, 4).status = 'backlog'
+    delete story(first, 4).admission
+    delete story(first, 4).execution
+    s.status = 'pronta'
+    s.refinement.pending = false
+    assert.throws(() => checkPrerequisites(first), /TR-2 missing admission/)
+  }
   const second = roadmap()
   for (const e of story(second, 4).externalPrerequisites) {
     e.status = 'delivered'
@@ -154,5 +157,18 @@ test('C3 trusted mock admission, refinement, dependencies and contract drift', a
     const copy = structuredClone(d)
     mutate(copy)
     assert.throws(() => checkPrerequisites(copy, receipts))
+  }
+})
+
+test('TR-50 C1 keep the actual dependency even when staging historical tests', async () => {
+  const { checkPrerequisites } = await checks()
+  for (const status of ['revisao', 'concluida']) {
+    const d = roadmap()
+    story(d, 8).status = status
+    story(d, 5).status = 'revisao'
+    assert.throws(() => checkPrerequisites(d), /TR-6 incomplete predecessor/)
+    // Isolate the mobile edge while leaving TR-5 unfinished.
+    for (const n of [6, 7, 9]) story(d, n).status = 'backlog'
+    assert.throws(() => checkPrerequisites(d), /TR-8 incomplete predecessor/)
   }
 })

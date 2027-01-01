@@ -106,3 +106,20 @@ test('TR-47 C3 enforce predecessors and preserve the offline boundary', () => {
     assert.throws(() => checkOffline(d, sample), id)
   }
 })
+
+test('TR-50 C2 require the corrected policy and preserve the prior record', () => {
+  const prior = 'tools/admissions/TR-8.json'
+  const d = snapshot('revisao')
+  const old = JSON.parse(read(prior))
+  assert.notEqual(mobile(d).admission, old.id)
+  const current = JSON.parse(read(grant))
+  for (const field of ['spec', 'test', 'receipt', 'observation', 'revision', 'inputs', 'key', 'repository', 'story', 'use'])
+    assert.equal(current[field], old[field], field)
+  for (const field of ['policy', 'coreContract']) assert.notEqual(current[field], old[field], field)
+  assert.deepEqual(checkOffline(d, sample), { liveAuthorized: false })
+  mobile(d).admission = old.id
+  assert.throws(() => checkOffline(d, sample))
+  const early = snapshot('revisao')
+  early.stories.find(s => s.id === 'TR-50').status = 'revisao'
+  assert.throws(() => checkOffline(early, sample))
+})
