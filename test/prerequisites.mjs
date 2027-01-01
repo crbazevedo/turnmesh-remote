@@ -75,6 +75,9 @@ test('C3 issue 13 regressions fail in the same check used on the real roadmap', 
   const first = roadmap(), s = story(first, 2)
   // Model only TR-2 in this pre-delivery fixture.
   story(first, 3).status = 'backlog'
+  story(first, 7).status = 'backlog'
+  delete story(first, 7).admission
+  delete story(first, 7).execution
   story(first, 6).status = 'backlog'
   delete story(first, 6).admission
   delete story(first, 6).execution
@@ -118,6 +121,9 @@ test('C3 trusted mock admission, refinement, dependencies and contract drift', a
   const d = roadmap(), s = story(d, 2)
   s.status = 'pronta'
   story(d, 3).status = 'backlog'
+  story(d, 7).status = 'backlog'
+  delete story(d, 7).admission
+  delete story(d, 7).execution
   story(d, 6).status = 'backlog'
   delete story(d, 6).admission
   delete story(d, 6).execution

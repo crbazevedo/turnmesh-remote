@@ -24,6 +24,8 @@ const digest = value => hash(JSON.stringify(value))
 const story = d => d.stories.find(s => s.id === 'TR-2')
 const offline = Object.freeze({ liveAuthorized: false })
 export const protectedPaths = Object.freeze([
+  'docs/specs/TR-7.md', 'docs/provider-capabilities.md', 'test/remote-adapter.test.mjs',
+  'tools/admissions/TR-6.json',
   'tools/bridge-admission.mjs', 'docs/specs/TR-6.md', 'test/local-bridge.test.mjs',
   'tools/admissions/TR-5.json',
   'tools/gateway-admission.mjs', 'docs/specs/TR-5.md', 'test/gateway-policy.test.mjs',
@@ -35,7 +37,7 @@ export const protectedPaths = Object.freeze([
   'test/admission.test.mjs', 'test/prerequisites.mjs', '.github/workflows/ci.yml'
 ])
 
-// Only the two explicitly resolved gaps may be cleared for this admission.
+// Callers check the allowed gaps before using this normalized input.
 function approved(s) {
   const { status, admission, execution, ...inputs } = s
   return { ...inputs, refinement: { ...s.refinement, missing: [] } }
@@ -58,7 +60,7 @@ function receipt(s, read) {
   assert.equal(hash(bytes), '35cb9807f600179293da51c06cb82e7468ffcf14ec5515407e2bff00c66904f3')
   const r = JSON.parse(bytes)
   const m = manifest(s, read)
-  assert.equal(m.policy, JSON.parse(trusted('tools/admissions/TR-6.json')).policy)
+  assert.equal(m.policy, JSON.parse(trusted('tools/admissions/TR-7.json')).policy)
   assert.deepEqual(r, {
     schema: 'remote-admission.v1', id: 'TR-18.TR-2.offline.1', repository, revision,
     story: 'TR-2', use: 'offline-investigation', observation,
@@ -70,6 +72,63 @@ function receipt(s, read) {
   // Cross-check coreContract with the separate Core experiment before landing.
   assert.match(r.coreContract, /^[a-f0-9]{64}$/)
   return r
+}
+
+// TR-41 binds the approved refinement. Only delivery may clear this gap.
+const adapterRevision = 'f1b8f2058a1f13f77941865bae90d8c44339fdc9'
+const adapterGrant = 'tools/admissions/TR-7.json'
+const adapterGap = 'Separate offline adapter admission and conflict check for TR-7. Earlier grants do not apply.'
+
+export function adapterManifest(s, read) {
+  const spec = 'docs/specs/TR-7.md', test = 'test/remote-adapter.test.mjs'
+  return {
+    schema: 'contract.v1', repository, story: 'TR-7', revision: adapterRevision,
+    policy: digest(protectedPaths.map(p => [p, hash(read(p))])),
+    ...s.contract,
+    spec: { path: spec, bytes: read(spec) },
+    tests: [{ id: 'adapter', path: test, bytes: read(test) }]
+  }
+}
+
+export function adapterKeys(d, read) {
+  const find = id => d.stories.find(s => s.id === id)
+  const s = find('TR-7'), { status, admission, execution } = s
+  const bytes = trusted(adapterGrant)
+  assert.deepEqual(read(adapterGrant), bytes, 'adapter grant changed')
+  const r = JSON.parse(bytes), m = adapterManifest(s, read)
+  assert.deepEqual(s.refinement.missing, status === 'backlog' ? [adapterGap] : [], 'adapter gap')
+  assert.deepEqual(r, {
+    schema: 'remote-admission.v1', id: 'TR-41.TR-7.offline.1', repository, revision: adapterRevision,
+    story: 'TR-7', use: 'offline-manual', observation,
+    inputs: digest(approved(s)), key: admissionKey(approved(s), observation),
+    policy: m.policy, spec: hash(m.spec.bytes), test: hash(m.tests[0].bytes),
+    coreContract: r.coreContract
+  }, 'adapter admission drift')
+  // Independently compare this field to the isolated Core #205 digest.
+  assert.match(r.coreContract, /^[a-f0-9]{64}$/)
+  if (status === 'backlog') {
+    assert.equal(admission, undefined)
+    if (execution) assert.equal(execution.scope, 'refinement-only')
+    return []
+  }
+  for (const id of ['TR-3', 'TR-5', 'TR-35', 'TR-41']) assert.equal(find(id)?.status, 'concluida')
+  assert.ok(['revisao', 'concluida'].includes(status))
+  assert.equal(admission, r.id)
+  assert.equal(hash(read('src/gateway-policy.mjs')),
+    '90e930e45a02d6c1d748a7db73a86ac8fdf1756238c2b02f179a2f4d3c7e6168', 'gateway changed')
+  assert.ok(read('src/adapters/manual-conversation.mjs').toString().trim(), 'missing adapter')
+  if (status === 'revisao') assert.equal(execution, undefined)
+  else {
+    assert.equal(execution.scope, r.use)
+    const o = execution.outcome
+    assert.equal(o.schema, 'outcome.v1')
+    assert.equal(o.taskId, s.id)
+    assert.match(o.commit, /^[a-f0-9]{40}$/)
+    assert.notEqual(o.commit, '0'.repeat(40))
+    assert.equal(o.corrected.testsPassed, true)
+    assert.equal(o.corrected.openFindings, 0)
+  }
+  return [r.key]
 }
 
 export function checkOffline(d, read) {
@@ -85,7 +144,7 @@ export function checkOffline(d, read) {
   assert.equal(s.admission, r.id)
   assert.equal(s.assignment, undefined)
   checkPrerequisites(d, new Set([r.key, ...turnKeys(d, read), ...ledgerKeys(d, read), ...gatewayKeys(d, read),
-    ...bridgeKeys(d, read)]))
+    ...bridgeKeys(d, read), ...adapterKeys(d, read)]))
   assert.ok(read(report).toString().trim(), 'empty delivery')
   if (s.status === 'revisao') assert.equal(s.execution, undefined)
   else {

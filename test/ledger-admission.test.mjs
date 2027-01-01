@@ -14,6 +14,7 @@ const story = d => d.stories.find(x => x.id === 'TR-4')
 const fixture = p => p === model ? Buffer.from('fixture') : read(p)
 function reviewing() {
   const d = JSON.parse(read('roadmap.json')), s = story(d)
+  beforeAdapter(d)
   beforeBridge(d)
   beforeGateway(d)
   d.stories.find(x => x.id === 'TR-26').status = 'concluida'
@@ -38,7 +39,7 @@ test('C1 only the approved experiment can clear the recorded gap', async () => {
     mutate(story(d))
     assert.throws(() => checkOffline(d, fixture))
   }
-  for (const path of [...protectedPaths, grant, 'tools/admissions/TR-6.json', model, 'tools/admissions/TR-2.json',
+  for (const path of [...protectedPaths, grant, adapterGrant, model, 'tools/admissions/TR-2.json',
     'tools/admissions/TR-3.json', 'docs/specs/TR-4.md', 'test/turn-ledger.test.mjs'])
     assert.throws(() => checkOffline(reviewing(), p => p === path ? Buffer.alloc(0) : fixture(p)))
   const d = reviewing(), s = story(d)
@@ -63,7 +64,7 @@ test('C2 compare Git objects from outside the candidate', async t => {
     mkdirSync(dirname(join(repo, p)), { recursive: true })
     writeFileSync(join(repo, p), bytes)
   }
-  for (const p of [...protectedPaths, grant, 'tools/admissions/TR-6.json', 'tools/admissions/TR-2.json', 'tools/admissions/TR-3.json',
+  for (const p of [...protectedPaths, grant, adapterGrant, 'tools/admissions/TR-2.json', 'tools/admissions/TR-3.json',
     'docs/specs/TR-2.md', 'docs/specs/TR-3.md', 'docs/specs/TR-4.md', 'docs/core-boundary.md',
     'test/core-boundary.test.mjs', 'test/remote-turn.test.mjs', 'test/turn-ledger.test.mjs',
     'docs/remote-turn.md', 'examples/turn-receipt.json']) put(p, read(p))
@@ -125,6 +126,7 @@ const gatewayStory = d => d.stories.find(s => s.id === 'TR-5')
 const supplied = p => p === policy ? Buffer.from('throw Error("do not import")') : read(p)
 function proposed() {
   const d = JSON.parse(read('roadmap.json')), s = gatewayStory(d)
+  beforeAdapter(d)
   beforeBridge(d)
   d.stories.find(x => x.id === 'TR-30').status = 'concluida'
   s.status = 'revisao'
@@ -172,7 +174,7 @@ test('TR-30 C2 independent Git history binds one policy and a fresh review', asy
     mkdirSync(dirname(join(repo, p)), { recursive: true })
     writeFileSync(join(repo, p), value)
   }
-  for (const p of [...protectedPaths, bridgeGrant, 'docs/specs/TR-2.md', 'docs/specs/TR-3.md',
+  for (const p of [...protectedPaths, adapterGrant, 'docs/specs/TR-2.md', 'docs/specs/TR-3.md',
     'docs/remote-turn.md', 'examples/turn-receipt.json', 'docs/core-boundary.md',
     'test/core-boundary.test.mjs', 'test/remote-turn.test.mjs', model]) put(p, read(p))
   const d = proposed(), s = gatewayStory(d), id = s.admission
@@ -235,6 +237,7 @@ function beforeBridge(d) {
 }
 function bridgeReview() {
   const d = JSON.parse(read('roadmap.json')), s = bridgeStory(d)
+  beforeAdapter(d)
   d.stories.find(x => x.id === 'TR-35').status = 'concluida'
   s.status = 'revisao'
   s.refinement.missing = []
@@ -281,7 +284,7 @@ test('TR-35 C2 immutable Git objects anchor a single bridge and fresh review', a
     mkdirSync(dirname(join(repo, p)), { recursive: true })
     writeFileSync(join(repo, p), bytes)
   }
-  for (const p of [...protectedPaths, bridgeGrant, model, policy, 'docs/specs/TR-2.md',
+  for (const p of [...protectedPaths, adapterGrant, model, policy, 'docs/specs/TR-2.md',
     'docs/specs/TR-3.md', 'docs/remote-turn.md', 'examples/turn-receipt.json',
     'docs/core-boundary.md', 'test/core-boundary.test.mjs', 'test/remote-turn.test.mjs']) put(p, read(p))
   const d = bridgeReview(), s = bridgeStory(d), id = s.admission
