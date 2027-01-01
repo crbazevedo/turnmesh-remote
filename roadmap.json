@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T14:31:38.233Z",
+  "updatedAt": "2027-01-01T14:41:10.541Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -2548,7 +2548,7 @@
       "kind": "code",
       "priority": "P0",
       "effort": "M",
-      "status": "revisao",
+      "status": "concluida",
       "dependsOn": [
         "TR-8",
         "TR-50"
@@ -2596,6 +2596,58 @@
         "baseline": "7313e9aaf5a61e68c87d8e9b58f10e7a73f17cc0",
         "missing": [],
         "testFirst": "6c60cae24c57737c998d742acf48d81d69704d89"
+      },
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T14:41:10.106Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions cli_retest and control_retest",
+          "independent": false,
+          "commit": "ae319666b9033f2239a314d616775cf499e791f5",
+          "raw": {
+            "testsPassed": false,
+            "confirmedFindings": 1
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": true
+          },
+          "taskId": "TR-54"
+        },
+        "scope": "offline-admission",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/56",
+        "contextArtifacts": [
+          "docs/specs/TR-54.md",
+          "tools/admission.mjs",
+          "tools/prerequisites.mjs",
+          "tools/admissions/TR-9.json",
+          "test/prerequisites.mjs",
+          "test/admission.test.mjs",
+          "test/ledger-admission.test.mjs",
+          "test/turn-admission.test.mjs",
+          "test/mobile-admission.test.mjs",
+          "test/foundation.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/56#pullrequestreview-6584000359",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/56#pullrequestreview-6584000436",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53152898529",
+          "https://github.com/crbazevedo/turnmesh/pull/319#issuecomment-8283091034",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/53#issuecomment-8283279806",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/56#pullrequestreview-6583983348",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/56#pullrequestreview-6583983435",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53152344569"
+        ],
+        "limitations": "F1 found by both initial reviews in the historical CLI was reproduced, fixed and re-reviewed. Delivery-only observation for #9. Prior eight grants, historical pin, runtime and CI unchanged. 89/89 local and CI, 43 protected paths. An isolated resolver rejected 13 changed inputs. No product measurement or live permission.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "7313e9aaf5a61e68c87d8e9b58f10e7a73f17cc0",
+          "confirmedHead": "ae319666b9033f2239a314d616775cf499e791f5",
+          "authorization": "The owner confirmed no live coordinator and no competing Remote work for this round and authorized the Core benchmark, Remote validation, independent reviews and squash on green CI and gates. Live state, reservations and lease remain untouched. Local operational reconciliation is pending.",
+          "leaseChanged": false
+        }
       }
     }
   ],
