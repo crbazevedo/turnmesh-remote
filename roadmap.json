@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T01:48:56.826Z",
+  "updatedAt": "2027-01-01T01:51:52.620Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -675,7 +675,46 @@
           "relationship": "live",
           "status": "pending"
         }
-      ]
+      ],
+      "execution": {
+        "outcome": {
+          "schema": "outcome.v1",
+          "at": "2027-01-01T01:51:44Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions spec5 and matrix5",
+          "independent": false,
+          "commit": "691dd05bcba8494c8fbcf0f38855b3e0e2d7f325",
+          "raw": {
+            "testsPassed": true,
+            "confirmedFindings": 0
+          },
+          "corrected": {
+            "testsPassed": true,
+            "openFindings": 0,
+            "reReviewed": false
+          },
+          "taskId": "TR-5"
+        },
+        "scope": "refinement-only",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/29",
+        "contextArtifacts": [
+          "docs/specs/TR-5.md",
+          "test/gateway-policy.test.mjs"
+        ],
+        "outputArtifacts": [
+          "https://github.com/crbazevedo/turnmesh-remote/pull/29#pullrequestreview-6580461759",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/29#pullrequestreview-6580463909",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53071591701"
+        ],
+        "limitations": "Refinement only. Gateway tests are deliberately RED before the separate admission and offline delivery. TR-5 stays in backlog. Core #208 remains a live prerequisite.",
+        "reconciliation": {
+          "status": "pending",
+          "scope": "local operational state",
+          "integrationBase": "f529cd9368b31f0c04aa8582ea511df41d835c77",
+          "confirmedHead": "691dd05bcba8494c8fbcf0f38855b3e0e2d7f325",
+          "authorization": "Owner confirmed no live coordinator or competing Remote work and authorized the full TR-5 round with pending local reconciliation, separate reviews and squash after green checks. No live access.",
+          "leaseChanged": false
+        }
+      }
     },
     {
       "id": "TR-6",
