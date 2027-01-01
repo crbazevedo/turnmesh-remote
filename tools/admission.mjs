@@ -23,7 +23,10 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 const digest = value => hash(JSON.stringify(value))
 const story = d => d.stories.find(s => s.id === 'TR-2')
 const offline = Object.freeze({ liveAuthorized: false })
+const inventory = 'tools/foundation-policy.json'
 export const protectedPaths = Object.freeze([
+  inventory, 'tools/admissions/TR-7.json', 'test/documentation.test.mjs',
+  'test/authority-docs.test.mjs', 'test/hygiene.test.mjs', '.gitignore',
   'docs/specs/TR-7.md', 'docs/provider-capabilities.md', 'test/remote-adapter.test.mjs',
   'tools/admissions/TR-6.json',
   'tools/bridge-admission.mjs', 'docs/specs/TR-6.md', 'test/local-bridge.test.mjs',
@@ -60,7 +63,16 @@ function receipt(s, read) {
   assert.equal(hash(bytes), '35cb9807f600179293da51c06cb82e7468ffcf14ec5515407e2bff00c66904f3')
   const r = JSON.parse(bytes)
   const m = manifest(s, read)
-  assert.equal(m.policy, JSON.parse(trusted('tools/admissions/TR-7.json')).policy)
+  // The reviewed foundation changed after the last admission. This inventory
+  // binds checks only, with no key or authority to admit another delivery.
+  const snapshot = trusted(inventory)
+  assert.deepEqual(read(inventory), snapshot, 'changed foundation inventory')
+  const grants = Array.from({ length: 6 }, (_, i) => 'tools/admissions/TR-' + (i + 2) + '.json')
+  assert.deepEqual(JSON.parse(snapshot), {
+    schema: 'foundation-policy.v1', revision: '8017ca992079f25b93948b238cacc9b14776fd42',
+    liveAuthorized: false, grants: grants.map(path => [path, hash(read(path))]),
+    policy: digest(protectedPaths.filter(p => p !== inventory).map(p => [p, hash(read(p))]))
+  }, 'foundation drift')
   assert.deepEqual(r, {
     schema: 'remote-admission.v1', id: 'TR-18.TR-2.offline.1', repository, revision,
     story: 'TR-2', use: 'offline-investigation', observation,
@@ -95,13 +107,15 @@ export function adapterKeys(d, read) {
   const s = find('TR-7'), { status, admission, execution } = s
   const bytes = trusted(adapterGrant)
   assert.deepEqual(read(adapterGrant), bytes, 'adapter grant changed')
+  assert.equal(hash(bytes), 'fcb184042c26689538ee3bd1187134fb12941c1c2cf12c878016f7c8c898723b')
   const r = JSON.parse(bytes), m = adapterManifest(s, read)
   assert.deepEqual(s.refinement.missing, status === 'backlog' ? [adapterGap] : [], 'adapter gap')
   assert.deepEqual(r, {
     schema: 'remote-admission.v1', id: 'TR-41.TR-7.offline.1', repository, revision: adapterRevision,
     story: 'TR-7', use: 'offline-manual', observation,
     inputs: digest(approved(s)), key: admissionKey(approved(s), observation),
-    policy: m.policy, spec: hash(m.spec.bytes), test: hash(m.tests[0].bytes),
+    policy: '85da5a361485f409d134660991d980091bb7bc154ab03b1a2c645a51b43a4e2f',
+    spec: hash(m.spec.bytes), test: hash(m.tests[0].bytes),
     coreContract: r.coreContract
   }, 'adapter admission drift')
   // Independently compare this field to the isolated Core #205 digest.

@@ -1,19 +1,46 @@
 # TurnMesh Remote
 
-You start a task on your phone. An agent reviews it in another service while your computer works on a different task. The computer disconnects. Which result is still allowed to land?
+Your laptop goes offline while a reviewer returns a result on GitHub. Can the next session accept the change? In a manual turn, the **project owner** decides after checking the contract, review and gates. A receipt lets a new session check the evidence. It grants no permission to merge.
 
-TurnMesh Remote is a proposed optional extension of [TurnMesh Core](https://github.com/crbazevedo/turnmesh). It aims to connect remote sessions and local harnesses without making a cloud service mandatory or giving two coordinators the same authority.
+TurnMesh Remote is an optional extension of [TurnMesh Core](https://github.com/crbazevedo/turnmesh). This repository has a manual exercise and four offline models. It has no deployed gateway, provider connection or mobile app. Core works on its own.
 
-**Status: design only.** No runtime, gateway, provider adapter, hosted service or mobile app exists here yet. The examples are proposed journeys, not demonstrations of working integration.
+## Check a receipt with Remote alone
 
-## Start here
+From a checkout of this repository with Node.js 22, open the [synthetic receipt](examples/turn-receipt.json) and run the test below. No account, Core checkout, package installation or network connection is required.
 
-- [Vision, goals and non-goals](docs/vision.md)
-- [Architecture and proposed repository layout](docs/architecture.md)
+```sh
+node --test test/remote-turn.test.mjs
+```
+
+The examples compare a receipt with separately supplied facts and reject a mismatch. Follow [Recover a turn from GitHub](docs/remote-turn.md) to distinguish a verified result from a decision to land. The [manual adapter](src/adapters/manual-conversation.mjs) models a person carrying a proposal. It cannot contact a provider or approve work.
+
+## Reproduce the foundation checks
+
+For this separate suite, use Git and Node.js 22. The clone needs network access. Keep Core outside this checkout. From the Remote root, run the following in a shell with `set -e` so a failed check stops the sequence.
+
+```sh
+(
+  set -e
+  export CORE_DIR="$(mktemp -d)/core"
+  pin=d465a071567fae86f64e1f72f5c44b61b3ab6d28
+  git clone https://github.com/crbazevedo/turnmesh.git "$CORE_DIR"
+  git -C "$CORE_DIR" checkout --detach "$pin"
+  test "$(git -C "$CORE_DIR" rev-parse HEAD)" = "$pin"
+  node --test test/foundation.test.mjs
+  node "$CORE_DIR/src/cli.mjs" roadmap validate roadmap.json
+  node "$CORE_DIR/src/cli.mjs" roadmap export-md roadmap.json | cmp BACKLOG.md -
+  node "$CORE_DIR/src/secret-scan.mjs" .
+)
+```
+
+CI uses this historical pin. The [Core boundary report](docs/core-boundary.md) separately records the observation at `2a6d8422703a6d7df01fbaa524b5fff0b197ad71`. Neither establishes compatibility with a deployed service.
+
+## Read the evidence
+
+- [Vision and adoption modes](docs/vision.md) and [architecture and recovery](docs/architecture.md)
+- [Claims and limits](docs/claims.md) and [provider capabilities](docs/provider-capabilities.md)
+- [Story specifications](docs/specs/), [roadmap](roadmap.json) and [generated backlog](BACKLOG.md)
 - [Agent contract](AGENTS.md) and [editorial principles](EDITORIAL.md)
-- [Claims and limits](docs/claims.md)
-- [Roadmap](roadmap.json) and its [generated backlog](BACKLOG.md)
+- [Historical admissions](tools/admissions/) and [foundation checks](tools/foundation-policy.json)
 
-Core remains usable on its own. No installation or migration is required for its users. Remote development will follow versioned interfaces and independent review; support for any provider or deployment remains to be demonstrated.
-
-The proposed license is MIT, consistent with Core. The owner must confirm it before release; this design draft does not grant a new license.
+MIT is the proposed license. The owner must confirm it before release.

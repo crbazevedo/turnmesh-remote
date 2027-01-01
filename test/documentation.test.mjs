@@ -44,13 +44,26 @@ test('C1: one portable receipt exercise, a separate pinned suite and an entry fo
     assert.ok(links(entry).includes(path), path)
 })
 
-const offline = ['turn-ledger', 'gateway-policy', 'local-bridge', 'adapters/manual-conversation']
+const offline = new Map([
+  ['Transactional turns and replay', 'turn-ledger'], ['Policy checks on a proposed turn', 'gateway-policy'],
+  ['Disconnect and reconnect', 'local-bridge'], ['Human-carried proposal', 'adapters/manual-conversation']
+])
 function verifyClaims(markdown) {
   const rows = markdown.split('\n').filter(line => line.startsWith('|')).slice(2)
   const models = new Map()
   const proposals = new Set()
+  const labels = new Set()
+  let manual = false
   for (const row of rows) {
     const [, claim, status, proof] = row.split('|').map(s => s.trim())
+    assert.ok(!labels.has(claim), claim)
+    labels.add(claim)
+    if (status === 'Manual exercise') {
+      assert.equal(claim, 'Human review and receipt comparison')
+      for (const file of ['remote-turn.md', '../examples/turn-receipt.json', '../test/remote-turn.test.mjs'])
+        assert.ok(links(proof).includes(file), file)
+      manual = true
+    }
     if (['Federated execution', 'Provider services', 'Mobile supervision'].includes(claim)) {
       assert.equal(status, 'Proposal', claim)
       proposals.add(claim)
@@ -59,15 +72,16 @@ function verifyClaims(markdown) {
     if (status === 'Implemented in Core') assert.ok(proof.includes('/' + pin + '/'))
     if (status !== 'Offline model') continue
     const paths = links(proof)
-    const module = offline.find(name => paths.includes('../src/' + name + '.mjs'))
-    assert.ok(module, claim)
+    const module = offline.get(claim)
+    assert.ok(module && paths.includes('../src/' + module + '.mjs'), claim)
     const test = module.startsWith('adapters/') ? 'remote-adapter' : module
     assert.ok(paths.includes('../test/' + test + '.test.mjs'), claim)
     assert.ok(!models.has(module), module)
     models.set(module, claim)
   }
+  assert.equal(manual, true)
   assert.equal(proposals.size, 3)
-  assert.deepEqual([...models.keys()].sort(), [...offline].sort())
+  assert.deepEqual([...models.keys()].sort(), [...offline.values()].sort())
 }
 
 test('C2: proposed services cannot be relabeled, offline claims need the corresponding implementation and test', () => {
@@ -78,6 +92,7 @@ test('C2: proposed services cannot be relabeled, offline claims need the corresp
     for (const status of ['Implemented', 'Implemented in Core', 'Offline model'])
       assert.throws(() => verifyClaims(claims.replace(old, '| ' + label + ' | ' + status + ' |')))
   }
+  assert.throws(() => verifyClaims(claims.replace('../examples/turn-receipt.json', '../README.md')))
   assert.throws(() => verifyClaims(claims.replace('../test/turn-ledger.test.mjs', '../test/local-bridge.test.mjs')))
 })
 

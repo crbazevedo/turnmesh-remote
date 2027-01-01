@@ -1,0 +1,32 @@
+{
+  "schema": "foundation-policy.v1",
+  "revision": "8017ca992079f25b93948b238cacc9b14776fd42",
+  "liveAuthorized": false,
+  "grants": [
+    [
+      "tools/admissions/TR-2.json",
+      "35cb9807f600179293da51c06cb82e7468ffcf14ec5515407e2bff00c66904f3"
+    ],
+    [
+      "tools/admissions/TR-3.json",
+      "7b223c9d677b42710b2a91f4554d2c6c86f265d81298310317693988b7c888d2"
+    ],
+    [
+      "tools/admissions/TR-4.json",
+      "dbb69365206aac75ba605f5d63582c94a2cc1a2d882b650219bd00835bae9e84"
+    ],
+    [
+      "tools/admissions/TR-5.json",
+      "2c5a64fee1d595dcccb8e495ffcbbfa6cd439c07c2552f3632357546f1d37845"
+    ],
+    [
+      "tools/admissions/TR-6.json",
+      "b8f2a5b95843d5de64850bdc93f67b4160917866c7b60cfbfaf9ce563ed937e7"
+    ],
+    [
+      "tools/admissions/TR-7.json",
+      "fcb184042c26689538ee3bd1187134fb12941c1c2cf12c878016f7c8c898723b"
+    ]
+  ],
+  "policy": "3839f8aa5f1a29184e300a747158a7963d7060df6c3dde0976343d067fe4f3fd"
+}

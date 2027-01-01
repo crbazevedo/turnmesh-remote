@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T12:06:57.985Z",
+  "updatedAt": "2027-01-01T12:12:32.543Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -2145,6 +2145,72 @@
           "authorization": "Owner reconfirmed no live coordinator or competing Remote work and authorized the full TR-7 round with local operational reconciliation pending, separate reviews and squash after green CI and gates. Waited for #39 and #42 and verified both trees and unchanged TR-7 refinement. No live access.",
           "leaseChanged": false
         }
+      }
+    },
+    {
+      "id": "TR-14",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Verify the offline product guide and preserve historical grants",
+      "status": "revisao",
+      "priority": "P1",
+      "effort": "M",
+      "kind": "sdlc",
+      "dependsOn": [
+        "TR-11",
+        "TR-38",
+        "TR-41",
+        "TR-7"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/14",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Offer the manual exercise and pinned suite separately. Connect guides, history and evidence to the README and name who accepts a result."
+          },
+          {
+            "id": "C2",
+            "text": "Distinguish proposals from offline models with linked code and tests. Detect false promotions and missing evidence. Wire these checks, hygiene and the authority cases into the foundation suite."
+          },
+          {
+            "id": "C3",
+            "text": "Check local and pinned links, reject the wrong checkout, preserve the grants and verify the successor policy against the accepted base. Keep all historical transition checks."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-14.md",
+          "test/documentation.test.mjs",
+          "README.md",
+          "docs/claims.md",
+          "docs/architecture.md",
+          "test/foundation.test.mjs",
+          "tools/admission.mjs",
+          "tools/foundation-policy.json"
+        ],
+        "size": {
+          "files": 8,
+          "lines": 450
+        }
+      },
+      "refinement": {
+        "pending": false,
+        "spec": "docs/specs/TR-14.md",
+        "tests": [
+          "test/documentation.test.mjs"
+        ],
+        "baseline": "8017ca992079f25b93948b238cacc9b14776fd42",
+        "testFirst": "3ad94e91ba2b081e5d1dafe0441ac3668be2529e",
+        "baselineResult": "RED 0/3. No standalone instructions, obsolete claims and no current foundation inventory.",
+        "missing": []
+      },
+      "execution": {
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/45",
+        "contextArtifacts": [
+          "docs/specs/TR-14.md",
+          "test/documentation.test.mjs"
+        ],
+        "limitations": "Offline evidence only. No provider, live system, release or change in operational authority."
       }
     }
   ],
