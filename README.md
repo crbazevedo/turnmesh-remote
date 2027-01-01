@@ -14,6 +14,10 @@ This [read-only example](docs/specs/TR-55.md) keeps the [TR-8 boundary](docs/spe
 
 Two assistants called River have different accounts. Run `node examples/team-directory.mjs` with Node.js 22 to [preview each view](docs/specs/TR-58.md), change one account and withdraw sharing. The example uses synthetic data and sends nothing. Run `node --test test/team-directory.test.mjs` to check the boundaries separately.
 
+## Recognize a repeated request
+
+The same review request arrives in a conversation, mail and chat. Run `node examples/hybrid-handoff.mjs` with Node.js 22 to see which copies need a decision. The [four-route comparison](docs/research/hybrid-handoff.md) includes a synthetic connector. Run `node --test test/hybrid-handoff.test.mjs` separately. No messages leave the example.
+
 ## Check a receipt with Remote alone
 
 From a checkout of this repository with Node.js 22, open the [synthetic receipt](examples/turn-receipt.json) and run the test below. No account, Core checkout, package installation or network connection is required.

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T20:09:41.771Z",
+  "updatedAt": "2027-01-01T20:21:42.921Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -2949,6 +2949,62 @@
           "authorization": "The owner confirmed the absence of a live coordinator for TR-58 and authorized a squash after review, CI and green gates. No competing Remote PR at review. Recheck the final refs before landing. No change to the live state or lease.",
           "leaseChanged": false
         }
+      }
+    },
+    {
+      "id": "TR-59",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Recognize one review request across manual, mail, chat and connector copies",
+      "status": "revisao",
+      "priority": "P1",
+      "effort": "M",
+      "kind": "synthetic_eval",
+      "dependsOn": [
+        "TR-4",
+        "TR-5",
+        "TR-6",
+        "TR-7",
+        "TR-58"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/59",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Compare the same proposal by manual carry, opt-in mail or chat notice and a documented connector stand-in. Keep direction, origin, bound account, operation, expiry and receipt in private evidence."
+          },
+          {
+            "id": "C2",
+            "text": "Keep one native acceptance boundary across channels. Exercise a shared alias, untrusted sender, replay, ambiguous match, loop, late delivery, revocation and partition. A notice grants no action or completion."
+          },
+          {
+            "id": "C3",
+            "text": "Compare handoffs, relays, time, lost work and excess disclosure on matched trials. Reject duplicate effects and crossed grants. Provide a manual return on outage or unsupported direction."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-59.md",
+          "test/hybrid-handoff.test.mjs",
+          "examples/hybrid-handoff.mjs",
+          "examples/compare-handoffs.mjs",
+          "docs/research/hybrid-handoff.md",
+          "README.md"
+        ],
+        "size": {
+          "files": 6,
+          "lines": 500
+        }
+      },
+      "refinement": {
+        "pending": false,
+        "spec": "docs/specs/TR-59.md",
+        "tests": [
+          "test/hybrid-handoff.test.mjs"
+        ],
+        "testFirst": "40fab629ce8d3b621beb366d8826d5055571c589",
+        "baseline": "1bda81f62e88fca93f0140afb037dbfb52b3ae12",
+        "missing": []
       }
     }
   ],
