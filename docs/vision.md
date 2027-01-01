@@ -12,7 +12,7 @@ Initial audience: developers and small teams already using more than one AI harn
 
 - Start with GitHub-first, user-mediated turns and auditable receipts; work even when a development machine is unavailable, within explicitly supported remote capabilities.
 - Preserve accepted intent, task identity, scope, review evidence and progress across sessions. Show where the next allowed action belongs.
-- Allow local and remote work concurrently only under disjoint authorized scopes or a verified common acceptance authority. Keep artifacts after failures; refuse unsafe acceptance.
+- Concurrent work on an enrolled project requires one verified acceptance authority, disjoint authorized scopes and confirmed or conservatively reserved capacity. Keep artifacts after failures; refuse unsafe acceptance.
 - Reuse Core contracts, statuses, workflows, routing rules and checks. Separate network concerns from deterministic policy.
 - Support opt-in adapters and report capabilities honestly. Prefer user-authorized existing interfaces to requiring another subscription. API usage and chat subscriptions are not interchangeable.
 - Make supervision accessible from a mobile browser first. Present actual evidence, pending approvals, data freshness and uncertainty; keep the phone out of the critical execution path.
@@ -31,6 +31,7 @@ Initial audience: developers and small teams already using more than one AI harn
 | Mode | Proposed experience | Authority |
 | --- | --- | --- |
 | Local only | Existing Core, no Remote installed | Local Core state; no network dependency |
+| GitHub-first manual turn | A person carries a receipt and an exact revision | The project owner decides whether to integrate after the required review and checks. GitHub stores the evidence. No shared gateway is active. |
 | Remote only | Browser/conversation sessions and remote artifacts; local computer not required for supported tasks | One explicitly configured Remote authority |
 | Hybrid | Paired local nodes and remote sessions participate in the same project | One acceptance authority; coordinator roles are scoped delegates |
 
