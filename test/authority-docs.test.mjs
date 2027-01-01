@@ -1,4 +1,5 @@
 import test from 'node:test'
+import { federation } from '../src/local-bridge.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
@@ -26,4 +27,21 @@ test('C3: recovery obligations are explicit', () => {
     assert.match(row ?? '', /owner|authority/i)
     assert.match(row ?? '', /hold|refuse|retain/i)
   }
+})
+
+test('C3: a missing node never reconnects and silence never releases its scope', () => {
+  const host = federation(true)
+  host.pair('A')
+  host.pair('B')
+  const a = host.connect('A'), b = host.connect('B')
+  const claim = (node, op) => node.send({ ...node.snapshot('shared'), kind: 'claim', op })
+  const ticket = claim(a, 'start')
+  host.disconnect('A')
+  for (const op of ['wait', 'retry']) {
+    assert.equal(claim(b, op), null)
+    assert.equal(b.snapshot('shared').holder, 'A')
+  }
+  assert.equal(host.stop('B', 'shared', ticket.epoch), false)
+  assert.equal(host.stop('A', 'shared', ticket.epoch), true)
+  assert.equal(claim(b, 'resume').epoch, ticket.epoch + 1)
 })
