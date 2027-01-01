@@ -1,17 +1,21 @@
 # Claims and sources
 
-Evidence follows the [Core claims discipline](https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/docs/claims.md). Baseline Core: [d465a071567fae86f64e1f72f5c44b61b3ab6d28](https://github.com/crbazevedo/turnmesh/tree/d465a071567fae86f64e1f72f5c44b61b3ab6d28). This table records what is implemented in Core, what is proposed for Remote, and what remains unknown. The design does not certify a new capability.
+Evidence follows the [Core claims discipline](https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/docs/claims.md). Baseline Core: [d465a071567fae86f64e1f72f5c44b61b3ab6d28](https://github.com/crbazevedo/turnmesh/tree/d465a071567fae86f64e1f72f5c44b61b3ab6d28). This table records what is implemented in Core, what runs offline in Remote, what remains proposed, and what remains unknown. The design does not certify a new capability.
 
 | Statement | Status | Source and limit |
 | --- | --- | --- |
-| Core has local coordination, contracts and replayable task records | Implemented in Core | [coordinator](https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/src/coordinator.mjs), [events](https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/src/events.mjs), [contract](https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/src/contract.mjs); local locking is not a distributed transaction |
-| Core can plan/check task worktrees and review gates | Implemented in Core | [runner](https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/src/runner.mjs), [land gate](https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/src/land-gate.mjs); worktree is not a security sandbox |
-| A local supervision panel exists in Core | Implemented in Core | [panel](https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/docs/panel.md); the panel is local-only and can change local settings; it does not establish remote access |
-| A remote GitHub-first review process can be human-mediated | Demonstrated for Core workflow | [PR #200](https://github.com/crbazevedo/turnmesh/pull/200) with independent provider review, CI and owner-authorized merge; no live distributed coordination proved |
-| Concurrent local/remote coordination, transactional turns and scoped federation | Proposal | [Architecture](architecture.md), issues TR-4 to TR-6 and TR-9; no runtime yet |
-| Existing mobile conversations, GitHub and MCP may carry requests | Proposal; provider capabilities unknown | TR-2 and TR-7 must verify official interfaces, permissions, subscriptions and actual behavior before claiming support |
-| Mobile supervision | Proposal | TR-8; no app, endpoint or live dashboard |
-| Core independence and optional adoption | Design requirement | [Vision](vision.md), not tested against a deployed extension |
-| Safe recovery, cost benefit, routing efficacy and competitive advantage | Unknown | TR-9 benchmark and Core prerequisites; no measured result or superiority claim |
+| Core has local coordination, contracts and replayable task records | Implemented in Core | [coordinator](https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/src/coordinator.mjs), [events](https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/src/events.mjs), [contract](https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/src/contract.mjs). Local locking is not a distributed transaction |
+| Core can plan/check task worktrees and review gates | Implemented in Core | [runner](https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/src/runner.mjs), [land gate](https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/src/land-gate.mjs). A worktree is not a security sandbox |
+| A local supervision panel exists in Core | Implemented in Core | [panel](https://github.com/crbazevedo/turnmesh/blob/d465a071567fae86f64e1f72f5c44b61b3ab6d28/docs/panel.md). The panel can change local settings. It does not establish remote access |
+| Human review and receipt comparison | Manual exercise | [Instructions](remote-turn.md), [synthetic receipt](../examples/turn-receipt.json) and [test](../test/remote-turn.test.mjs). [Core PR #200](https://github.com/crbazevedo/turnmesh/pull/200) is a historical example of review. The owner decides acceptance. |
+| Transactional turns and replay | Offline model | [Ledger](../src/turn-ledger.mjs) and [test](../test/turn-ledger.test.mjs) exercise local state and recovery. |
+| Policy checks on a proposed turn | Offline model | [Gateway policy](../src/gateway-policy.mjs) and [test](../test/gateway-policy.test.mjs) run without a network endpoint. |
+| Disconnect and reconnect | Offline model | [Local bridge](../src/local-bridge.mjs) and [test](../test/local-bridge.test.mjs) use simulated nodes. |
+| Human-carried proposal | Offline model | [Manual conversation adapter](../src/adapters/manual-conversation.mjs) and [test](../test/remote-adapter.test.mjs) use supplied evidence. |
+| Federated execution | Proposal | [Architecture](architecture.md). Enrollment and shared writes remain disabled. |
+| Provider services | Proposal | [Capabilities](provider-capabilities.md). A manual exchange establishes no API access or subscription rights. |
+| Mobile supervision | Proposal | TR-8 covers a future interface. There is no remote endpoint or app. |
+| Core independence and optional adoption | Design requirement | [Vision](vision.md). Deployment remains untested. |
+| Production recovery, costs and routing benefits | Unknown | TR-9 still needs measurements. |
 
-Do not promote a proposal to an implemented claim until there is a versioned acceptance test, an independent review and an actual delivered artifact. Unknown provider capabilities stay unknown. The design documentation and its conformance checks do not count as runtime implementation.
+A new implementation claim needs a versioned acceptance test, an independent review and a delivered artifact. Keep unknown capabilities explicit. A passing model test only establishes behavior in that model.

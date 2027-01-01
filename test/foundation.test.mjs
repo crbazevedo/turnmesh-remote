@@ -1,3 +1,6 @@
+import './documentation.test.mjs'
+import './authority-docs.test.mjs'
+import './hygiene.test.mjs'
 import './ledger-admission.test.mjs'
 import './remote-turn.test.mjs'
 import './turn-admission.test.mjs'
@@ -48,8 +51,8 @@ const requireText = (path, terms) => {
   for (const term of terms) assert.ok(content.includes(term.toLowerCase()), path + ': ' + term)
 }
 
-test('T1: product proposal has explicit status, goals, non-goals and adoption modes', () => {
-  requireText('README.md', ['design only', 'no runtime', 'optional', 'docs/vision.md'])
+test('T1: product guide has explicit offline status, goals, non-goals and adoption modes', () => {
+  requireText('README.md', ['manual exercise', 'offline models', 'optional', 'docs/vision.md', 'project owner', 'no deployed gateway'])
   requireText('docs/vision.md', ['## Goals', '## Non-goals', 'Local only', 'Remote only',
     'Hybrid', 'hypothesis', 'measured', 'subscription'])
 })
@@ -57,9 +60,9 @@ test('T2: design states boundaries and limits, not implemented guarantees', () =
   requireText('docs/architecture.md', ['proposal', 'single acceptance authority',
     'operation ID', 'attempt epoch', 'compare-and-swap', 'partition', 'quarantine',
     'human approval', 'not a lock', 'no runtime', 'versioned', reference])
-  requireText('docs/claims.md', ['implemented', 'proposal', 'unknown', 'core', reference])
+  requireText('docs/claims.md', ['implemented in core', 'manual exercise', 'offline model', 'proposal', 'unknown', 'core', reference])
 })
-test('T3: policy and editorial links resolve; initial layout is documentation-only', () => {
+test('T3: policy and editorial links resolve in the project guides', () => {
   requireText('AGENTS.md', ['cli first', 'never fabricate telemetry', 'independent review',
     'no live lease', 'draft', 'human approval'])
   requireText('EDITORIAL.md', ['concrete scene', 'us english', 'no hype',

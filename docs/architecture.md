@@ -95,10 +95,12 @@ Local-only work in a separate project can continue offline. Hybrid authority cha
 
 ## Repository layout
 
-The [ledger](../src/turn-ledger.mjs), [gateway policy](../src/gateway-policy.mjs) and [bridge](../src/local-bridge.mjs) run offline. The [receipt](../examples/turn-receipt.json) is synthetic. Tests and admission controls live in `test/` and `tools/`. A deployed gateway, real provider adapters and a mobile interface remain proposals.
+The [ledger](../src/turn-ledger.mjs), [gateway policy](../src/gateway-policy.mjs), [bridge](../src/local-bridge.mjs) and [manual adapter](../src/adapters/manual-conversation.mjs) run offline. The [receipt](../examples/turn-receipt.json) is synthetic. Tests and admission controls live in `test/` and `tools/`. A deployed gateway, real provider adapters and a mobile interface remain proposals.
 
 ## Delivery and activation gates
 
-See [roadmap](../roadmap.json). TR-2 defines the Core boundary. TR-3 makes a manual GitHub-first turn reviewable. TR-4 models transactional acceptance. TR-5 exercises gateway policy without a network. TR-6 models the bridge and partitions, TR-7 through TR-9 propose a provider adapter, mobile supervision and a combined journey. No live shared-state activation before relevant accepted Core consistency/retry/authority/fencing requirements are delivered and compatibility is tested.
+See [roadmap](../roadmap.json). TR-2 defines the Core boundary. TR-3 makes a manual GitHub-first turn reviewable. TR-4 models transactional acceptance. TR-5 exercises gateway policy without a network. TR-6 models the bridge and partitions. TR-7 checks a proposal carried by a person against an offline gateway. TR-8 and TR-9 propose mobile supervision and a combined journey. No live shared-state activation before relevant accepted Core consistency/retry/authority/fencing requirements are delivered and compatibility is tested.
 
 Core dependencies are recorded as external prerequisites, not invented story IDs in the Remote DAG. A Core issue or draft PR is evidence of a requirement, not fulfillment. Mock/design work can proceed after refinement; live activation cannot. Preserve all prior Core reconciliation flags. No Core issue, branch, permission or roadmap is changed by this foundation.
+
+The [foundation inventory](../tools/foundation-policy.json) binds the checks introduced after [TR-7](specs/TR-7.md). It records the six prior grants unchanged. To review an update, compare these files to the accepted base, check the protected file list and recompute the digest in order from repository bytes. Compare the candidate with the trusted copy before accepting any subsequent transition. The inventory cannot admit a story or authorize live work.
