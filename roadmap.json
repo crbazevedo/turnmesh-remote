@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T14:00:12.356Z",
+  "updatedAt": "2027-01-01T14:24:13.641Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1223,17 +1223,19 @@
         }
       },
       "refinement": {
-        "pending": true,
+        "pending": false,
         "plannedSpec": "docs/specs/TR-9.md",
         "plannedTests": [
           "test/hybrid-journey.test.mjs"
         ],
         "missing": [
-          "accepted versioned spec and exact write scope",
-          "executable acceptance tests",
-          "verified dependency and authority evidence",
-          "admission; local conflicts unknown"
-        ]
+          "Separate delivery-only Core #193 observation and isolated hybrid admission for TR-9."
+        ],
+        "spec": "docs/specs/TR-9.md",
+        "tests": [
+          "test/hybrid-journey.test.mjs"
+        ],
+        "testFirst": "463528fc6eff8318465e5257e47e586f1b87f855"
       },
       "externalDep": {
         "kind": "core_compatibility",
