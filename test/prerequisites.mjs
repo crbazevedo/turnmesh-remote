@@ -70,25 +70,22 @@ test('C2 all deliveries require immutable issue-specific evidence, even in backl
   }
 })
 
+// These two experiments predate every delivery after TR-2.
+function boundaryOnly(doc) {
+  for (const n of [3, 4, 5, 6, 7, 8, 9]) {
+    const item = story(doc, n)
+    item.status = 'backlog'
+    delete item.admission
+    delete item.execution
+  }
+}
+
 test('C3 issue 13 regressions fail in the same check used on the real roadmap', async () => {
   const { checkPrerequisites } = await checks()
   for (const status of ['backlog', 'revisao', 'concluida']) {
     const first = roadmap(), s = story(first, 2)
     story(first, 8).status = status
-    // Model only TR-2 in this pre-delivery fixture.
-    story(first, 3).status = 'backlog'
-    story(first, 7).status = 'backlog'
-    delete story(first, 7).admission
-    delete story(first, 7).execution
-    story(first, 6).status = 'backlog'
-    delete story(first, 6).admission
-    delete story(first, 6).execution
-    story(first, 5).status = 'backlog'
-    delete story(first, 5).admission
-    delete story(first, 5).execution
-    story(first, 4).status = 'backlog'
-    delete story(first, 4).admission
-    delete story(first, 4).execution
+    boundaryOnly(first)
     s.status = 'pronta'
     s.refinement.pending = false
     assert.throws(() => checkPrerequisites(first), /TR-2 missing admission/)
@@ -121,42 +118,26 @@ test('C3 cumulative stages preserve mock work, require the benchmark and never a
 
 test('C3 trusted mock admission, refinement, dependencies and contract drift', async () => {
   const { checkPrerequisites, admissionKey } = await checks()
-  const d = roadmap(), s = story(d, 2)
-  const mobile = d.stories.find(x => x.id === 'TR-8')
-  mobile.status = 'backlog'
-  mobile.refinement.missing = ['Separate offline supervision admission and conflict check for TR-8. Earlier grants do not apply.']
-  delete mobile.admission
-  delete mobile.execution
-  s.status = 'pronta'
-  story(d, 3).status = 'backlog'
-  story(d, 7).status = 'backlog'
-  delete story(d, 7).admission
-  delete story(d, 7).execution
-  story(d, 6).status = 'backlog'
-  delete story(d, 6).admission
-  delete story(d, 6).execution
-  story(d, 5).status = 'backlog'
-  delete story(d, 5).admission
-  delete story(d, 5).execution
-  story(d, 4).status = 'backlog'
-  delete story(d, 4).admission
-  delete story(d, 4).execution
-  delete story(d, 3).admission
-  delete story(d, 3).execution
-  Object.assign(s.refinement, { pending: false, missing: [], spec: s.refinement.plannedSpec, tests: s.refinement.plannedTests })
-  const receipts = new Set([admissionKey(s, d.coreObservation.commit)])
-  assert.doesNotThrow(() => checkPrerequisites(d, receipts))
-  assert.throws(() => checkPrerequisites(d), /admission/)
-  for (const mutate of [
-    x => { story(x, 1).status = 'backlog' },
-    x => { story(x, 2).refinement.pending = true },
-    x => { story(x, 2).refinement.missing = ['test'] },
-    x => { story(x, 2).refinement.tests = [] },
-    x => { story(x, 2).contract.doneCriteria.pop() }
-  ]) {
-    const copy = structuredClone(d)
-    mutate(copy)
-    assert.throws(() => checkPrerequisites(copy, receipts))
+  for (const status of ['backlog', 'revisao', 'concluida']) {
+    const d = roadmap(), s = story(d, 2)
+    story(d, 8).status = status
+    boundaryOnly(d)
+    s.status = 'pronta'
+    Object.assign(s.refinement, { pending: false, missing: [], spec: s.refinement.plannedSpec, tests: s.refinement.plannedTests })
+    const receipts = new Set([admissionKey(s, d.coreObservation.commit)])
+    assert.doesNotThrow(() => checkPrerequisites(d, receipts))
+    assert.throws(() => checkPrerequisites(d), /admission/)
+    for (const mutate of [
+      x => { story(x, 1).status = 'backlog' },
+      x => { story(x, 2).refinement.pending = true },
+      x => { story(x, 2).refinement.missing = ['test'] },
+      x => { story(x, 2).refinement.tests = [] },
+      x => { story(x, 2).contract.doneCriteria.pop() }
+    ]) {
+      const copy = structuredClone(d)
+      mutate(copy)
+      assert.throws(() => checkPrerequisites(copy, receipts))
+    }
   }
 })
 

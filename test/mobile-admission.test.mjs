@@ -7,7 +7,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { checkOffline, protectedPaths } from '../tools/admission.mjs'
 
 const read = p => readFileSync(new URL('../' + p, import.meta.url))
-const grant = 'tools/admissions/TR-8.json'
+const grant = 'tools/admissions/TR-8.v2.json'
 const page = 'panel/index.html'
 const guides = ['README.md', 'docs/architecture.md', 'docs/claims.md']
 const sample = p => p === page ? Buffer.from('<p>fixture</p>') : read(p)
@@ -17,6 +17,7 @@ function snapshot(status) {
   const d = JSON.parse(read('roadmap.json'))
   const s = mobile(d)
   d.stories.find(x => x.id === 'TR-47').status = 'concluida'
+  d.stories.find(x => x.id === 'TR-50').status = 'concluida'
   delete s.execution
   s.status = status
   s.refinement.missing = status === 'backlog' ? [gap] : []

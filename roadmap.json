@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T13:35:12.167Z",
+  "updatedAt": "2027-01-01T13:45:32.836Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -2385,6 +2385,59 @@
           "authorization": "The owner confirmed no live coordinator or competing Remote work and authorized the full TR-8 round with local operational reconciliation pending, separate reviews and squash after green CI and gates. No live access or lease changes.",
           "leaseChanged": false
         }
+      }
+    },
+    {
+      "id": "TR-50",
+      "milestoneId": "ms-tr-foundation",
+      "workstreamId": "ws-tr-remote",
+      "title": "Isolate the TR-2 prerequisite fixtures before TR-8 delivery",
+      "status": "revisao",
+      "priority": "P0",
+      "effort": "S",
+      "kind": "sdlc",
+      "dependsOn": [
+        "TR-47"
+      ],
+      "evidence": "https://github.com/crbazevedo/turnmesh-remote/issues/50",
+      "contract": {
+        "doneCriteria": [
+          {
+            "id": "C1",
+            "text": "Reproduce the TR-13 regression with TR-8 in review and complete. Isolate both TR-2 fixtures, retain strict errors and prove an actual missing predecessor still fails."
+          },
+          {
+            "id": "C2",
+            "text": "Leave all seven grants untouched. Bind the corrected checks to a separate successor for the same TR-8 inputs. Reject the old ID for new delivery and require completion of this fix."
+          },
+          {
+            "id": "C3",
+            "text": "Run both fixture stages, the disposable transition, historical regressions and isolated Core comparison. Keep the page out of this change and all live authority off."
+          }
+        ],
+        "writeScope": [
+          "docs/specs/TR-50.md",
+          "test/prerequisites.mjs",
+          "tools/admission.mjs",
+          "tools/gateway-admission.mjs",
+          "test/mobile-admission.test.mjs",
+          "tools/admissions/TR-8.v2.json"
+        ],
+        "size": {
+          "files": 6,
+          "lines": 210
+        }
+      },
+      "refinement": {
+        "pending": false,
+        "spec": "docs/specs/TR-50.md",
+        "tests": [
+          "test/prerequisites.mjs",
+          "test/mobile-admission.test.mjs"
+        ],
+        "baseline": "9e7bc78d53ccf0e7c0d157ea0a0a1d04b0642014",
+        "testFirst": "f26cedf812929f9316adcb1f4e40089966242612",
+        "missing": []
       }
     }
   ],

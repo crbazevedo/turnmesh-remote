@@ -24,9 +24,11 @@ const digest = value => hash(JSON.stringify(value))
 const story = d => d.stories.find(s => s.id === 'TR-2')
 const offline = Object.freeze({ liveAuthorized: false })
 const inventory = 'tools/foundation-policy.json'
-const mobileGrant = 'tools/admissions/TR-8.json'
+const priorMobile = 'tools/admissions/TR-8.json'
+const mobileGrant = 'tools/admissions/TR-8.v2.json'
 export const protectedPaths = Object.freeze([
-  mobileGrant, 'docs/specs/TR-8.md', 'test/mobile-view.test.mjs',
+  mobileGrant, priorMobile, 'docs/specs/TR-50.md',
+  'docs/specs/TR-8.md', 'test/mobile-view.test.mjs',
   'docs/specs/TR-47.md', 'test/mobile-admission.test.mjs',
   inventory, 'tools/admissions/TR-7.json', 'test/documentation.test.mjs',
   'test/authority-docs.test.mjs', 'test/hygiene.test.mjs', '.gitignore',
@@ -66,7 +68,7 @@ function receipt(s, read) {
   assert.equal(hash(bytes), '35cb9807f600179293da51c06cb82e7468ffcf14ec5515407e2bff00c66904f3')
   const r = JSON.parse(bytes)
   const m = manifest(s, read)
-  // Preserve TR-14 as history. The TR-47 grant binds the current controls.
+  // Preserve TR-14 as history. TR-50 binds the corrected fixtures.
   const snapshot = trusted(inventory)
   assert.deepEqual(read(inventory), snapshot, 'changed foundation inventory')
   const grants = Array.from({ length: 6 }, (_, i) => 'tools/admissions/TR-' + (i + 2) + '.json')
@@ -75,6 +77,7 @@ function receipt(s, read) {
     liveAuthorized: false, grants: grants.map(path => [path, hash(read(path))]),
     policy: '3839f8aa5f1a29184e300a747158a7963d7060df6c3dde0976343d067fe4f3fd'
   }, 'foundation drift')
+  assert.equal(hash(read(priorMobile)), '09ebee07740ca31cbb710e97909753c8f6545af44bc3d46a284ab93bade297b4')
   const current = trusted(mobileGrant)
   assert.deepEqual(read(mobileGrant), current, 'mobile grant changed')
   assert.equal(JSON.parse(current).policy, mobilePolicy(read), 'control drift')
@@ -150,7 +153,7 @@ export function adapterKeys(d, read) {
   return [r.key]
 }
 
-// TR-47. Exclude the record that contains the digest. Compare it separately.
+// TR-50. Exclude the record that contains the digest. Compare it separately.
 const mobilePolicy = read => digest(protectedPaths.filter(p => p !== mobileGrant).map(p => [p, hash(read(p))]))
 const mobileRevision = '9328e462b504d44031a125103c12a06f2de0ba6d'
 const mobileGap = 'Separate offline supervision admission and conflict check for TR-8. Earlier grants do not apply.'
@@ -171,7 +174,7 @@ function mobileKeys(d, read) {
   const r = JSON.parse(trusted(mobileGrant)), m = mobileManifest(s, read)
   assert.deepEqual(s.refinement.missing, status === 'backlog' ? [mobileGap] : [], 'mobile gap')
   assert.deepEqual(r, {
-    schema: 'remote-admission.v1', id: 'TR-47.TR-8.offline.1', repository, revision: mobileRevision,
+    schema: 'remote-admission.v1', id: 'TR-50.TR-8.offline.2', repository, revision: mobileRevision,
     story: 'TR-8', use: 'offline-supervision', observation,
     inputs: digest(approved(s)), key: admissionKey(approved(s), observation),
     policy: m.policy, spec: hash(m.spec.bytes), test: hash(m.tests[0].bytes),
@@ -186,7 +189,7 @@ function mobileKeys(d, read) {
     if (execution) assert.equal(execution.scope, 'refinement-only')
     return []
   }
-  for (const id of ['TR-3', 'TR-5', 'TR-14', 'TR-47']) assert.equal(find(id)?.status, 'concluida')
+  for (const id of ['TR-3', 'TR-5', 'TR-14', 'TR-47', 'TR-50']) assert.equal(find(id)?.status, 'concluida')
   assert.ok(['revisao', 'concluida'].includes(status))
   assert.equal(admission, r.id)
   assert.equal(hash(read('examples/turn-receipt.json')), r.receipt)

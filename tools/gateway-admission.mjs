@@ -90,7 +90,7 @@ export function checkAdapterTransition(repo, base, head, reviewed) {
 
 export function checkMobileTransition(repo, base, head, reviewed) {
   return checkDelivery(repo, base, head, reviewed,
-    'TR-8', 'panel/index.html', 'tools/admissions/TR-8.json')
+    'TR-8', 'panel/index.html', 'tools/admissions/TR-8.v2.json')
 }
 
 // Bind all entry points to fixed inputs. The candidate cannot choose the scope.
@@ -142,7 +142,7 @@ function checkDelivery(repo, base, head, reviewed, id, delivery, boundGrant) {
     }
     if (id === 'TR-7') assert.equal(story(d, 'TR-41')?.status, 'concluida')
     if (id === 'TR-8') {
-      for (const prior of ['TR-5', 'TR-6', 'TR-7', 'TR-14', 'TR-47'])
+      for (const prior of ['TR-5', 'TR-6', 'TR-7', 'TR-14', 'TR-47', 'TR-50'])
         assert.equal(story(d, prior)?.status, 'concluida')
       if (status !== 'backlog') read(delivery)
     }
