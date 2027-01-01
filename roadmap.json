@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T13:52:48.321Z",
+  "updatedAt": "2027-01-01T14:00:12.356Z",
   "workstreams": [
     {
       "id": "ws-tr-remote",
@@ -1055,7 +1055,7 @@
       "milestoneId": "ms-tr-foundation",
       "workstreamId": "ws-tr-remote",
       "title": "Prototype a mobile supervision view before a native app",
-      "status": "backlog",
+      "status": "concluida",
       "priority": "P1",
       "effort": "S",
       "kind": "qa_usability",
@@ -1097,9 +1097,7 @@
         "plannedTests": [
           "test/mobile-view.test.mjs"
         ],
-        "missing": [
-          "Separate offline supervision admission and conflict check for TR-8. Earlier grants do not apply."
-        ],
+        "missing": [],
         "spec": "docs/specs/TR-8.md",
         "tests": [
           "test/mobile-view.test.mjs"
@@ -1130,41 +1128,53 @@
           "evidence": "https://github.com/crbazevedo/turnmesh/commit/0239c6b5d12751251bd3eab8e2d9709f3812b1cf"
         }
       ],
+      "admission": "TR-50.TR-8.offline.2",
       "execution": {
         "outcome": {
           "schema": "outcome.v1",
-          "at": "2027-01-01T13:24:00.278Z",
-          "reviewer": "Codex/OpenAI — separate non-author sessions spec8 and boundary8",
+          "at": "2027-01-01T14:00:11.928Z",
+          "reviewer": "Codex/OpenAI — separate non-author sessions mobile_recheck and evidence_recheck",
           "independent": false,
-          "commit": "637b0047bf93deb9cbfaf322959996f819448e66",
+          "commit": "6d4e785df5f8f1abd0a246d652af05d4591b78ed",
           "raw": {
-            "testsPassed": true,
-            "confirmedFindings": 0
+            "testsPassed": false,
+            "confirmedFindings": 1
           },
           "corrected": {
             "testsPassed": true,
             "openFindings": 0,
-            "reReviewed": false
+            "reReviewed": true
           },
           "taskId": "TR-8"
         },
-        "scope": "refinement-only",
-        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/46",
+        "scope": "offline-supervision",
+        "prUrl": "https://github.com/crbazevedo/turnmesh-remote/pull/52",
         "contextArtifacts": [
           "docs/specs/TR-8.md",
-          "test/mobile-view.test.mjs"
+          "test/mobile-view.test.mjs",
+          "panel/index.html",
+          "tools/admissions/TR-8.json",
+          "examples/turn-receipt.json",
+          "docs/specs/TR-5.md",
+          "tools/admissions/TR-8.v2.json"
         ],
         "outputArtifacts": [
-          "https://github.com/crbazevedo/turnmesh-remote/pull/46#pullrequestreview-6583569724",
-          "https://github.com/crbazevedo/turnmesh-remote/pull/46#pullrequestreview-6583579548",
-          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53144145029"
+          "https://github.com/crbazevedo/turnmesh-remote/pull/52#pullrequestreview-6583747519",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/52#pullrequestreview-6583749488",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53148174508",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/49#pullrequestreview-6583670730",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/49#pullrequestreview-6583670933",
+          "https://github.com/crbazevedo/turnmesh-remote/actions/runs/53146465963",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/46#issuecomment-8282115812",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/48#issuecomment-8282291246",
+          "https://github.com/crbazevedo/turnmesh-remote/pull/51#issuecomment-8282584837"
         ],
-        "limitations": "Refinement only. Foundation 74/74, backlog checks 2/2 and four expected RED cases without HTML. Browser checks await delivery. Separate offline admission #47 required. No live authority.",
+        "limitations": "Static synthetic TR-3 receipt only. The first delivery #49 passed 81/82 CI checks. Both reviews identified one fixture regression corrected by #51. Rechecked 84/84 CI tests and 164 local executions, including repeated entry points. Chromium 158 offline at 12 viewports and four text sizes. Safari, physical phones, screen readers and live behavior untested. No service, telemetry, approvals or activation.",
         "reconciliation": {
           "status": "pending",
           "scope": "local operational state",
-          "integrationBase": "4ac896319cc07d8bb1e9a73409c95d294c200f15",
-          "confirmedHead": "637b0047bf93deb9cbfaf322959996f819448e66",
+          "integrationBase": "f07902ab8eea8728a557188f7392ef8d3c754580",
+          "confirmedHead": "6d4e785df5f8f1abd0a246d652af05d4591b78ed",
           "authorization": "The owner confirmed no live coordinator or competing Remote work and authorized the full TR-8 round with local operational reconciliation pending, separate reviews and squash after green CI and gates. No live access or lease changes.",
           "leaseChanged": false
         }
