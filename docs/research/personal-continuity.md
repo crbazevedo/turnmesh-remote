@@ -11,7 +11,7 @@ in this slice. No human observations have been collected.
 | [TR-9](https://github.com/crbazevedo/turnmesh-remote/blob/d639ee49e8752dd855955ab48753caa635f55801/docs/research/hybrid-validation.md) | 102 first-use steps in each arm; 48-step batch hypothetical | Hybrid user advantage |
 | [TR-58](https://github.com/crbazevedo/turnmesh-remote/pull/64) | Private directory and binding-change scenes | Real account identity or consent |
 | [TR-59](https://github.com/crbazevedo/turnmesh-remote/blob/591a4c7ee6ea76c9fd7e28b487e72a32798d4190/docs/research/hybrid-handoff.md) | 5 claims and 8 holds per route; 13/6/6/2 total carries and 5/5/5/2 on accepted cases | Human effort, draft completion or connector availability |
-| [Core #321](https://github.com/crbazevedo/turnmesh/issues/321) | Proposed access-impact preview at refinement | A delivered or activated Remote interface |
+| [Core #321](https://github.com/crbazevedo/turnmesh/issues/321) | Proposed at registration, then delivered as a [synthetic impact preview](https://github.com/crbazevedo/turnmesh/pull/336) in [Core b554289](https://github.com/crbazevedo/turnmesh/commit/b55428928d8a71b336909de7d178e6634d9c7d8c) | Account access, an operational binding, a new CI pin or a Remote interface |
 
 ## Planned observations
 

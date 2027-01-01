@@ -48,7 +48,7 @@
       "tr9":{"level":"synthetic","manual":102,"hybrid":102,"batch":"hypothetical"},
       "tr58":{"level":"synthetic","realIdentity":false},
       "tr59":{"level":"synthetic","startsPerRoute":13,"acceptedPerRoute":5,"carries":[13,6,6,2],"acceptedCarries":[5,5,5,2],"ownerDecisions":5},
-      "core321":{"level":"proposed","usableAsAuthority":false}
+      "core321":{"atRegistration":"proposed","level":"synthetic","pull":336,"commit":"b55428928d8a71b336909de7d178e6634d9c7d8c","usableAsAuthority":false}
     },
     "promise":{"case":"friday","owner":"requester","checkpoint":"comparison-v1","check":"Thursday 16:00 UTC","deadline":"Friday 17:00 UTC","result":"private draft","scope":["sample-a","sample-b"]},
     "scenes": [
